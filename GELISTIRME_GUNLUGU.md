@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 3 · 20 Aralık 2026 · Seslendirmenin yenilenmesi
+**İstek:** Sesler yapmacık; Türk bir seslendirmeci kullanılsın.
+
+**Yapılanlar:** Tüm videolar ElevenLabs'teki Türk seslendirmeci "Derya" sesiyle ve daha doğal konuşan v3 modeliyle yeniden okundu. Ses artık hızlandırılmıyor (önceki sürümde 30/60 saniyeye sığdırmak için %10–40 hızlandırılmıştı). Metinler kısaltıldı; her cümle kendi sahnesinin başına yerleştirildi, gameplay ve demo reel'e hafif bir arka plan sesi eklendi. Bireysel videolar 13–18 saniye.
+
+**Değişen dosyalar:** sunum/gameplay.mp4, sunum/demo-reel.mp4, sunum/bireysel/*.mp4, sunum/index.html
+
+**Test:** Video ve ses süreleri eşit (gameplay 60 sn, demo reel 30 sn); ses seviyesi −16 LUFS.
+
 ## Aşama 2 · 20 Aralık 2026 · Oyunu baştan yapma ve fazları tamamlama
 **İstek (danışman öğretmen Cem Yurtlak):** Oyun anlaşılmıyor, oynanamıyor; eksikleri tamamla, videolar ve sesler dahil bütün fazları bitir, kendi GitHub hesabıma yükle.
 
