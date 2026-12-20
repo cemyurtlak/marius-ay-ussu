@@ -23,8 +23,8 @@ kbd{font-size:10px;opacity:.6;border:1px solid currentColor;border-radius:3px;pa
 .pi .ck{width:20px;height:20px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center;font-size:12px}.pi .ck.ok{background:var(--ok);border-color:var(--ok);color:#06130b}.pi .ck.yap{border-color:var(--ac);color:var(--ac)}
 .b{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:4px;vertical-align:1px;letter-spacing:.03em}.b.nasa{background:var(--nasa);color:#fff}.b.oyun{background:var(--oyun);color:#fff}
 #stage{grid-area:stage;position:relative;overflow:hidden}#board{width:100%;height:100%;display:block;cursor:crosshair}
-#events{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px}#events span{background:#3a2a0b;border:1px solid var(--ac);border-radius:20px;padding:5px 12px;font-size:13px}#events span.now{background:#5a1d18;border-color:var(--bad);animation:bl 1s infinite}
-.legend{position:absolute;left:10px;bottom:40px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);background:#0b0f15cc;padding:6px 10px;border-radius:8px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#events{position:absolute;top:50px;left:50%;transform:translateX(-50%);display:flex;gap:8px}#events span{background:#3a2a0b;border:1px solid var(--ac);border-radius:20px;padding:5px 12px;font-size:13px}#events span.now{background:#5a1d18;border-color:var(--bad);animation:bl 1s infinite}
+.legend{position:absolute;left:10px;top:10px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);background:#0b0f15cc;padding:6px 10px;border-radius:8px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .lg-y{background:#5b5a57}.lg-a{background:#6b5f52}.lg-o{background:#4b3f6e}.lg-s{background:#2f7fd0}
 .help-mini{position:absolute;right:10px;bottom:10px;font-size:11.5px;color:var(--mu);background:#0b0f15cc;padding:5px 9px;border-radius:8px}
 #right section{border-bottom:1px solid var(--ln);padding:8px 0 10px}#right h3{margin:4px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ac)}
@@ -58,3 +58,20 @@ kbd{font-size:10px;opacity:.6;border:1px solid currentColor;border-radius:3px;pa
   #sheets{grid-area:sheets;display:flex}#sheets button{flex:1;background:var(--pn);border:0;border-top:1px solid var(--ln);font-weight:600}
   .card{right:8px;left:8px;width:auto;top:auto;bottom:60px}
 }
+/* Ekip (görev sistemi C) */
+#crew{position:absolute;left:10px;right:10px;bottom:46px;display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;pointer-events:none}
+#crew .ast{pointer-events:auto;display:flex;gap:8px;align-items:center;background:rgba(14,20,32,.92);border:1px solid var(--ln);border-radius:10px;padding:6px 10px;color:var(--tx);cursor:pointer;min-width:150px;text-align:left;font:inherit}
+#crew .ast.on{border-color:var(--ac);box-shadow:0 0 0 2px rgba(242,182,50,.35)}
+#crew .ast.yorgun{opacity:.6}
+#crew .ast i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+#crew .ast span{display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.2}
+#crew .ast small{color:var(--mu);font-size:11px}
+#crew .hb{display:block;height:5px;background:#26304a;border-radius:3px;overflow:hidden;width:110px}#crew .hb u{display:block;height:100%;background:var(--ac)}
+#crew .crew-help{pointer-events:none;align-self:center;font-size:12px;color:var(--mu);background:rgba(14,20,32,.8);padding:6px 10px;border-radius:8px}
+#actmenu{position:fixed;z-index:40;width:290px;background:#111a2b;border:1px solid var(--ac);border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#actmenu h4{margin:0 0 8px;font-size:15px}#actmenu h4 small{display:block;color:var(--mu);font-weight:400;font-size:12px;margin-top:2px}
+#actmenu button{display:block;width:100%;text-align:left;background:#182238;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;margin:5px 0;color:var(--tx);cursor:pointer;font:inherit;font-size:13px}
+#actmenu button:hover:not([disabled]){border-color:var(--ac)}#actmenu button[disabled]{opacity:.5;cursor:not-allowed}
+#actmenu button small{display:block;color:var(--mu);font-size:11.5px;margin-top:2px}
+#end-day.pulse{animation:bl 1s infinite}
+@media (max-width:900px){#crew{bottom:8px}#crew .ast{min-width:0;padding:4px 6px}#crew .hb{width:60px}#crew .crew-help{display:none}}
