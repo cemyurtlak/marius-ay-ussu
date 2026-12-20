@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faz 3 · 3D modelleme raporu · Marius Hills Ay Üssü</title><style>body{margin:0;background:#0b0f15;color:#e8ecf2;font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{font-size:30px;margin:.2em 0}h2{color:#e2a93b;margin-top:1.6em;font-size:21px}
+.meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
+nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../../index.html">Oyun</a><a href="../../sunum/index.html">Takım sunumu</a><a href="faz-raporlari.html">Faz raporları</a><a href="../veri-belgesi.html">Veriler</a><a href="../karar-gunlugu.html">Karar günlüğü</a></nav><p class="meta">Marius Hills Ay Üssü · EarthBase Milli Ay Üssü App Tasarımı Hackathonu · Takım 11 (Yükseliş Koleji)</p><h1>Faz 3 · 3D modelleme raporu</h1><p class="meta">
+**Sonuç:** Zorunlu 24 yapı, güneş tarlası ve 4 astronot için **29 üç boyutlu model** hazır. Modeller NASA yüzey donanımları örnek alınarak Three.js ile kodla üretildi; oyunda ve model inceleme sayfasında kullanılıyor.
+
+![Modeller](../img/modeller.jpg)
+
+## Tasarım ilkeleri
+- **Ortak dil:** gövde NASA tarzı beyaz-gri panelli metal; yapının kategorisi renkli şeritte (yaşam yeşil, güç sarı, lojistik mavi…).
+- **Ayırt edilebilirlik:** basınçlı modüller aynı silindir gövdeyi paylaşır ama her birinin kendi eki vardır: yaşam desteğinde oksijen tüpleri ve arıtma üniteleri, revirde kırmızı haç, bilim istasyonunda çanak anten, mutfakta baca, hijyende su tankı, su geri kazanımda filtre kolonları.
+- **Gerçek donanıma benzerlik:** reaktör NASA Fission Surface Power çizimlerindeki gibi gömülü çekirdek ve açılı radyatör kanatlarıyla; sera şişme kubbe ve bitki sıralarıyla; iniş alanı altıgen ped, ışıklar, toz seti ve ikmal aracıyla; soğutma dikey radyatör panelleriyle.
+- **Oyuna uyum:** her model bir kareye sığar, tabanı zemine oturur, gölge alır. Koridor kolları yalnızca komşu basınçlı yapıya doğru uzar. İnşaat sırasında yarı saydam mavi, çalışmıyorsa gri görünür.
+
+## Model listesi
+| Kategori | Modeller |
+| --- | --- |
+| Güç | Reaktör, Batarya, Elektrik rölesi, Menzil genişletici, Güneş tarlası |
+| Yaşam alanı | Yaşam desteği, Uyku alanı, Mutfak, Hijyen ve egzersiz, Sera, Revir, Koridor, Hava kilidi |
+| Lojistik | İniş alanı, Rover garajı, Araç park, Yol, Kargo deposu, Sıvı deposu |
+| Sanayi | Su geri kazanım, Su rafinerisi, Merkez yapı, Soğutma |
+| Koruma ve bilim | Radyasyon sığınağı, Bilim istasyonu |
+| Mürettebat | 4 astronot (şerit renkleriyle ayrılır) |
+
+Kod: `js/oyun/modeller.js` · Yakından incelemek için: [Model inceleme sayfası](../../inceleme.html).
+
+## Tripo AI hazırlığı
+Her yapı için Tripo metinden-3D istemleri de yazıldı (`tools/tripo-promptlar.json`). `varliklar/` klasörüne GLB model konursa oyun onu kendiliğinden kullanır.
+</p><p>Faz lideri ve sorumlusu: Lina Ercan · yardımcı: Öykü Bedirhanoğlu · 3D modellemeden sorumlu</p></main></body></html>
