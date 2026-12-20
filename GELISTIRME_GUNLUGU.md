@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 7 · 20 Aralık 2026 · Telefon kontrolleri, demo reel, pitch, test raporu
+**İstek:** Gerekli olan her şey yapılsın.
+
+**Yapılanlar:** Telefon ve tablette ekrana yön tuşları ve E düğmesi eklendi. 30 sn demo reel yeni oyun sahneleriyle (WASD, sıçrayıcı, rover, bitiş ekranı) yenilendi; seslendirme aynı kaldı. Pitch slayt 5 "Astronotu sen yönet" olarak yeniden yazıldı, slayt 6 ekip yönetiminin dengeye etkisini gösteriyor (ekipsiz %42). Faz 6 test raporuna 12–13. bulgular, Faz 7 raporuna yeni canlı demo akışı eklendi.
+
+**Değişen dosyalar:** index.html, css/oyun.css, js/oyun/app.js, sunum/demo-reel.mp4, sunum/pitch.pdf, sunum/pitch.pptx, docs/raporlar/*, README.md, GELISTIRME_GUNLUGU.md
+
+**Test:** 390 px telefon görünümünde yön tuşuyla astronot yürüdü, sayfa hatası yok; demo reel 30 sn.
+
 ## Aşama 6 · 20 Aralık 2026 · Yeni oynanış videosu
 **İstek:** Oyun değişti; video ve sesler gerekiyorsa yenilensin.
 
