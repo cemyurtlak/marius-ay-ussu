@@ -3,7 +3,7 @@
 // komşuluk, mesafe, günlük kaynak hesabı, olaylar, başarı yüzdesi.
 // DOM ve Three.js'ten bağımsızdır: Node'da test edilebilir.
 // ============================================================
-import { GAME, NEED, GRID, STRUCTURES, BY_ID, REQUIRED, ADJ, EVENTS } from './data.js';
+import { GAME, NEED, GRID, STRUCTURES, BY_ID, REQUIRED, ADJ, EVENTS, EKIP } from './data.js';
 import { SITE } from '../config.js';
 
 const R_OPEN = SITE.pitDiameterM / 2, R_CAVE = SITE.overhangRadiusM;
@@ -48,8 +48,16 @@ export function newGame() {
     history: [],               // her gün: { day, life, blackout, ... }
     log: [],                   // gün sonu olay/uyarı mesajları
     rand: rng(20261226),
+    crew: startCrew(),         // görev sistemi C: 4 astronot
+    gorevBugun: {},            // bugün yapılmış günlük görevler (uid:görev)
   };
 }
+// Astronotlar çukur tabanında, asansörün yanında başlar
+export function startCrew() {
+  const sh = SHAFT.cukur, spots = [[-1, 0], [-1, -1], [-1, 1], [-2, 0]];   // mor kareler: kaya tavanı altı
+  return EKIP.adlar.map((ad, i) => ({ id: i, ad, layer: 'cukur', c: sh.c + spots[i][0], r: sh.r + spots[i][1], saat: EKIP.saat }));
+}
+export const crewHours = s => (s.crew ? s.crew.reduce((a, c) => a + c.saat, 0) : GAME.buildSlots * 24);
 
 export const itemAt = (s, layer, c, r) => s.items.find(i => i.layer === layer && i.c === c && i.r === r && !i.removed);
 export const countOf = (s, id) => s.items.filter(i => i.id === id && !i.removed).length;
@@ -292,7 +300,7 @@ export function upcomingEvents(s) {
 
 // ---------- İnşaat: günde 2 ekip × 24 saat; bir iş günde en çok 24 saat alır
 export function buildPlan(s) {
-  let pool = GAME.buildSlots * 24;
+  let pool = crewHours(s);   // astronotların bugün kullanmadığı saatler kuyruğa gider
   const plan = [];
   for (const it of s.items.filter(i => !i.removed && (!i.built || i.sokum))) {
     const take = Math.min(it.kalan, 24, pool);
@@ -313,7 +321,7 @@ export function endDay(s) {
   for (const e of EVENTS.filter(e => e.gun === s.day)) {
     if (e.id === 'meteor') {
       const t = s.items.filter(i => i.built && !i.removed && i.layer === 'yuzey');
-      if (t.length) { const hit = t[Math.floor(r() * t.length)]; hit.disabledUntil = s.day; msgs.push(`☄ Mikrometeor: ${BY_ID[hit.id].ad} bugün çalışmıyor.`); }
+      if (t.length) { const hit = t[Math.floor(r() * t.length)]; hit.disabledUntil = s.day + 1; msgs.push(`☄ Mikrometeor: ${BY_ID[hit.id].ad} hasar gördü. Yarın da çalışmaz: bir astronotu onarmaya gönder.`); }
       else msgs.push('☄ Mikrometeor yağmuru: yüzeyde yapı yoktu, hasar yok.');
     }
     if (e.id === 'ariza') {
@@ -322,7 +330,7 @@ export function endDay(s) {
         const hit = t[Math.floor(r() * t.length)];
         const fixed = s.items.some(i => i.id === 'kargo' && i.built && !i.removed);
         if (fixed) msgs.push(`🔧 Arıza: ${BY_ID[hit.id].ad} bozuldu, kargo deposundaki yedek parçayla hemen onarıldı.`);
-        else { hit.disabledUntil = s.day; msgs.push(`🔧 Arıza: ${BY_ID[hit.id].ad} bugün çalışmıyor (yedek parça yok).`); }
+        else { hit.disabledUntil = s.day + 1; msgs.push(`🔧 Arıza: ${BY_ID[hit.id].ad} bozuldu (yedek parça yok). Yarın da çalışmaz: bir astronotu onarmaya gönder.`); }
       }
     }
     if (e.id === 'gece') msgs.push('☾ Güneş battı: Ay gecesi başladı, güneş tarlası üretmiyor.');
@@ -332,11 +340,19 @@ export function endDay(s) {
 
   // Güneş patlaması: mürettebat korunuyor mu?
   if (EVENTS.some(e => e.id === 'patlama' && e.gun === s.day)) {
+    if (s.crew) {
+      const shelters = ev.working.filter(i => i.id === 'siginak');
+      const safe = a => shelters.some(i => i.layer === a.layer && i.c === a.c && i.r === a.r) || (a.layer === 'cukur' && cellKind(a.layer, a.c, a.r) === 'ortulu');
+      const open = s.crew.filter(a => !safe(a));
+      if (!open.length) msgs.push('☀ Güneş patlaması: bütün ekip sığınakta ya da kaya tavanının altında, kimse etkilenmedi.');
+      else { const per = ev.working.some(i => i.id === 'revir') ? 4 : 8; s.morale -= per * open.length; msgs.push(`☀ Güneş patlaması: ${open.map(a => a.ad).join(', ')} açıkta kaldı, moral −${per * open.length}.`); }
+    } else {
     const shelter = ev.working.some(i => i.id === 'siginak');
     const sleepCovered = ev.working.filter(i => i.id === 'uyku');
     const pitSafe = sleepCovered.length && sleepCovered.every(i => cellKind(i.layer, i.c, i.r) === 'ortulu');
     if (shelter || pitSafe) msgs.push(`☀ Güneş patlaması: mürettebat ${shelter ? 'sığınakta' : 'çukurun kaya tavanı altında'} korundu.`);
     else { const loss = ev.working.some(i => i.id === 'revir') ? 15 : 30; s.morale -= loss; msgs.push(`☀ Güneş patlaması: mürettebat korunmadı, moral −${loss}.`); }
+    }
   }
 
   // Kaynaklar
@@ -377,6 +393,7 @@ export function endDay(s) {
   } else if (s.day >= GAME.days) {
     s.over = true; s.won = true; s.reason = `${GAME.days} gün tamamlandı.`;
   }
+  if (s.crew) { for (const a of s.crew) a.saat = EKIP.saat; s.gorevBugun = {}; }
   if (!s.over) s.day++;
   s.log.unshift({ day: s.day - (s.over ? 0 : 1), msgs });
   return msgs;

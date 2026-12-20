@@ -4,6 +4,23 @@
 // Kaynak listesi: docs/veri-belgesi.md · kararlar: docs/karar-gunlugu.md
 // ============================================================
 
+// Görev sistemi C (kit seçeneği): astronotlar yapılara yürür, işler günlük saatten düşer (Oyun değerleri)
+export const EKIP = {
+  saat: 12,              // astronot başına günlük iş saati (4 × 12 = 48 ekip-saat)
+  adimSaat: 0.25,        // bir kare yürüme: 15 dakika
+  asansorSaat: 0.5,      // asansörle kat değiştirme
+  adlar: ['Astronot 1', 'Astronot 2', 'Astronot 3', 'Astronot 4'],
+  renk: ['#d23b3b', '#5b8fd6', '#58b04a', '#d9a441'],
+};
+export const GOREV = {
+  insa:  { ad: 'İnşa et', ic: '🏗', ne: 'Kalan saatini bu inşaata verir' },
+  onar:  { ad: 'Onar', ic: '🔧', saat: 2, ne: 'Arızalı ya da meteor çarpmış yapıyı hemen çalıştırır' },
+  hasat: { ad: 'Hasat', ic: '🌾', yapi: 'sera', saat: 2, kazanc: { gida: 3 }, ne: '+3 kg gıda (her sera günde 1 kez)' },
+  bakim: { ad: 'Filtre bakımı', ic: '🫧', yapi: 'yasam', saat: 2, kazanc: { o2: 1.5 }, ne: '+1,5 kg oksijen (günde 1 kez)' },
+  olcum: { ad: 'Bilim ölçümü', ic: '🔬', yapi: 'bilim', saat: 3, bilim: 4, ne: '+4 bilim puanı (günde 1 kez)' },
+  kesif: { ad: 'Rover ile keşif', ic: '🚙', yapi: 'garaj', saat: 4, bilim: 6, ne: '+6 bilim puanı, yüzey haritası (günde 1 kez)' },
+};
+
 export const GAME = {
   days: 10,                 // Faz 2 kararı: 10 gün (zor)
   crew: 4,                  // Faz 2 kararı: 4 kişi (yarışma 1–4)
@@ -90,7 +107,7 @@ export const ADJ = [
 // Olaylar (Faz 2: dördü de seçildi). gun: olay günü · uyari: kaç gün önce haber verilir
 export const EVENTS = [
   { id: 'gece', ad: 'Ay gecesi', gun: GAME.sunsetDay, uyari: 5, ne: 'Güneş batar: güneş tarlası 0 kW. Gece 14,8 gün sürer.' },
-  { id: 'patlama', ad: 'Güneş patlaması', gun: 7, uyari: 2, ne: 'Sığınak ya da çukur altında olmayan mürettebat radyasyon alır: moral −30.' },
+  { id: 'patlama', ad: 'Güneş patlaması', gun: 7, uyari: 2, ne: 'Sığınakta ya da mor karelerde (kaya tavanı altı) olmayan her astronot radyasyon alır: moral −8.' },
   { id: 'meteor', ad: 'Mikrometeor yağmuru', gun: 4, uyari: 1, ne: 'Yüzeydeki rastgele bir yapı o gün çalışmaz.' },
   { id: 'ariza', ad: 'Ekipman arızası', gun: 8, uyari: 1, ne: 'Rastgele bir modül 1 gün çalışmaz (kargo deposu varsa aynı gün onarılır).' },
 ];
