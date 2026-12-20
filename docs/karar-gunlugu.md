@@ -33,3 +33,14 @@ En yeni karar en üstte.
 - **Neden:** Test eden kişi (danışman öğretmen) oyunu oynayamadı: ızgara çukur sahnesinde sıkışıktı, sıradaki adım belli değildi.
 - **Sonuç:** Yukarıdan bakan iki katlı ızgara, ipucu ve görev adımları; denge testi 24/24, %79.
 - **Karar:** 3D modeller kodla üretildi (29 model), NASA yüzey donanımları örnek alındı.
+
+## 20 Aralık 2026 · Görev sistemi C (astronotlu)
+- **Karar:** Kitteki "Görev sistemi C" seçildi: oyuncu 4 astronotu yönetir, astronot yapıya yürür, işler günlük saatten düşer.
+- **Neden:** Test eden kişi oyunu "simülasyon gibi, oyun değil" buldu; oyuncunun doğrudan kontrol ettiği bir şey yoktu.
+- **Görev türleri:** İnşa et, Onar, Hasat, Filtre bakımı, Bilim ölçümü, Rover keşfi. Astronot adları: oyuncu verir (çift tıkla).
+- **Denge:** Ekibi yöneten oyuncu %79; hiç yönetmeyen 10. günde gıdasız kalır (%42).
+
+## 20 Aralık 2026 · Serbest kontrol, araçlar, Ay tozu
+- **Karar:** Astronot WASD ile serbestçe yürür, E ile etkileşir; rover ve Ay sıçrayıcısı sürülür; asansöre binilir; güneş panelleri tozlanır ve temizlenir; yüzeye 6 keşif noktası eklendi.
+- **Neden:** Danışman öğretmen oyunun etkileşimli, astronotun doğrudan kontrol edildiği bir oyun olmasını istedi.
+- **Not:** Sıçrayıcı kit listesinde yok; takımın ek isteği (Ek İstek Kartı A: yap).
