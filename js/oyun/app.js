@@ -1,0 +1,306 @@
+// ============================================================
+// OYUN: menü, göstergeler, öğretici, gün sonu özeti, bitiş raporu.
+// Kurallar ve sayılar: js/game/data.js · hesaplar: js/game/engine.js
+// ============================================================
+import { GAME, NEED, STRUCTURES, BY_ID, REQUIRED, CATS, EVENTS } from '../game/data.js';
+import { newGame, evaluate, canPlace, place, remove, rotate, endDay, previewDelta, score, stockCap, nextHint, upcomingEvents, buildPlan, SHAFT, cellKind } from '../game/engine.js';
+import { Board, ICON } from './board.js';
+import { movesForDay } from './bot.js';
+
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sgn = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '±') + fmt(Math.abs(v), d);
+const badge = t => `<span class="b ${t === 'NASA' ? 'nasa' : 'oyun'}">${t}</span>`;
+const RES = { o2: 'Oksijen', su: 'Su', gida: 'Gıda' };
+const SAVE = 'marius-oyun-v2';
+const cheb = (a, b) => Math.max(Math.abs(a.c - b.c), Math.abs(a.r - b.r));
+
+class App {
+  constructor() {
+    this.board = new Board($('board'));
+    this.sel = null; this.rot = 0; this.hover = null; this.selItem = null;
+    this.load();
+    this.bind();
+    this.refresh();
+    this.board.loadModels().then(ids => { $('model-count').textContent = '25 yapı · 3D model'; this.refresh(); });
+    if (!localStorage.getItem('marius-intro-v2')) $('intro').hidden = false;
+  }
+
+  load() {
+    this.s = newGame();
+    try {
+      const sv = JSON.parse(localStorage.getItem(SAVE) || 'null');
+      if (sv) { const r = this.s.rand; Object.assign(this.s, sv); this.s.rand = r; }
+    } catch (e) { /* kayıt yok */ }
+  }
+  save() { try { const { rand, ...rest } = this.s; localStorage.setItem(SAVE, JSON.stringify(rest)); } catch (e) { /* */ } }
+
+  // ---------- Önerilen kareler: oyuncunun nereye koyacağını görmesi için
+  validCells(id) {
+    const L = this.board.layer, set = new Set(), sug = new Set();
+    const st = BY_ID[id];
+    const n = L === 'yuzey' ? 20 : 10;
+    const items = this.s.items.filter(i => !i.removed && i.layer === L);
+    const pres = items.filter(i => BY_ID[i.id].basincli);
+    const shaft = SHAFT[L];
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      if (!canPlace(this.s, id, L, c, r).ok) continue;
+      const k = `${c},${r}`; set.add(k);
+      const p = { c, r };
+      const touch = (arr) => arr.some(i => Math.abs(i.c - c) + Math.abs(i.r - r) === 1);
+      let good = false;
+      if (st.basincli) good = touch(pres) || (Math.abs(shaft.c - c) + Math.abs(shaft.r - r) === 1);
+      else if (id === 'reaktor') good = cheb(p, shaft) >= GAME.reactorMinDist && cheb(p, shaft) <= GAME.reactorMinDist + 1;
+      else if (id === 'inis') good = cheb(p, shaft) >= 6;
+      else if (['role', 'menzil', 'batarya', 'gunes', 'sogutma'].includes(id)) good = cheb(p, shaft) <= 4;
+      else if (id === 'yol' || id === 'park' || id === 'garaj') good = touch(items);
+      else good = true;
+      if (id === 'uyku' && L === 'cukur') good = good && cellKind(L, c, r) === 'ortulu';
+      if (good) sug.add(k);
+    }
+    return { set, sug };
+  }
+
+  refresh() {
+    this.ev = evaluate(this.s);
+    this.board.sync(this.s, this.ev);
+    this.renderPalette();
+    this.renderHud();
+    this.renderSteps();
+    this.repaint();
+    this.renderItem();
+    this.save();
+  }
+
+  repaint() {
+    if (this.sel) {
+      const { set, sug } = this.validCells(this.sel);
+      this.board.paint(set, sug, this.hover);
+      if (!set.size) this.toast(BY_ID[this.sel].katman === 'yuzey' && this.board.layer !== 'yuzey' ? 'Bu yapı yalnızca yüzeye kurulur.' : canPlace(this.s, this.sel, this.board.layer, 0, 0).why || 'Burada uygun kare yok.');
+    } else this.board.paint(null, null, null);
+  }
+
+  // ---------- Sol menü
+  renderPalette() {
+    const s = this.s, cnt = id => s.items.filter(i => i.id === id && !i.removed).length;
+    const builtIds = new Set(this.ev.working.map(i => i.id));
+    const groups = {};
+    for (const st of STRUCTURES) (groups[st.kat] ||= []).push(st);
+    let h = '';
+    for (const [k, list] of Object.entries(groups)) {
+      h += `<h4><i style="background:#${CATS[k].renk.toString(16).padStart(6, '0')}"></i>${CATS[k].ad}</h4>`;
+      for (const st of list) {
+        const locked = st.acilis > s.day, n = cnt(st.id), full = n >= st.limit;
+        const done = builtIds.has(st.id);
+        h += `<button class="pi ${this.sel === st.id ? 'on' : ''} ${locked ? 'lock' : ''}" data-id="${st.id}" ${locked || full ? 'disabled' : ''} title="${st.ne}">
+          <span class="ic">${ICON[st.id] || '■'}</span>
+          <span class="nm">${st.ad} ${badge(st.tag)}<small>${locked ? `🔒 ${st.acilis}. gün açılır` : `${st.saat} sa · ${st.katman === 'yuzey' ? 'yüzey' : 'her iki kat'}${st.limit < 99 ? ` · ${n}/${st.limit}` : ''}`}</small></span>
+          ${st.ek ? '' : `<span class="ck ${done ? 'ok' : n ? 'yap' : ''}">${done ? '✓' : n ? '…' : ''}</span>`}
+        </button>`;
+      }
+    }
+    $('palette').innerHTML = h;
+  }
+
+  // ---------- Sağ panel: Yaşam · Enerji · Görev
+  renderHud() {
+    const s = this.s, ev = this.ev, sc = score(s, ev), cap = stockCap(s, ev);
+    $('day').textContent = `Mürettebat: ${GAME.crew} · Gün ${s.day}/${GAME.days}`;
+    $('pct').textContent = `%${Math.round(sc.total)}`;
+    $('pct-bar').style.width = `${Math.min(100, sc.total)}%`;
+    $('req').textContent = `${sc.yapi}/24`;
+    $('bilim').textContent = fmt(s.bilim, 0);
+    $('parts').innerHTML = Object.entries({ yasam: 'Yaşam desteği', yapi: 'Yapı tamamlama', murettebat: 'Mürettebat kapasitesi', enerji: 'Enerji dengesi', ikmal: 'Az ikmal' })
+      .map(([k, a]) => `<li>${a}<b>${fmt(sc.parts[k], 0)}/${GAME.weights[k]}</b></li>`).join('');
+    const need = { o2: NEED.o2.value * GAME.crew, su: NEED.su.value * GAME.crew, gida: NEED.gida.value * GAME.crew };
+    let h = '';
+    for (const k of ['o2', 'su', 'gida']) {
+      const v = s.stock[k], rate = ev.rates[k], days = rate < 0 ? v / -rate : Infinity;
+      const frac = v / cap[k], low = frac < 0.2 || days < 2;
+      h += `<div class="res ${low ? 'low' : ''}" data-br="${k}">
+        <div class="rl"><span>${RES[k]}</span><b>${fmt(v)} kg</b><em class="${rate < 0 ? 'neg' : 'pos'}">${sgn(rate)}/gün</em></div>
+        <div class="bar"><i style="width:${Math.min(100, frac * 100)}%"></i></div>
+        <small>İhtiyaç ${fmt(need[k])} kg/gün ${badge('NASA')} · ${days === Infinity ? 'artıyor' : `${fmt(days, 0)} gün yeter`}</small>
+        <ul class="br" hidden>${ev.br[k].map(b => `<li>${b.ad}<b class="${b.v < 0 ? 'neg' : 'pos'}">${sgn(b.v)}</b></li>`).join('')}</ul></div>`;
+    }
+    h += `<div class="res ${s.morale < 30 ? 'low' : ''}"><div class="rl"><span>Moral ${badge('Oyun')}</span><b>${Math.round(s.morale)}/100</b><em class="${ev.dMorale < 0 ? 'neg' : 'pos'}">${sgn(ev.dMorale, 0)}/gün</em></div>
+      <div class="bar"><i style="width:${s.morale}%"></i></div><small>${ev.capacity >= GAME.crew ? 'Uyku yeri yeterli' : `Uyku yeri ${ev.capacity}/${GAME.crew} kişi`} · ${ev.working.some(i => i.id === 'hijyen') ? 'hijyen var' : 'hijyen yok'}${ev.reactorNear ? ' · reaktör çok yakın!' : ''}</small></div>`;
+    $('life').innerHTML = h;
+    const net = ev.prod - ev.load;
+    $('energy').innerHTML = `<div class="res ${ev.blackout ? 'low' : ''}" data-br="guc"><div class="rl"><span>Güç</span><b>${fmt(ev.prod)} / ${fmt(ev.load)} kW</b><em class="${net < 0 ? 'neg' : 'pos'}">${sgn(net)}</em></div>
+      <div class="bar"><i style="width:${ev.cap ? Math.min(100, s.battery / ev.cap * 100) : 0}%"></i></div>
+      <small>${ev.cap ? `Batarya ${fmt(s.battery / 1000)} / ${fmt(ev.cap / 1000)} MWh` : 'Batarya yok'} · ${ev.isNight ? '☾ Ay gecesi: güneş 0 kW' : `☀ Gündüz · gece ${GAME.sunsetDay}. günde`}${ev.overheat ? ' · <b class="neg">soğutma yetersiz</b>' : ''}</small>
+      <ul class="br" hidden>${ev.br.guc.map(b => `<li>${b.ad}<b class="${b.v < 0 ? 'neg' : 'pos'}">${sgn(b.v)} kW</b></li>`).join('') || '<li>Henüz güç yapısı yok</li>'}</ul></div>`;
+    document.querySelectorAll('[data-br]').forEach(r => r.onclick = () => { const ul = r.querySelector('.br'); ul.hidden = !ul.hidden; });
+    // Olay şeridi
+    const up = upcomingEvents(s);
+    $('events').innerHTML = up.map(e => `<span class="${e.kalan === 0 ? 'now' : ''}">${e.kalan === 0 ? 'Bugün' : `${e.kalan} gün sonra`}: <b>${e.ad}</b></span>`).join('') || '';
+    $('events').hidden = !up.length;
+    // İnşaat kuyruğu
+    const bp = buildPlan(s);
+    const q = s.items.filter(i => !i.removed && (!i.built || i.sokum));
+    $('queue').innerHTML = q.length ? q.map(it => { const p = bp.plan.find(x => x.it === it); return `<li>${ICON[it.id] || ''} ${BY_ID[it.id].ad}${it.sokum ? ' (sökülüyor)' : ''}<b>${it.kalan} sa${p ? (p.bitecek ? ' · bugün biter' : '') : ' · sırada'}</b></li>`; }).join('') : '<li class="muted">Boş: soldan bir yapı seç</li>';
+    $('queue-h').textContent = `İnşaat · bugün ${GAME.buildSlots * 24 - bp.kalanSaat}/${GAME.buildSlots * 24} ekip-saat`;
+    // Çalışmayan yapılar
+    const bad = ev.active.filter(i => ev.status[i.uid] && !ev.status[i.uid].ok);
+    $('problems').innerHTML = bad.map(i => `<li data-uid="${i.uid}">⚠ <b>${BY_ID[i.id].ad}</b> ${ev.status[i.uid].why}</li>`).join('');
+    $('problems').hidden = !bad.length;
+    $('problems').querySelectorAll('li').forEach(li => li.onclick = () => { const it = s.items.find(i => i.uid == li.dataset.uid); this.goLayer(it.layer); this.selItem = it.uid; this.renderItem(); });
+  }
+
+  // ---------- Öğretici: sıradaki adım + kısa yol haritası
+  renderSteps() {
+    const s = this.s, ev = this.ev, any = id => s.items.some(i => i.id === id && !i.removed);
+    const steps = [
+      ['Çukur tabanında asansörün yanına <b>Koridor</b>', any('koridor') || any('havakilidi'), 'cukur'],
+      ['Koridora bitişik <b>Yaşam desteği</b> (oksijen)', any('yasam'), 'cukur'],
+      ['<b>2 Uyku alanı</b> (mor kareler korunaklı)', s.items.filter(i => i.id === 'uyku' && !i.removed).length >= 2, 'cukur'],
+      ['Yüzeye <b>Reaktör</b> (asansörden ≥3 kare)', any('reaktor'), 'yuzey'],
+      ['<b>Günü bitir</b>: inşaatlar ilerler', s.day > 1, null],
+      ['2. gün: <b>Su geri kazanım</b>, <b>Röle</b>, <b>Batarya</b>', any('sugeri') && any('role') && any('batarya'), null],
+      ['6. gün Ay gecesi, 7. gün güneş patlaması: <b>Sığınak</b>', any('siginak'), null],
+      [`Zorunlu 24 yapının hepsi (${score(s, ev).yapi}/24)`, score(s, ev).yapi >= 24, null],
+    ];
+    const cur = steps.findIndex(x => !x[1]);
+    $('hint').innerHTML = s.over ? '' : `<b>Sıradaki:</b> ${nextHint(s, ev)}`;
+    $('steps').innerHTML = steps.map(([t, d], i) => `<li class="${d ? 'done' : i === cur ? 'cur' : ''}">${d ? '✓' : i + 1}. ${t}</li>`).join('');
+  }
+
+  // ---------- Tıklanan kurulu yapının kartı
+  renderItem() {
+    const card = $('item');
+    const it = this.s.items.find(i => i.uid === this.selItem && !i.removed);
+    if (!it) { card.hidden = true; return; }
+    const st = BY_ID[it.id], ev = this.ev, stt = ev.status[it.uid], ef = ev.eff[it.uid];
+    card.hidden = false;
+    card.innerHTML = `<button class="x" id="item-x">×</button><h3>${ICON[it.id] || ''} ${st.ad} ${badge(st.tag)}</h3><p>${st.ne}</p>
+      <p>${!it.built ? `🏗 İnşaatta: ${it.kalan} saat kaldı` : it.sokum ? '🔧 Sökülüyor' : stt?.ok ? `✓ Çalışıyor · verim %${Math.round((ef?.e || 1) * 100)}` : `⚠ ${stt?.why || 'Çalışmıyor'}`}</p>
+      ${ef?.adj?.length ? `<p class="muted">Komşuluk: ${ef.adj.join(', ')}</p>` : ''}${st.src ? `<p class="muted">Kaynak: ${st.src}</p>` : ''}
+      <div class="row"><button id="item-rot">Döndür (R)</button><button id="item-del" class="warn">${it.built ? 'Sök (¼ süre)' : 'İptal et'}</button></div>`;
+    $('item-x').onclick = () => { this.selItem = null; this.renderItem(); };
+    $('item-rot').onclick = () => { rotate(this.s, it.uid); this.refresh(); };
+    $('item-del').onclick = () => { remove(this.s, it.uid); this.selItem = null; this.toast(`${st.ad} ${it.built ? 'sökülecek' : 'iptal edildi'}.`); this.refresh(); };
+  }
+
+  toast(msg, kind = '') {
+    const t = document.createElement('div'); t.className = `toast ${kind}`; t.innerHTML = msg;
+    $('toasts').appendChild(t); setTimeout(() => t.remove(), 3800);
+  }
+
+  goLayer(l) {
+    this.board.setLayer(l);
+    document.querySelectorAll('[data-layer]').forEach(b => b.classList.toggle('on', b.dataset.layer === l));
+    this.board.clearGhost(); this.repaint();
+  }
+
+  select(id) {
+    this.sel = this.sel === id ? null : id; this.selItem = null; this.renderItem();
+    if (this.sel && BY_ID[this.sel].katman === 'yuzey' && this.board.layer !== 'yuzey') { this.goLayer('yuzey'); this.toast(`${BY_ID[this.sel].ad} yalnızca yüzeye kurulur: yüzeye geçildi.`); }
+    if (!this.sel) { this.board.clearGhost(); $('preview').hidden = true; }
+    else this.toast(`<b>${BY_ID[this.sel].ad}</b>: yeşil karelere tıkla. Parlak yeşil = önerilen yer. Sağ tık / Esc: vazgeç.`);
+    document.body.classList.remove('sheet-palette');
+    this.renderPalette(); this.repaint();
+  }
+
+  onMove(e) {
+    const cell = this.board.pick(e.clientX, e.clientY);
+    if (!this.sel || !cell) { this.board.clearGhost(); $('preview').hidden = true; if (this.hover) { this.hover = null; this.repaint(); } return; }
+    if (this.hover && this.hover.c === cell.c && this.hover.r === cell.r) return;
+    const v = canPlace(this.s, this.sel, cell.layer, cell.c, cell.r);
+    this.hover = { c: cell.c, r: cell.r, ok: v.ok };
+    this.board.showGhost(this.sel, cell.layer, cell.c, cell.r, this.rot, v.ok);
+    this.repaint();
+    const pv = $('preview'); pv.hidden = false;
+    pv.style.left = `${e.clientX + 18}px`; pv.style.top = `${e.clientY + 14}px`;
+    if (!v.ok) { pv.innerHTML = `<b class="neg">Kurulamaz:</b> ${v.why}`; return; }
+    const p = previewDelta(this.s, this.sel, cell.layer, cell.c, cell.r);
+    const row = (a, v, u = '', d = 1) => Math.abs(v) > 0.05 ? `<li>${a}<b class="${v < 0 ? 'neg' : 'pos'}">${sgn(v, d)}${u}</b></li>` : '';
+    pv.innerHTML = `<b>${BY_ID[this.sel].ad}</b> · ${BY_ID[this.sel].saat} saat${p.ok ? '' : `<div class="neg">⚠ Kurulunca çalışmaz: ${p.why}</div>`}
+      <ul>${row('Oksijen', p.d.o2, ' kg/gün')}${row('Su', p.d.su, ' kg/gün')}${row('Gıda', p.d.gida, ' kg/gün')}${row('Güç', p.d.kw, ' kW')}${row('Moral', p.d.moral, '/gün', 0)}${row('Başarı', p.d.puan, ' puan', 1)}</ul>
+      ${p.adj.length ? `<small>Komşuluk: ${p.adj.join(', ')}</small>` : ''}`;
+  }
+
+  onClick(e) {
+    const cell = this.board.pick(e.clientX, e.clientY);
+    if (!cell) return;
+    if (this.sel) {
+      const r = place(this.s, this.sel, cell.layer, cell.c, cell.r, this.rot);
+      if (!r.ok) { this.toast(`Kurulamaz: ${r.why}`, 'bad'); return; }
+      const st = BY_ID[this.sel];
+      const p = previewDelta(this.s, this.sel, cell.layer, cell.c, cell.r);
+      this.toast(`🏗 ${st.ad} inşaat kuyruğuna girdi (${st.saat} saat).${p.ok ? '' : ` <span class="neg">Dikkat: ${p.why}</span>`}`, p.ok ? 'good' : 'bad');
+      const left = st.limit - this.s.items.filter(i => i.id === this.sel && !i.removed).length;
+      if (left <= 0 || !['koridor', 'yol'].includes(this.sel)) { this.sel = null; this.board.clearGhost(); $('preview').hidden = true; }
+      this.hover = null; this.refresh();
+      return;
+    }
+    const it = this.board.itemAtCell(this.s, cell.c, cell.r);
+    this.selItem = it ? it.uid : null; this.renderItem();
+    if (cell.shaft) this.toast('⇅ Asansör: yüzey ile çukur tabanını bağlar. Basınçlı modüller yanına kurulabilir; yüzeydeki asansör girişi güç menzilindeyse çukur da beslenir.');
+  }
+
+  nextDay() {
+    if (this.s.over) return this.report();
+    const before = { ...this.s.stock, morale: this.s.morale, day: this.s.day };
+    const msgs = endDay(this.s);
+    this.refresh();
+    if (this.s.over) return this.report();
+    const s = this.s, ev = this.ev;
+    const opened = STRUCTURES.filter(st => st.acilis === s.day).map(st => st.ad);
+    const rows = ['o2', 'su', 'gida'].map(k => `<li>${RES[k]}<b>${fmt(before[k])} → ${fmt(s.stock[k])} kg</b></li>`).join('') + `<li>Moral<b>${Math.round(before.morale)} → ${Math.round(s.morale)}</b></li>`;
+    $('daysum').innerHTML = `<h2>${before.day}. gün bitti</h2>
+      <ul class="msgs">${msgs.map(m => `<li>${m}</li>`).join('') || '<li class="muted">Sakin bir gün.</li>'}</ul>
+      <ul class="kv">${rows}</ul>
+      ${opened.length ? `<p>🔓 Bugün açılan yapılar: <b>${opened.join(', ')}</b></p>` : ''}
+      ${upcomingEvents(s).map(e => `<p class="warnline">⏳ ${e.kalan === 0 ? 'Bugün' : `${e.kalan} gün sonra`}: <b>${e.ad}</b> — ${e.ne}</p>`).join('')}
+      <p class="muted">Sıradaki: ${nextHint(s, ev)}</p><button class="primary" id="daysum-ok">${s.day}. güne başla</button>`;
+    $('daysum-wrap').hidden = false;
+    $('daysum-ok').onclick = () => { $('daysum-wrap').hidden = true; };
+  }
+
+  report() {
+    const s = this.s, ev = this.ev, sc = score(s, ev);
+    const built = new Set(ev.working.map(i => i.id));
+    const missing = REQUIRED.filter(id => !built.has(id));
+    const per = GAME.weights.yapi / 24;
+    $('report').innerHTML = `<h2>${s.won ? 'Görev tamamlandı' : 'Görev başarısız'}</h2><p>${s.reason}</p>
+      <div class="big">%${Math.round(sc.total)}</div><p class="muted">Hedef %80 · çoğu oyun %40–50 civarında biter</p>
+      <ul class="kv">${Object.entries({ yasam: 'Yaşam desteği', yapi: 'Yapı tamamlama', murettebat: 'Mürettebat kapasitesi', enerji: 'Enerji dengesi', ikmal: 'Az ikmal' }).map(([k, a]) => `<li>${a}<b>${fmt(sc.parts[k], 1)}/${GAME.weights[k]}</b></li>`).join('')}</ul>
+      <p><b>Zorunlu 24'ten ${sc.yapi} yapı tamamlandı.</b>${missing.length ? ` Eksikler (her biri −${fmt(per, 2)} puan): ${missing.map(id => BY_ID[id].ad).join(', ')}.` : ' Hepsi kuruldu.'}</p>
+      <p>Bilim puanı: ${fmt(s.bilim, 0)} · İkmal: ${s.ikmalUsed} kez</p>
+      <button class="primary" id="again">Tekrar dene</button>`;
+    $('report-wrap').hidden = false;
+    $('again').onclick = () => { localStorage.removeItem(SAVE); $('report-wrap').hidden = true; this.board.items.forEach(r => this.board.groups[r.layer].remove(r.obj)); this.board.items.clear(); this.load(); this.s = newGame(); this.refresh(); };
+  }
+
+  bind() {
+    $('palette').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b && !b.disabled) this.select(b.dataset.id); });
+    document.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => this.goLayer(b.dataset.layer));
+    const cv = $('board');
+    cv.addEventListener('pointermove', e => this.onMove(e));
+    cv.addEventListener('click', e => this.onClick(e));
+    cv.addEventListener('contextmenu', e => { e.preventDefault(); if (this.sel) this.select(this.sel); });
+    cv.addEventListener('wheel', e => { e.preventDefault(); this.board.zoom = Math.min(2.6, Math.max(0.7, this.board.zoom * (e.deltaY < 0 ? 1.1 : 0.9))); this.board.updateCam(); }, { passive: false });
+    let drag = null;
+    cv.addEventListener('pointerdown', e => { if (e.button === 1 || e.button === 2 || e.shiftKey) drag = { x: e.clientX, y: e.clientY, px: this.board.pan.x, py: this.board.pan.y }; });
+    addEventListener('pointerup', () => drag = null);
+    addEventListener('pointermove', e => { if (!drag) return; const k = 0.12 / this.board.zoom; this.board.pan.set(drag.px - (e.clientX - drag.x) * k, drag.py - (e.clientY - drag.y) * k); this.board.updateCam(); });
+    addEventListener('keydown', e => {
+      if (e.key === 'Escape') { if (this.sel) this.select(this.sel); this.selItem = null; this.renderItem(); }
+      if (e.key.toLowerCase() === 'r') { if (this.sel) { this.rot = (this.rot + 1) % 4; this.hover = null; } else if (this.selItem) { rotate(this.s, this.selItem); this.refresh(); } }
+      if (e.key === '1') this.goLayer('yuzey'); if (e.key === '2') this.goLayer('cukur');
+    });
+    $('end-day').onclick = () => this.nextDay();
+    $('help').onclick = () => { $('intro').hidden = false; };
+    $('intro-go').onclick = () => { $('intro').hidden = true; localStorage.setItem('marius-intro-v2', '1'); };
+    $('restart').onclick = () => { if (confirm('Oyun baştan başlasın mı?')) { localStorage.removeItem(SAVE); this.board.items.forEach(r => this.board.groups[r.layer].remove(r.obj)); this.board.items.clear(); this.s = newGame(); this.sel = null; this.refresh(); } };
+    $('parts-t').onclick = () => { $('parts').hidden = !$('parts').hidden; };
+    document.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => { const k = `sheet-${b.dataset.sheet}`, on = !document.body.classList.contains(k); document.body.classList.remove('sheet-palette', 'sheet-panel'); document.body.classList.toggle(k, on); });
+    // Dokunmatik: ilk dokunuş önizler, ikinci dokunuş kurar
+    cv.addEventListener('touchend', e => { const t = e.changedTouches[0]; const cell = this.board.pick(t.clientX, t.clientY); if (!cell || !this.sel) return; e.preventDefault(); if (this.hover && this.hover.c === cell.c && this.hover.r === cell.r) this.onClick({ clientX: t.clientX, clientY: t.clientY }); else this.onMove({ clientX: t.clientX, clientY: t.clientY }); }, { passive: false });
+  }
+}
+
+window.app = new App();
+// Tanıtım kaydı ve test için: makul oyuncunun bugünkü hamlelerini yapar (?demo)
+window.app.demoMoves = function () { const m = movesForDay(this.s); this.refresh(); return m; };

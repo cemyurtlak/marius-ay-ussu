@@ -1,0 +1,257 @@
+// ============================================================
+// OYUN TAHTASI (3D): iki düz ızgara (yüzey ve çukur tabanı),
+// yapı modelleri (varliklar/ içinde GLB varsa onlar, yoksa js/oyun/modeller.js),
+// seçim/önizleme, durum işaretleri. Kurallar engine.js'te.
+// ============================================================
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GRID, BY_ID, CATS } from '../game/data.js';
+import { cellKind, isShaft } from '../game/engine.js';
+import { buildModel } from './modeller.js';
+
+// Ekranda iki katman aynı boyda görünsün diye ortak kare boyu
+const CELL = 4;
+const LAYERS = {
+  yuzey: { cols: GRID.yuzey.cols, rows: GRID.yuzey.rows },
+  cukur: { cols: GRID.cukur.cols, rows: GRID.cukur.rows },
+};
+const KIND_COLOR = { yuzey: 0x5b5a57, acik: 0x6b5f52, ortulu: 0x4b3f6e };
+
+// Kategori simgeleri (sade blokların üstünde ve menüde)
+export const ICON = {
+  reaktor: '☢', batarya: '🔋', role: '⚡', menzil: '📡', yasam: '🫧', uyku: '🛏', mutfak: '🍲', hijyen: '🚿',
+  sera: '🌱', revir: '✚', koridor: '▭', havakilidi: '🚪', inis: '🚀', garaj: '🚙', park: 'P', yol: '═',
+  kargo: '📦', sivi: '💧', sugeri: '♻', rafineri: '⛏', merkez: '★', sogutma: '❄', siginak: '🛡', bilim: '🔬', gunes: '☀',
+};
+
+export function cellToWorld(layer, c, r) {
+  const L = LAYERS[layer];
+  return new THREE.Vector3((c - L.cols / 2 + 0.5) * CELL, 0, (r - L.rows / 2 + 0.5) * CELL);
+}
+
+function iconTexture(txt, bg) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const g = cv.getContext('2d');
+  g.fillStyle = bg; g.beginPath(); g.arc(64, 64, 56, 0, Math.PI * 2); g.fill();
+  g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke();
+  g.font = '64px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(txt, 64, 70);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+export class Board {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    this.renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.shadowMap.enabled = true;
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0x07090d);
+    this.camera = new THREE.PerspectiveCamera(38, 1, 1, 2000);
+    this.scene.add(new THREE.HemisphereLight(0xdde6ff, 0x2a241d, 1.1));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+    sun.position.set(-40, 80, 30); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 1, far: 300 });
+    this.scene.add(sun); this.sun = sun;
+    this.stars();
+
+    this.layer = 'cukur';
+    this.groups = {};
+    this.cells = {};          // layer → Mesh[]
+    for (const l of Object.keys(LAYERS)) this.buildLayer(l);
+    this.items = new Map();   // uid → { obj, key }
+    this.models = {};         // id → gltf scene
+    this.iconTex = {};
+    this.ghost = null;
+    this.ray = new THREE.Raycaster();
+    this.zoom = 1; this.pan = new THREE.Vector2();
+    this.setLayer('cukur');
+    const ro = new ResizeObserver(() => this.resize()); ro.observe(canvas.parentElement);
+    this.resize();
+    const loop = () => { this.renderer.render(this.scene, this.camera); this.raf = requestAnimationFrame(loop); };
+    loop();
+  }
+
+  stars() {
+    const g = new THREE.BufferGeometry(), p = [];
+    for (let i = 0; i < 1500; i++) { const v = new THREE.Vector3().randomDirection().multiplyScalar(900); if (v.y > -100) p.push(v.x, Math.abs(v.y), v.z); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+    this.scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 1.4, sizeAttenuation: false })));
+  }
+
+  buildLayer(layer) {
+    const L = LAYERS[layer], grp = new THREE.Group();
+    const W = L.cols * CELL, H = L.rows * CELL;
+    // Zemin: regolit rengi, kenarı geniş
+    const ground = new THREE.Mesh(new THREE.CircleGeometry(Math.max(W, H) * 0.9, 64), new THREE.MeshStandardMaterial({ color: layer === 'yuzey' ? 0x3d3b38 : 0x2b2521, roughness: 1 }));
+    ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; ground.receiveShadow = true; grp.add(ground);
+    const cells = [];
+    const geo = new THREE.BoxGeometry(CELL * 0.94, 0.12, CELL * 0.94);
+    for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
+      const kind = cellKind(layer, c, r);
+      if (!kind) continue;
+      const shaft = isShaft(layer, c, r);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: shaft ? 0x2f7fd0 : KIND_COLOR[kind], roughness: 0.95 }));
+      m.position.copy(cellToWorld(layer, c, r)); m.receiveShadow = true;
+      m.userData = { layer, c, r, kind, shaft, base: m.material.color.getHex() };
+      grp.add(m); cells.push(m);
+      if (shaft) {   // asansör: iki katmanı bağlar
+        const t = new THREE.Mesh(new THREE.CylinderGeometry(CELL * 0.32, CELL * 0.32, 6, 16, 1, true), new THREE.MeshStandardMaterial({ color: 0x5aa9ff, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
+        t.position.copy(m.position).setY(3); grp.add(t);
+        const s = this.label('⇅ Asansör', '#2f7fd0'); s.position.copy(m.position).setY(7.5); grp.add(s);
+      }
+    }
+    if (layer === 'yuzey') {   // çukur ağzı: karanlık delik
+      const hole = new THREE.Mesh(new THREE.CircleGeometry(9.2, 48), new THREE.MeshBasicMaterial({ color: 0x000000 }));
+      hole.rotation.x = -Math.PI / 2; hole.position.y = 0.02; grp.add(hole);
+      const s = this.label('Marius çukuru (65 m)', '#000000aa'); s.position.set(0, 4, 0); grp.add(s);
+    } else {                   // kaya tavanı kenarı (mor bölge) bilgisi
+      const s = this.label('Mor: kaya tavanı altı', '#4b3f6ecc'); s.position.set(0, 3, -L.rows * CELL / 2 - 3); grp.add(s);
+    }
+    this.cells[layer] = cells; this.groups[layer] = grp;
+    grp.visible = false; this.scene.add(grp);
+  }
+
+  label(text, bg) {
+    const cv = document.createElement('canvas'), g = cv.getContext('2d');
+    g.font = '600 34px Inter,Segoe UI,sans-serif';
+    const w = Math.ceil(g.measureText(text).width) + 36; cv.width = w; cv.height = 56;
+    g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, w, 56, 14); g.fill();
+    g.font = '600 34px Inter,Segoe UI,sans-serif'; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(text, 18, 30);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+    sp.scale.set(w / 56 * 1.1, 1.1, 1); sp.renderOrder = 10; return sp;
+  }
+
+  setLayer(layer) {
+    this.layer = layer;
+    for (const [l, g] of Object.entries(this.groups)) g.visible = l === layer;
+    if (layer === 'yuzey') { const p = cellToWorld('yuzey', 9, 10); this.zoom = 1.6; this.pan.set(p.x, p.z); } else { this.zoom = 1.05; this.pan.set(0, 0); }
+    this.updateCam();
+  }
+
+  updateCam() {
+    const L = LAYERS[this.layer], span = Math.max(L.cols, L.rows) * CELL;
+    const d = span * 1.55 / this.zoom;
+    this.camera.position.set(this.pan.x, d * 0.95, this.pan.y + d * 0.62);
+    this.camera.lookAt(this.pan.x, 0, this.pan.y);
+  }
+
+  resize() {
+    const p = this.canvas.parentElement, w = p.clientWidth, h = p.clientHeight;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h; this.camera.updateProjectionMatrix();
+  }
+
+  pick(clientX, clientY) {
+    const r = this.canvas.getBoundingClientRect();
+    const v = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+    this.ray.setFromCamera(v, this.camera);
+    const hit = this.ray.intersectObjects(this.cells[this.layer], false)[0];
+    return hit ? hit.object.userData : null;
+  }
+
+  // Seçili yapı için uygun kareleri boya; önerilen kareler daha parlak
+  paint(valid, suggest, hover) {
+    for (const m of this.cells[this.layer]) {
+      const { c, r, base } = m.userData, k = `${c},${r}`;
+      let col = base;
+      if (valid) col = valid.has(k) ? (suggest?.has(k) ? 0x3fbf6a : 0x2e6b45) : 0x3a2a2a;
+      if (hover && hover.c === c && hover.r === r) col = hover.ok ? 0x6fe39a : 0xd9534f;
+      m.material.color.setHex(col);
+      m.material.emissive?.setHex(valid && suggest?.has(k) ? 0x0d3a1c : 0x000000);
+    }
+  }
+
+  async loadModels() {
+    try {
+      const r = await fetch('varliklar/manifest.json', { cache: 'no-cache' });
+      if (!r.ok) return [];
+      const ids = (await r.json()).modeller || [];
+      const loader = new GLTFLoader();
+      await Promise.all(ids.map(async id => {
+        try { this.models[id] = (await loader.loadAsync(`varliklar/${id}.glb`)).scene; } catch (e) { console.warn('model', id, e); }
+      }));
+      return Object.keys(this.models);
+    } catch (e) { return []; }
+  }
+
+  makeObj(id) {
+    const st = BY_ID[id], g = new THREE.Group();
+    const model = this.models[id];
+    const flat = ['yol', 'koridor', 'park', 'inis'].includes(id);
+    if (model) {
+      const m = model.clone(true);
+      const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3());
+      const s = (CELL * 0.86) / Math.max(size.x, size.z);
+      m.scale.setScalar(s);
+      const b2 = new THREE.Box3().setFromObject(m), ctr = b2.getCenter(new THREE.Vector3());
+      m.position.set(-ctr.x, -b2.min.y + 0.06, -ctr.z);
+      m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      g.add(m);
+    } else {
+      const shp = buildModel(id, CELL);
+      shp.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+      g.add(shp); g.userData.arms = shp.userData.arms; g.userData.trackers = shp.userData.trackers;
+    }
+    if (!flat) {
+      const tex = this.iconTex[id] ||= iconTexture(ICON[id] || '■', '#' + CATS[st.kat].renk.toString(16).padStart(6, '0'));
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }));
+      sp.scale.set(1.5, 1.5, 1); sp.position.y = 4.6; sp.renderOrder = 5; g.add(sp); g.userData.icon = sp;
+    }
+    // Durum işareti (çalışmıyorsa kırmızı ünlem)
+    const warn = this.label('!', '#d9534f'); warn.scale.set(1.2, 1.2, 1); warn.position.set(1.4, 5.6, 0); warn.visible = false; g.add(warn); g.userData.warn = warn;
+    return g;
+  }
+
+  // Durumu sahneye yansıt
+  sync(s, ev) {
+    const alive = new Set();
+    for (const it of s.items) {
+      if (it.removed) continue;
+      alive.add(it.uid);
+      let rec = this.items.get(it.uid);
+      const modelKey = this.models[it.id] ? 'm' : 'b';
+      if (!rec || rec.key !== modelKey) {
+        if (rec) this.groups[rec.layer].remove(rec.obj);
+        const obj = this.makeObj(it.id);
+        obj.position.copy(cellToWorld(it.layer, it.c, it.r));
+        this.groups[it.layer].add(obj);
+        rec = { obj, key: modelKey, layer: it.layer }; this.items.set(it.uid, rec);
+      }
+      rec.obj.rotation.y = rec.obj.userData.arms ? 0 : it.rot * Math.PI / 2;
+      if (rec.obj.userData.arms) [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dc, dr], k) => {
+        const n = s.items.some(o => !o.removed && o.layer === it.layer && o.c === it.c + dc && o.r === it.r + dr && BY_ID[o.id].basincli) || isShaft(it.layer, it.c + dc, it.r + dr);
+        rec.obj.userData.arms[k].visible = n;
+      });
+      const building = !it.built || it.sokum;
+      const st = ev.status[it.uid];
+      rec.obj.traverse(o => {
+        if (o.isMesh && o.material) {
+          if (!o.userData.mat0) o.userData.mat0 = o.material;
+          if (building) { o.material = o.userData.ghostMat ||= new THREE.MeshStandardMaterial({ color: 0x9fc6ff, transparent: true, opacity: 0.35 }); }
+          else if (st && !st.ok) { o.material = o.userData.greyMat ||= new THREE.MeshStandardMaterial({ color: 0x55585e, roughness: 1 }); }
+          else o.material = o.userData.mat0;
+        }
+      });
+      rec.obj.userData.warn.visible = !building && !!st && !st.ok;
+      if (rec.obj.userData.icon) rec.obj.userData.icon.material.opacity = building ? 0.5 : 1;
+    }
+    for (const [uid, rec] of this.items) if (!alive.has(uid)) { this.groups[rec.layer].remove(rec.obj); this.items.delete(uid); }
+  }
+
+  showGhost(id, layer, c, r, rot, ok) {
+    this.clearGhost();
+    if (!id || layer !== this.layer) return;
+    const g = this.makeObj(id);
+    g.traverse(o => { if (o.isMesh) o.material = new THREE.MeshStandardMaterial({ color: ok ? 0x6fe39a : 0xd9534f, transparent: true, opacity: 0.55 }); });
+    g.userData.warn.visible = false;
+    g.position.copy(cellToWorld(layer, c, r)); g.rotation.y = rot * Math.PI / 2;
+    this.groups[layer].add(g); this.ghost = g;
+  }
+  clearGhost() { if (this.ghost) { this.ghost.parent?.remove(this.ghost); this.ghost = null; } }
+
+  itemAtCell(s, c, r) { return s.items.find(i => !i.removed && i.layer === this.layer && i.c === c && i.r === r); }
+}
