@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 8 · 20 Aralık 2026 · Proje direktörleri videosu
+**İstek:** DR videosunda Kimya Peyrovisaray ve Duygu Savur'un ikisinin de görevi anlatılsın; cümleler görev tanımı biçiminde olsun.
+
+**Yapılanlar:** DR kartı iki isimle yeniden yapıldı ("Proje Direktörleri"). Seslendirme Derya sesiyle yenilendi: direktörlük görevi (bilimsel yön, veri güvenilirliği, NASA kaynağı ile oyun kararının ayrımı, jüri sunumunun bilimsel içeriği) görev tanımı olarak anlatılıyor. Sunum sayfasındaki başlık da güncellendi.
+
+**Değişen dosyalar:** sunum/bireysel/dr.mp4, sunum/index.html, GELISTIRME_GUNLUGU.md
+
+**Test:** Video 20 sn, ses kesilmeden bitiyor.
+
 ## Aşama 7 · 20 Aralık 2026 · Telefon kontrolleri, demo reel, pitch, test raporu
 **İstek:** Gerekli olan her şey yapılsın.
 
