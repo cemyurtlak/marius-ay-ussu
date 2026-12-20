@@ -3,7 +3,7 @@ main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{fon
 .meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
 th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
 nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../../index.html">Oyun</a><a href="../../sunum/index.html">Takım sunumu</a><a href="faz-raporlari.html">Faz raporları</a><a href="../veri-belgesi.html">Veriler</a><a href="../karar-gunlugu.html">Karar günlüğü</a></nav><p class="meta">Marius Hills Ay Üssü · EarthBase Milli Ay Üssü App Tasarımı Hackathonu · Takım 11 (Yükseliş Koleji)</p><h1>Faz 4 · Oyun kuralları ve adaptasyon raporu</h1><p class="meta">
-**Sonuç:** Yarışmanın çekirdek kuralları NASA verisiyle oyuna uyarlandı. Makul bir oyuncu 10 günü **24/24 yapı ve %79 başarıyla** bitiriyor; özensiz oyuncu suyu ya da oksijeni bitirip erken kaybediyor. Yarışmanın beklentisi: çoğu oyun %40–50, iyi oyun %80.
+**Sonuç:** Oyuncu yalnızca yapı yerleştirmiyor; 4 astronotu yönetiyor: inşaata, onarıma, hasada ve bilim ölçümüne gönderiyor. Yarışmanın çekirdek kuralları NASA verisiyle oyuna uyarlandı. Makul bir oyuncu 10 günü **24/24 yapı ve %79 başarıyla** bitiriyor; özensiz oyuncu suyu ya da oksijeni bitirip erken kaybediyor. Yarışmanın beklentisi: çoğu oyun %40–50, iyi oyun %80.
 
 ## Kurallar
 | Kural | Oyunda | Etiket |
@@ -17,6 +17,10 @@ nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.
 | Gece | 6. gün başlar; güneş tarlası 0 kW | NASA (14,8 gün) |
 | Moral | Uyku yeri yetiyorsa +3, yoksa −5; hijyen +2/−3; reaktör yakınsa −5 | Oyun |
 | İkmal | İniş alanı varsa 5. gün; her ikmal "az ikmal" puanından −5 | Oyun |
+| Ekip (görev sistemi C) | 4 astronot, her biri günde 12 iş saati; yürüme kare başı 15 dk, asansör 30 dk. Boşta kalan saatler gün sonunda inşaata gider | Oyun (kit seçeneği C) |
+| Ekip görevleri | İnşa et · Onar (2 sa) · Hasat (2 sa, +3 kg gıda) · Filtre bakımı (2 sa, +1,5 kg O₂) · Bilim ölçümü (3 sa, +4 bilim) · Rover keşfi (4 sa, +6 bilim); her görev yapı başına günde 1 kez | Oyun |
+| Arıza / meteor | Çarpılan yapı 2 gün çalışmaz; bir astronot onarırsa hemen çalışır | Oyun |
+| Güneş patlaması | Sığınakta ya da mor karede olmayan her astronot moral −8 (revir varsa −4) | Oyun (NASA radyasyon ilkesi) |
 | Başarı | Yaşam 30 · Yapı 30 · Mürettebat 15 · Enerji 15 · Az ikmal 10 | Yarışma örneği |
 
 Bütün sayılar `js/game/data.js` içinde, kaynağıyla birlikte.
@@ -26,7 +30,8 @@ Bütün sayılar `js/game/data.js` içinde, kaynağıyla birlikte.
 
 | Oyuncu | Sonuç | Başarı | Yapı |
 | --- | --- | --- | --- |
-| Makul | 10 gün tamamlandı | %79 | 24/24 |
+| Makul (ekibi görevlere gönderiyor) | 10 gün tamamlandı | %79 | 24/24 |
+| Ekibi hiç yönetmeyen | 10. günde gıda bitti | %42 | 24/24 |
 | Özensiz (koridorsuz, reaktör girişte) | 6. günde su bitti | %13 | — |
 
 ## Adaptasyon notları
