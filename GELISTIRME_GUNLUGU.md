@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 6 · 20 Aralık 2026 · Yeni oynanış videosu
+**İstek:** Oyun değişti; video ve sesler gerekiyorsa yenilensin.
+
+**Yapılanlar:** 1 dakikalık oynanış videosu yeni oyundan kare kare kaydedildi: WASD ile yürüyüp inşa etme, gün sonu, asansör ve panel temizliği, Ay sıçrayıcısıyla çukura iniş, güneş patlamasında ekibi korumak, rover ile örnek toplama, 24/24 bitiş (%78). Seslendirme Derya sesiyle yeniden yapıldı. E istemi aynı karedeki yapının işini önce gösteriyor.
+
+**Değişen dosyalar:** sunum/gameplay.mp4, js/oyun/app.js, GELISTIRME_GUNLUGU.md
+
+**Test:** Video 60 sn, ses ve görüntü eşit; kayıt sırasında sayfa hatası yok.
+
 ## Aşama 5 · 20 Aralık 2026 · WASD ile serbest kontrol, rover, sıçrayıcı
 **İstek:** Astronot WASD ile kontrol edilsin; Ay yüzeyinde dolaşılsın, rover sürülsün, asansöre binilsin, güneş paneli temizlensin, uçan bir araç olsun.
 
