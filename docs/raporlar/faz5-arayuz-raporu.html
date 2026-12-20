@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faz 5 · Arayüz oluşumu raporu · Marius Hills Ay Üssü</title><style>body{margin:0;background:#0b0f15;color:#e8ecf2;font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{font-size:30px;margin:.2em 0}h2{color:#e2a93b;margin-top:1.6em;font-size:21px}
+.meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
+nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../../index.html">Oyun</a><a href="../../sunum/index.html">Takım sunumu</a><a href="faz-raporlari.html">Faz raporları</a><a href="../veri-belgesi.html">Veriler</a><a href="../karar-gunlugu.html">Karar günlüğü</a></nav><p class="meta">Marius Hills Ay Üssü · EarthBase Milli Ay Üssü App Tasarımı Hackathonu · Takım 11 (Yükseliş Koleji)</p><h1>Faz 5 · Arayüz oluşumu raporu</h1><p class="meta">
+**Sonuç:** Oyun tek ekranda okunur: solda yapılar ve görev adımları, ortada yukarıdan bakan yerleşim alanı, sağda üç gösterge grubu (Görev · Yaşam · Enerji). İlk kez açan biri "Sıradaki" ipucuyla ne yapacağını görür.
+
+![Oyun ekranı](../img/oyun-ekran.jpg)
+
+## Ekran düzeni
+| Bölge | Ne var |
+| --- | --- |
+| Üst çubuk | Kat seçimi (Yüzey / Çukur tabanı), "Mürettebat: 4 · Gün X/10", **Günü bitir** |
+| Sol | Sıradaki ipucu, 8 adımlık görev listesi, kategorilere ayrılmış 25 yapı (NASA/Oyun rozeti, süre, adet, açılma günü, ✓) |
+| Orta | 3D yerleşim alanı; seçilen yapı için uygun kareler yeşil, önerilen kareler parlak yeşil |
+| Sağ | Başarı %, zorunlu yapılar, bilim puanı · oksijen, su, gıda, moral (bar + sayı + günlük ±) · güç ve batarya · inşaat kuyruğu |
+
+## Yarışma ekran kurallarına uyum
+- En fazla 3 gösterge grubu; her göstergede bar + sayı + ± akış.
+- %20'nin altındaki kaynak kırmızı yanıp söner; çalışmayan yapının üstünde kırmızı "!".
+- Yerleştirmeden önce önizleme: oksijen, su, gıda, güç, moral ve başarıya etkisi (yeşil +, kırmızı −).
+- "Günü bitir" her zaman ekranda; olaylar geri sayımlı şeritte.
+- Her sayının yanında NASA ya da Oyun rozeti.
+- Gün sonu özeti ve bitiş raporu (24'ten kaçı kuruldu, eksikler ve kaybettirdiği puan, "Tekrar dene").
+- Telefonda alt sekmeler (Yapılar / Durum).
+
+## v1 → v2 değişikliği
+İlk sürümde ızgara çukurun 3D sahnesi içine sıkışmıştı ve ne yapılacağı anlaşılmıyordu. Test notlarına göre (Faz 6) oyun ekranı baştan yapıldı; takımın üs tasarımı, kesit ve gece enerjisi karşılaştırması **Sergi** sayfasında korunuyor.
+</p><p>Faz lideri ve sorumlusu: Defne Kaya · Arayüz oluşumundan sorumlu</p></main></body></html>

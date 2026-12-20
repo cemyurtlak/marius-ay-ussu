@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faz 6 · Claude Prompter – test ve cila raporu · Marius Hills Ay Üssü</title><style>body{margin:0;background:#0b0f15;color:#e8ecf2;font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{font-size:30px;margin:.2em 0}h2{color:#e2a93b;margin-top:1.6em;font-size:21px}
+.meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
+nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../../index.html">Oyun</a><a href="../../sunum/index.html">Takım sunumu</a><a href="faz-raporlari.html">Faz raporları</a><a href="../veri-belgesi.html">Veriler</a><a href="../karar-gunlugu.html">Karar günlüğü</a></nav><p class="meta">Marius Hills Ay Üssü · EarthBase Milli Ay Üssü App Tasarımı Hackathonu · Takım 11 (Yükseliş Koleji)</p><h1>Faz 6 · Claude Prompter – test ve cila raporu</h1><p class="meta">
+**Sonuç:** Oyun iki test eden kişi (Cem Yurtlak ve Claude) ve otomatik tarayıcı testleriyle denendi. En büyük sorun "ne yapacağımı anlamıyorum" idi; oyun ekranı baştan yapılarak çözüldü. Son sürümde tarayıcı hatası yok, 10 günlük oyun baştan sona oynanıyor.
+
+## Test eden kişiler
+| Kişi | Rol | Yöntem |
+| --- | --- | --- |
+| Cem Yurtlak | Danışman öğretmen (takım dışı) | İlk sürümü masaüstünde oynadı |
+| Claude (Anthropic) | Yapay zekâ test asistanı | Otomatik tarayıcı testi (Chrome, 1440×900 ve 390×844), 10 günlük oyunu oynatma, ekran görüntüsü inceleme |
+
+## Bulunan sorunlar ve çözümler
+| # | Sorun (v1) | Çözüm (v2) | Durum |
+| --- | --- | --- | --- |
+| 1 | Izgara çukurun 3D sahnesinde sıkışık, kareler zor seçiliyor | Yukarıdan bakan düz yerleşim alanı, iki kat sekmesi | ✔ |
+| 2 | Ne yapılacağı anlaşılmıyor | "Sıradaki" ipucu + 8 adımlık görev listesi | ✔ |
+| 3 | Nereye koyacağım belli değil | Uygun kareler yeşil, önerilenler parlak yeşil | ✔ |
+| 4 | Yüzeye özel yapı seçince çukurda kalınıyor | Seçimde doğru kata otomatik geçiş | ✔ |
+| 5 | Gün bitince ne olduğu görünmüyor | Gün sonu özeti: olaylar, kaynak değişimi, açılan yapılar | ✔ |
+| 6 | Neden çalışmadığı belirsiz | Kırmızı "!" + sağda tıklanabilir sorun listesi | ✔ |
+| 7 | Kurulan yapıyı söküp döndürmek zor | Yapı kartı: Döndür (R), Sök / İptal | ✔ |
+| 8 | Görüş adı eski ("Üs (içeri)") ipucunda kalmış | Metin düzeltildi | ✔ |
+| 9 | Sergi ile oyun aynı sayfada karışıyor | Oyun `index.html`, sergi `sergi.html` | ✔ |
+| 10 | Telefonda panel taşıyor | Alt sekmeli düzen, 390 px'te denendi | ✔ |
+| 11 | Denge doğrulanmamış | `tools/denge-testi.mjs`: makul oyuncu %79, 24/24 | ✔ |
+
+## Otomatik test sonuçları
+- Masaüstü ve telefon görünümünde sayfa hatasız açılıyor; konsolda betik hatası yok.
+- 10 gün boyunca her gün yerleştirme + "Günü bitir" oynatıldı: bitiş raporu "Görev tamamlandı, %79".
+- Kayıt (localStorage) yeniden yüklemede korunuyor; "Tekrar dene" oyunu sıfırlıyor.
+
+## Kullanılan Claude promptları (örnek)
+1. "Yol haritası sayfasındaki fazların 'bitti sayılır' maddelerini projemizin durumuyla tek tek karşılaştır, eksikleri listele."
+2. "Oyun şu an oynanamıyor; kurallar motorunu (engine.js) koruyarak ekranı yeni oyuncunun anlayacağı şekilde baştan yap."
+3. "Makul bir oyuncunun 10 günü oynayan bir denge testi yaz; 24 yapı sığıyor mu, başarı kaç çıkıyor?"
+</p><p>Faz lideri ve sorumlusu: Doruk Yılmaz · Claude Prompter – test ve kalite kontrolden sorumlu</p></main></body></html>
