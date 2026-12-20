@@ -17,6 +17,10 @@
 | İkmal | İniş alanı varsa 5. gün; her ikmal "az ikmal" puanından −5 | Oyun |
 | Ekip (görev sistemi C) | 4 astronot, her biri günde 12 iş saati; yürüme kare başı 15 dk, asansör 30 dk. Boşta kalan saatler gün sonunda inşaata gider | Oyun (kit seçeneği C) |
 | Ekip görevleri | İnşa et · Onar (2 sa) · Hasat (2 sa, +3 kg gıda) · Filtre bakımı (2 sa, +1,5 kg O₂) · Bilim ölçümü (3 sa, +4 bilim) · Rover keşfi (4 sa, +6 bilim); her görev yapı başına günde 1 kez | Oyun |
+| Serbest kontrol | Seçili astronot WASD ile yürür; E ile yakındaki yapıda iş yapar, asansöre biner, araca biner | Oyun |
+| Araçlar | Rover (garaj kurulunca): 3 kat hızlı, saatin %30'unu harcar, yapıların arasından geçemez. Ay sıçrayıcısı (iniş alanı kurulunca): uçar, çukurun ağzından 90 m aşağı iner; kaya tavanının altına giremez; her kalkış 0,5 kg su (elektrolizle yakıt) | Oyun |
+| Ay tozu | Güneş panelleri günde %8 tozlanır (iniş alanına yakınsa %16), üretim o kadar düşer; Panel temizliği (1,5 sa) sıfırlar | Oyun (Apollo 12 / Surveyor 3 tozu, NASA) |
+| Keşif noktaları | Yüzeyde 6 nokta: yürüyerek ya da rover ile gidilir, örnek alınır (1 sa, +3 bilim) | Oyun |
 | Arıza / meteor | Çarpılan yapı 2 gün çalışmaz; bir astronot onarırsa hemen çalışır | Oyun |
 | Güneş patlaması | Sığınakta ya da mor karede olmayan her astronot moral −8 (revir varsa −4) | Oyun (NASA radyasyon ilkesi) |
 | Başarı | Yaşam 30 · Yapı 30 · Mürettebat 15 · Enerji 15 · Az ikmal 10 | Yarışma örneği |
