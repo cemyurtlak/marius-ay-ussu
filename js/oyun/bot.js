@@ -72,9 +72,38 @@ export function movesForDay(s) {
   return moves;
 }
 
-export function playAll(s) {
+// Ekip görevleri: arızaları onar, günlük görevleri yap; kalan saat inşaata gider
+export function crewTasks(s) {
+  const done = [];
+  ensureCrew(s);
+  const ev = evaluate(s);
+  const jobs = [];
+  for (const it of s.items.filter(i => !i.removed && i.built)) {
+    if (it.disabledUntil >= s.day) jobs.push([it, 'onar']);
+    for (const [k, g] of Object.entries(GOREV)) if (g.yapi === it.id && ev.status[it.uid]?.ok) jobs.push([it, k]);
+  }
+  for (const [it, k] of jobs) {
+    const best = s.crew.map(a => ({ a, ac: actionsFor(s, a, it, ev).find(x => x.key === k) })).filter(x => x.ac && x.ac.ok).sort((x, y) => x.ac.walk - y.ac.walk)[0];
+    if (!best) continue;
+    const r = doAction(s, best.a.id, k, it.uid);
+    if (r.ok) { done.push(r.msg); s.ekipIs = (s.ekipIs || 0) + 1; }
+  }
+  // Güneş patlaması günü: herkes mor karelere / sığınağa
+  if (EVENTS.some(e => e.id === 'patlama' && e.gun === s.day)) for (const a of s.crew) {
+    if (a.layer === 'cukur' && cellKind('cukur', a.c, a.r) === 'ortulu') continue;
+    const spots = [];
+    for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) if (cellKind('cukur', c, r) === 'ortulu') { const rt = route(a, { layer: 'cukur', c, r }); if (rt) spots.push({ c, r, h: rt.saat }); }
+    spots.sort((x, y) => x.h - y.h);
+    if (spots[0] && moveTo(s, a.id, 'cukur', spots[0].c, spots[0].r).ok) done.push(`🛡 ${a.ad} kaya tavanının altına geçti.`);
+  }
+  return done;
+}
+
+export function playAll(s, opts = {}) {
   const log = [];
-  while (!s.over) { const m = movesForDay(s); const msgs = endDay(s); log.push({ m, msgs }); }
+  while (!s.over) { const m = movesForDay(s); const t = opts.gorevsiz ? [] : crewTasks(s); const msgs = endDay(s); log.push({ m, t, msgs }); }
   return log;
 }
 export { evaluate };
+import { ensureCrew, actionsFor, doAction, route, moveTo } from '../game/ekip.js';
+import { GOREV, EVENTS } from '../game/data.js';

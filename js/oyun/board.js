@@ -7,7 +7,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { GRID, BY_ID, CATS } from '../game/data.js';
 import { cellKind, isShaft } from '../game/engine.js';
-import { buildModel } from './modeller.js';
+import { buildModel, astronaut } from './modeller.js';
+import { EKIP } from '../game/data.js';
 
 // Ekranda iki katman aynı boyda görünsün diye ortak kare boyu
 const CELL = 4;
@@ -70,7 +71,9 @@ export class Board {
     this.setLayer('cukur');
     const ro = new ResizeObserver(() => this.resize()); ro.observe(canvas.parentElement);
     this.resize();
-    const loop = () => { this.renderer.render(this.scene, this.camera); this.raf = requestAnimationFrame(loop); };
+    this.crewObj = []; this.anims = new Map(); this.selCrew = null;
+    this.clock = new THREE.Clock();
+    const loop = () => { this.tick(this.clock.getDelta()); this.renderer.render(this.scene, this.camera); this.raf = requestAnimationFrame(loop); };
     loop();
   }
 
@@ -252,6 +255,69 @@ export class Board {
     this.groups[layer].add(g); this.ghost = g;
   }
   clearGhost() { if (this.ghost) { this.ghost.parent?.remove(this.ghost); this.ghost = null; } }
+
+  // ---------- Astronotlar
+  crewPos(a, i) {   // aynı karede üst üste binmesinler
+    const o = [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]][i % 4];
+    return cellToWorld(a.layer, a.c, a.r).add(new THREE.Vector3(o[0], 0.1, o[1]));
+  }
+  makeCrew(i) {
+    const g = new THREE.Group();
+    const body = astronaut(i + 1, 2.9); g.add(body); g.userData.body = body;
+    body.traverse(o => { if (o.isMesh) { o.castShadow = true; o.userData.crew = i; } });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 1.0, 32), new THREE.MeshBasicMaterial({ color: EKIP.renk[i], transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.08; ring.userData.crew = i; g.add(ring); g.userData.ring = ring;
+    const tag = this.label(String(i + 1), EKIP.renk[i]); tag.scale.set(0.9, 0.9, 1); tag.position.y = 3.8; g.add(tag); g.userData.tag = tag;
+    const hit = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 3.6, 8), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 1.5; hit.userData.crew = i; g.add(hit); g.userData.hit = hit;
+    return g;
+  }
+  syncCrew(crew, sel) {
+    this.selCrew = sel;
+    crew.forEach((a, i) => {
+      let g = this.crewObj[i];
+      if (!g) { g = this.crewObj[i] = this.makeCrew(i); g.userData.layer = a.layer; this.groups[a.layer].add(g); g.position.copy(this.crewPos(a, i)); }
+      if (this.anims.has(i)) return;
+      if (g.userData.layer !== a.layer) { this.groups[g.userData.layer].remove(g); this.groups[a.layer].add(g); g.userData.layer = a.layer; }
+      g.position.copy(this.crewPos(a, i));
+    });
+  }
+  pickCrew(clientX, clientY) {
+    const r = this.canvas.getBoundingClientRect();
+    const v = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+    this.ray.setFromCamera(v, this.camera);
+    const objs = this.crewObj.filter(g => g && g.userData.layer === this.layer).map(g => g.userData.hit);
+    const hit = this.ray.intersectObjects(objs, false)[0];
+    return hit ? hit.object.userData.crew : null;
+  }
+  // Yol boyunca yürüt; kat değişirse asansörden geçer
+  walk(i, path, done) {
+    const g = this.crewObj[i]; if (!g || !path || path.length < 2) { done?.(); return; }
+    this.anims.set(i, { path, k: 0, t: 0, done });
+  }
+  tick(dt) {
+    const T = 0.16;   // kare başına saniye
+    for (const [i, an] of this.anims) {
+      const g = this.crewObj[i];
+      an.t += dt;
+      while (an.t >= T && an.k < an.path.length - 1) { an.t -= T; an.k++; }
+      const a = an.path[an.k], b = an.path[Math.min(an.k + 1, an.path.length - 1)];
+      if (g.userData.layer !== a.layer) { this.groups[g.userData.layer].remove(g); this.groups[a.layer].add(g); g.userData.layer = a.layer; }
+      const pa = this.crewPos(a, i), pb = b.layer === a.layer ? this.crewPos(b, i) : pa;
+      g.position.lerpVectors(pa, pb, Math.min(1, an.t / T));
+      if (pb.distanceTo(pa) > 0.01) g.rotation.y = Math.atan2(pb.x - pa.x, pb.z - pa.z);
+      g.userData.body.position.y = Math.abs(Math.sin(an.t / T * Math.PI)) * 0.25;
+      if (an.k >= an.path.length - 1) { g.userData.body.position.y = 0; this.anims.delete(i); an.done?.(); }
+    }
+    const tt = performance.now() / 1000;
+    this.crewObj.forEach((g, i) => {
+      if (!g) return;
+      const on = this.selCrew === i;
+      g.userData.ring.scale.setScalar(on ? 1.25 + Math.sin(tt * 5) * 0.08 : 1);
+      g.userData.ring.material.opacity = on ? 1 : 0.6;
+      if (on && !this.anims.has(i)) g.userData.body.position.y = 0.12 + Math.sin(tt * 4) * 0.1;
+      else if (!this.anims.has(i)) g.userData.body.position.y = 0;
+    });
+  }
 
   itemAtCell(s, c, r) { return s.items.find(i => !i.removed && i.layer === this.layer && i.c === c && i.r === r); }
 }
