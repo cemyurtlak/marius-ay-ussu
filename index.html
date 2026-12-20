@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marius Hills Ay Üssü — Oyun</title>
+  <meta name="description" content="Marius Hills çukurunda 4 kişilik mürettebat için 10 günde 24 yapılı Ay üssü kurma simülasyonu. NASA verisine dayalı oksijen, su, gıda, enerji ve moral hesabı.">
+  <link rel="stylesheet" href="css/oyun.css">
+</head>
+<body>
+  <header id="top">
+    <div class="brand"><b>Marius Hills Ay Üssü</b><span>Ay'da keşfedilen ilk çukur · 14,09° K 303,23° D</span></div>
+    <nav class="layers">
+      <button data-layer="yuzey">Yüzey <kbd>1</kbd></button>
+      <button data-layer="cukur" class="on">Çukur tabanı (−90 m) <kbd>2</kbd></button>
+    </nav>
+    <div class="day"><span id="day">Mürettebat: 4 · Gün 1/10</span></div>
+    <button id="end-day" class="primary">Günü bitir ▸</button>
+    <nav class="links">
+      <button id="help" title="Nasıl oynanır">?</button>
+      <a href="sergi.html" title="Takımın üs tasarımı, kesit ve gece enerjisi karşılaştırması">Sergi</a>
+      <a href="inceleme.html" title="3D modelleri yakından incele">Modeller</a>
+      <a href="docs/veri-belgesi.html" target="_blank">Veriler</a>
+      <button id="restart" title="Baştan başla">↺</button>
+    </nav>
+  </header>
+
+  <aside id="left">
+    <div id="hint" class="hint"></div>
+    <details open class="stepsbox"><summary>Görev adımları</summary><ol id="steps"></ol></details>
+    <div class="ph">Yapılar <small>seç → yeşil kareye tıkla · <span class="b nasa">NASA</span> resmî kaynak · <span class="b oyun">Oyun</span> oyun kuralı</small></div>
+    <div id="palette"></div>
+  </aside>
+
+  <main id="stage">
+    <canvas id="board"></canvas>
+    <div id="events" hidden></div>
+    <div class="legend"><span><i class="lg-y"></i>Yüzey</span><span><i class="lg-a"></i>Çukur: açık gökyüzü</span><span><i class="lg-o"></i>Kaya tavanı altı (korunaklı)</span><span><i class="lg-s"></i>Asansör</span><span id="model-count"></span></div>
+    <div class="help-mini">Tekerlek: yakınlaş · Sağ tık/Shift sürükle: kaydır · R: döndür · Esc: vazgeç</div>
+  </main>
+
+  <aside id="right">
+    <section><h3>Görev</h3>
+      <div class="score"><span>Başarı</span><b id="pct">%0</b></div><div class="bar big"><i id="pct-bar"></i></div>
+      <div class="rl2"><span>Zorunlu yapılar</span><b id="req">0/24</b></div>
+      <div class="rl2"><span>Bilim puanı</span><b id="bilim">0</b></div>
+      <button id="parts-t" class="link">▸ Puan dağılımı <span class="b oyun">Oyun</span></button><ul id="parts" class="kv" hidden></ul>
+      <ul id="problems" hidden></ul>
+    </section>
+    <section><h3>Yaşam</h3><div id="life"></div></section>
+    <section><h3>Enerji</h3><div id="energy"></div></section>
+    <section><h3 id="queue-h">İnşaat</h3><ul id="queue" class="kv"></ul></section>
+  </aside>
+
+  <div id="item" class="card" hidden></div>
+  <div id="preview" class="tip" hidden></div>
+  <div id="toasts"></div>
+
+  <nav id="sheets"><button data-sheet="palette">Yapılar</button><button data-sheet="panel">Durum</button></nav>
+
+  <div id="intro" class="modal" hidden><div class="box">
+    <p class="eyebrow">Milli Ay Üssü · Marius Hills çukuru</p>
+    <h2>Kaya tavanının altında 10 gün</h2>
+    <p>Dört kişilik mürettebat Ay'da bulunan ilk çukura indi: 65 m çaplı, 90 m derin, üstünü 25 m kaya örten bir lav boşluğu. Görevin: <b>10 günde zorunlu 24 yapıyı kurup herkesi hayatta tutmak.</b> Hedef başarı %80.</p>
+    <ol>
+      <li><b>Soldan yapı seç, yeşil kareye tıkla.</b> Parlak yeşil kareler önerilen yer. Fareyle karenin üstüne gelince oksijen, su, gıda ve güce etkisi görünür.</li>
+      <li><b>İki kat var:</b> üstte <b>Yüzey</b>, altta <b>Çukur tabanı</b>. Asansör (mavi kare) ikisini bağlar. Mor kareler kaya tavanının altı: radyasyondan korunaklı.</li>
+      <li><b>Bağla ve besle:</b> basınçlı modüller koridora, hava kilidine ya da asansöre değmezse çalışmaz. Güç isteyenler reaktör ya da röle menzilinde olmalı.</li>
+      <li><b>Günü bitir:</b> inşaat ilerler (günde 2 ekip × 24 saat), kaynaklar hesaplanır, olaylar gelir. Oksijen, su ya da gıda biterse görev biter.</li>
+    </ol>
+    <p class="muted">Sayıların yanında <span class="b nasa">NASA</span> resmî kaynak, <span class="b oyun">Oyun</span> takımın oyun kuralı demektir. Kaynaklar: Veriler sayfası.</p>
+    <button class="primary" id="intro-go">Göreve başla</button>
+  </div></div>
+  <div id="daysum-wrap" class="modal" hidden><div class="box" id="daysum"></div></div>
+  <div id="report-wrap" class="modal" hidden><div class="box" id="report"></div></div>
+
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script type="module" src="js/oyun/app.js"></script>
+</body>
+</html>
