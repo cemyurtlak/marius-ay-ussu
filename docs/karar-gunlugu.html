@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>karar-gunlugu · Marius Hills Ay Üssü</title><style>body{margin:0;background:#0b0f15;color:#e8ecf2;font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{font-size:30px;margin:.2em 0}h2{color:#e2a93b;margin-top:1.6em;font-size:21px}
+.meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
+nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../index.html">Oyun</a><a href="raporlar/faz-raporlari.html">Faz raporları</a></nav><h1>Karar Günlüğü — Marius Hills Ay Üssü</h1>
+<p>Her önemli kararı buraya ekleyin: <strong>ne</strong> karar verdik, <strong>hangi seçenekler</strong> vardı, <strong>neden</strong> bunu seçtik, <strong>hangi veriye</strong> dayandık.
+En yeni karar en üstte.</p>
+<table>
+<thead>
+<tr>
+<th>Tarih</th>
+<th>Karar</th>
+<th>Değerlendirilen seçenekler</th>
+<th>Gerekçe</th>
+<th>Veri / kaynak</th>
+<th>Kim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-18</td>
+<td><strong>Faz 2 kararları:</strong> 24 yapı · 10 gün · 4 kişi · iki katlı ızgara (yüzey + çukur tabanı) · 4 olay (Ay gecesi, güneş patlaması, mikrometeor, arıza) · tur tabanlı</td>
+<td>14 gün; 6 kişi; yalnızca yüzey</td>
+<td>Yarışma önerileri + projemizin farkı olan çukur. Tüm kartlar: <code>docs/faz2-karar-kartlari.md</code></td>
+<td>Yarışma Görev sayfası; NASA BVAD</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td>Oyun modu (Faz 4–5) ana mod oldu; eski sabit üs "Sergi" modunda kalıyor</td>
+<td>Sergi modunu kaldırmak</td>
+<td>Enerji karşılaştırması ve kesit sunumda değerli</td>
+<td>Takım kararı</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td>Görüntü kalitesi seçilebilir; Tripo modelleri basit şekillerin yerine geçer</td>
+<td>Tek kalite; yalnızca kodla çizilen modüller</td>
+<td>Sunumda etkileyici görüntü (Ultra), zayıf bilgisayarda akıcılık (Normal). Tripo modelleri gelmezse simülasyon yine çalışır. Asansör şaftı kodla kalır (hareketli kabin)</td>
+<td>Görsel karar</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td>Kesit görünümünde modüller kesilmez; kaya dilimi şema olarak çizilir</td>
+<td>Her şeyi kes; yalnız araziyi kes</td>
+<td>Yaşam modüllerinin çoğu z &gt; 0 yarısında; kesilince kesit boş görünüyordu. Kaya dilimi katman çizgileri ve derinlik ölçüleriyle mimari sunuma uygun</td>
+<td>Görsel karar</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td>İniş pisti ~1 km uzağa taşındı, arazi 2,4 km'ye büyütüldü</td>
+<td>640 m (eski); ≥ 1 km</td>
+<td>Roket egzozunun kaldırdığı toz üsse ulaşmasın (README'deki kuralla uyum)</td>
+<td>Takım kuralı</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-18</td>
+<td>Gece enerjisi üç seçenekle karşılaştırılıyor; öneri: <strong>fisyon + küçük batarya</strong></td>
+<td>Li-iyon 12 MWh; RFC 18 MWh; fisyon 40 kWe + 0,5 MWh batarya</td>
+<td>1 yıllık simülasyon (120 kW güneş, tasarruf modu açık): Li-iyon kesintisiz ama ~86 t; RFC ~51 t ama %39 verim yüzünden 120 kW güneşle 111 saat kesinti, ≥ 130 kW gerekiyor; fisyon kesintisiz ve ~10 t. Tasarruf modu kapalıyken (46,7 kW) 40 kWe yetmiyor: tasarruf modu zorunlu kalır</td>
+<td>NASA FSP (40 kWe, &lt; 6 t); NASA/TM-20210014627 (RFC %39); JPL 2026 (Li-iyon 125–150 Wh/kg); <code>simulateYear()</code></td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Batarya kapasitesi 12 MWh (varsayım)</td>
+<td>6,5 MWh; 12 MWh; küçük nükleer reaktör</td>
+<td>Gece yükü ~29 kW × ~354 saat ≈ 10,3 MWh. 6,5 MWh ile simülasyonda gece yarısında enerji kesildi. 12 MWh çok ağır (Li-iyonla onlarca ton); alternatif olarak yenilenebilir yakıt hücresi ya da nükleer güç ileride değerlendirilecek</td>
+<td><code>js/sim.js</code> simülasyon sonucu</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Gece tasarruf modu varsayılan açık</td>
+<td>Sürekli tam yük; gece tasarruf</td>
+<td>Sera LED'i kısılır, laboratuvar kapanır: gece yükü 46,7 kW'tan 29 kW'a iner</td>
+<td><code>js/config.js</code></td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Tünel "bonus"; üs tünelsiz de çalışır</td>
+<td>Üssü tünele kurmak; çıkıntı altına kurmak</td>
+<td>Tünelin açık ve erişilebilir olduğu doğrulanmadı; çıkıntı LRO görüntüleriyle doğrulandı</td>
+<td>LROC NAC (PIA14004)</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Ekip 6 kişi, görev 1 yıl</td>
+<td>4 / 6 / 8 kişi</td>
+<td>Modül sayısı ve oksijen ihtiyacı için gerçekçi ölçek</td>
+<td>NASA BVAD: 0,82 kg O₂/kişi/gün</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Yaşam modülleri çıkıntının en derin yerinde</td>
+<td>Çukur ortası; çıkıntı altı</td>
+<td>Ortası açık gökyüzüne bakar (radyasyon, mikrometeor); çıkıntı altında 25 m kaya kalkan</td>
+<td>SELENE: tavan ~25 m</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Yer çekimi tüm sahnede 1,62 m/s²</td>
+<td>Konuma göre farklı değer</td>
+<td>Aday konumlar arasındaki fark &lt; %0,5, ihmal edilebilir</td>
+<td>GRAIL GRGM1200A</td>
+<td></td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Konum: Marius Hills çukuru</td>
+<td>Güney kutbu (Shackleton), Sükûnet Denizi çukuru, Reiner Gamma, Marius Hills</td>
+<td>Ay'da bulunan ilk çukur; doğal radyasyon ve sıcaklık koruması; volkanik arazi; çoğu takımın seçmeyeceği bir yer. Reiner Gamma ~200 km güneyde, bonus istasyon için</td>
+<td>LROC Pits Atlas, JAXA SELENE, NASA Diviner</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>Açık sorular</h2>
+<ul>
+<li>[ ] Çukur tabanındaki modüllerin kesin ölçüleri (kâğıt çizimi)</li>
+<li>[x] Gece enerjisi: batarya mı, yakıt hücresi mi, nükleer mi? → üçü de simülasyonda; öneri fisyon (2026-12-18)</li>
+<li>[ ] Fisyon reaktörünün üsse uzaklığı ve kalkanı (şu an ~500 m, regolit seti; kaynakla doğrulanacak)</li>
+<li>[ ] Güneş paneli kütlesi karşılaştırmaya eklenecek mi? (RFC daha çok panel istiyor)</li>
+<li>[ ] Gerçek yükseklik haritası (Moon Trek) indirilecek: araç hazır (<code>tools/dem_to_png.py</code>, data/README.md)</li>
+<li>[ ] Reiner Gamma istasyonu yapılacak mı (zaman kalırsa)?</li>
+</ul>
+<h2>20 Aralık 2026 · Oyun ekranı v2</h2>
+<ul>
+<li><strong>Karar:</strong> Oyun ekranı baştan yapıldı; eski sayfa "Sergi" olarak korundu.</li>
+<li><strong>Neden:</strong> Test eden kişi (danışman öğretmen) oyunu oynayamadı: ızgara çukur sahnesinde sıkışıktı, sıradaki adım belli değildi.</li>
+<li><strong>Sonuç:</strong> Yukarıdan bakan iki katlı ızgara, ipucu ve görev adımları; denge testi 24/24, %79.</li>
+<li><strong>Karar:</strong> 3D modeller kodla üretildi (29 model), NASA yüzey donanımları örnek alındı.</li>
+</ul></main></body></html>

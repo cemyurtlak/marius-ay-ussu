@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>veri-belgesi · Marius Hills Ay Üssü</title><style>body{margin:0;background:#0b0f15;color:#e8ecf2;font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{font-size:30px;margin:.2em 0}h2{color:#e2a93b;margin-top:1.6em;font-size:21px}
+.meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
+nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../index.html">Oyun</a><a href="raporlar/faz-raporlari.html">Faz raporları</a></nav><h1>Kullanılan Veriler ve Nedenleri — Marius Hills Ay Üssü</h1>
+<p><em>Teslim maddesi 3: tek sayfa. PDF'e çevirip Drive'a yükleyin ya da bu dosyanın GitHub linkini verin.</em></p>
+<p><strong>Amaç:</strong> Simülasyondaki her sayı ölçülmüş bir NASA (ya da JAXA) verisine veya açıkça yazılmış bir varsayıma dayanır.</p>
+<table>
+<thead>
+<tr>
+<th>Veri</th>
+<th>Simülasyonda kullanımı</th>
+<th>Değer</th>
+<th>Kaynak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Çukur konumu</td>
+<td>Güneş ve Dünya'nın gökyüzündeki yönü</td>
+<td>14,0917° K, 303,2299° D</td>
+<td>NASA LRO / LROC Pits Atlas — lroc.asu.edu/atlases/pits/1</td>
+</tr>
+<tr>
+<td>Çukur çapı ve çıkıntı</td>
+<td>3D çukur geometrisi</td>
+<td>~65 m, çıkıntı var</td>
+<td>NASA LRO NAC görüntüsü (PIA14004)</td>
+</tr>
+<tr>
+<td>Derinlik, tavan kalınlığı</td>
+<td>3D çukur geometrisi</td>
+<td>~90 m, ~25 m</td>
+<td>JAXA SELENE (Kaguya)</td>
+</tr>
+<tr>
+<td>Taban yüzeyi</td>
+<td>Kaya blokları</td>
+<td>Düz, kaya bloklarıyla kaplı</td>
+<td>LROC Pits Atlas</td>
+</tr>
+<tr>
+<td>Çukur içi sıcaklık</td>
+<td>Panel: çukur içi sıcaklık</td>
+<td>~17 °C (gölgede, sabit)</td>
+<td>NASA LRO Diviner (Horvath vd., 2022; Sükûnet çukuru) — Marius için varsayım</td>
+</tr>
+<tr>
+<td>Yüzey sıcaklığı</td>
+<td>Panel: yüzey sıcaklığı</td>
+<td>+127 °C / −173 °C</td>
+<td>NASA LRO Diviner</td>
+</tr>
+<tr>
+<td>Yer çekimi</td>
+<td>Astronot zıplaması</td>
+<td>1,62 m/s²</td>
+<td>NASA GRAIL (GRGM1200A)</td>
+</tr>
+<tr>
+<td>Gün-gece döngüsü</td>
+<td>Güneş hareketi, enerji</td>
+<td>29,53 Dünya günü</td>
+<td>Ay'ın sinodik ayı</td>
+</tr>
+<tr>
+<td>Oksijen tüketimi</td>
+<td>O₂ dengesi</td>
+<td>0,82 kg/kişi/gün</td>
+<td>NASA BVAD (NASA/TP-2015-218570)</td>
+</tr>
+<tr>
+<td>Li-iyon batarya</td>
+<td>Gece depolama kütlesi</td>
+<td>125–150 Wh/kg (modül)</td>
+<td>JPL, Brandon vd., Space Power Workshop 2026</td>
+</tr>
+<tr>
+<td>Rejeneratif yakıt hücresi</td>
+<td>Verim ve kütle</td>
+<td>~%39 gidiş-dönüş (Ay ekvatoru, 25 kW); Li-iyonun 2–3,4 katı enerji/kütle hedefi</td>
+<td>NASA/TM-20210014627; NASA GCD RFC yıllık değerlendirme 2023</td>
+</tr>
+<tr>
+<td>Fisyon reaktörü</td>
+<td>Sabit güç, kütle</td>
+<td>≥ 40 kWe, &lt; 6 t, 10 yıl (yeni hedef LR-1: 100 kWe, 2030)</td>
+<td>NASA Fission Surface Power projesi; NASA–DOE, Ocak 2026</td>
+</tr>
+<tr>
+<td>Mürettebat ihtiyacı (oyun)</td>
+<td>O₂, su, gıda</td>
+<td>0,84 · 2,5 · 1,8 kg/kişi/gün</td>
+<td>NASA BVAD Rev2 (2022); Ewert &amp; Jugg 2019; NASA ASCEND 2023</td>
+</tr>
+<tr>
+<td>Su geri kazanımı (oyun)</td>
+<td>Su geri kazanım yapısı</td>
+<td>%98</td>
+<td>NASA ISS ECLSS (2023)</td>
+</tr>
+<tr>
+<td>Arazi yüksekliği</td>
+<td>Çevre arazi</td>
+<td>Plato, ovadan 100–200 m yüksek</td>
+<td>NASA LRO LOLA</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Takım varsayımları</strong> (ayrıntı: karar günlüğü): 6 kişilik ekip; 120 kW güneş tarlası; Li-iyon 12 MWh / RFC 18 MWh / fisyon tampon bataryası 0,5 MWh; RFC için 350 Wh/kg; modül güç tüketimleri; çıkıntı altı boşluğun 45 m yarıçapı; tünel uzunluğu 60 m.</p>
+<p><strong>Neden bu veriler?</strong> Konum seçimini (radyasyon ve sıcaklık koruması), enerji tasarımını (14,8 günlük gece) ve mimariyi (çukur ölçüleri) doğrudan belirledikleri için. Enerji verileri, en zor sorunu (gece) üç gerçek teknolojiyle sayısal olarak karşılaştırmamızı sağladı.</p>
+<p><strong>Bilinen sınırlar:</strong> Tünelin varlığı doğrulanmadı · Marius çukurunun iç sıcaklığı doğrudan ölçülmedi · Ay ekseninin 1,5° eğikliği ve libration ihmal edildi · arazi şimdilik yaklaşık (kraterler ve tepeler temsilî); Moon Trek yükseklik verisi için dönüştürme aracı hazır · güneş paneli kütlesi enerji karşılaştırmasına dahil değil.</p></main></body></html>
