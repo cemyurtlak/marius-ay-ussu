@@ -331,11 +331,13 @@ class App {
       out.push({ ad: '🚪 Rover\'dan in', fn: () => this.exitVehicle() });
       return out;
     }
+    const here = s.items.filter(i => !i.removed && i.layer === a.layer && i.c === a.c && i.r === a.r);
+    for (const it of here) for (const x of actionsFor(s, a, it, this.ev).filter(x => x.ok)) out.push({ ad: `${x.ic} ${x.ad}: ${BY_ID[it.id].ad} (${fmtH(x.saat)} sa)`, fn: () => this.run(x.key, it.uid) });
     if (near(SHAFT[a.layer] && { layer: a.layer, ...SHAFT[a.layer] })) out.push({ ad: `⇅ Asansörle ${a.layer === 'cukur' ? 'yüzeye çık' : 'çukura in'} (${fmtH(EKIP.asansorSaat)} sa)`, fn: () => this.elevator() });
     if (near(s.araclar.rover)) out.push({ ad: '🚙 Rover\'a bin', fn: () => this.enterVehicle('rover') });
     if (near(s.araclar.sicra)) out.push({ ad: `🛸 Sıçrayıcıya bin (kalkış ${ARAC.sicra.suKalkis} kg su)`, fn: () => this.enterVehicle('sicra') });
     if (kes) out.push({ ad: `🧪 Örnek topla: ${kes.ad} (1 sa, +3 bilim)`, fn: () => this.sample(kes) });
-    const its = s.items.filter(i => !i.removed && i.layer === a.layer && Math.max(Math.abs(i.c - a.c), Math.abs(i.r - a.r)) <= 1)
+    const its = s.items.filter(i => !i.removed && i.layer === a.layer && !(i.c === a.c && i.r === a.r) && Math.max(Math.abs(i.c - a.c), Math.abs(i.r - a.r)) <= 1)
       .sort((x, y) => (Math.abs(x.c - a.c) + Math.abs(x.r - a.r)) - (Math.abs(y.c - a.c) + Math.abs(y.r - a.r)));
     for (const it of its.slice(0, 3)) {
       const acts = actionsFor(s, a, it, this.ev).filter(x => x.ok);
@@ -409,7 +411,7 @@ class App {
 
   toast(msg, kind = '') {
     const t = document.createElement('div'); t.className = `toast ${kind}`; t.innerHTML = msg;
-    $('toasts').appendChild(t); setTimeout(() => t.remove(), 3800);
+    $('toasts').appendChild(t); setTimeout(() => t.remove(), window.TOAST_MS || 3800);
   }
 
   goLayer(l) {
