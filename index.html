@@ -36,6 +36,7 @@
     <canvas id="board"></canvas>
     <div id="events" hidden></div>
     <div id="crew"></div>
+    <div id="prompt" hidden></div>
     <div id="actmenu" hidden></div>
     <div class="legend"><span><i class="lg-y"></i>Yüzey</span><span><i class="lg-a"></i>Çukur: açık gökyüzü</span><span><i class="lg-o"></i>Kaya tavanı altı (korunaklı)</span><span><i class="lg-s"></i>Asansör</span><span id="model-count"></span></div>
     <div class="help-mini">Tekerlek: yakınlaş · Sağ tık/Shift sürükle: kaydır · R: döndür · Esc: vazgeç</div>
@@ -66,7 +67,7 @@
     <p>Dört kişilik mürettebat Ay'da bulunan ilk çukura indi: 65 m çaplı, 90 m derin, üstünü 25 m kaya örten bir lav boşluğu. Görevin: <b>10 günde zorunlu 24 yapıyı kurup herkesi hayatta tutmak.</b> Hedef başarı %80.</p>
     <ol>
       <li><b>Soldan yapı seç, yeşil kareye tıkla:</b> inşaat alanı açılır. Parlak yeşil kareler önerilen yer; fareyle üstüne gelince oksijen, su, gıda ve güce etkisi görünür.</li>
-      <li><b>Astronotları yönet:</b> alttaki kartlardan ya da sahnede bir astronota tıkla (Q W E A tuşları). Sonra bir yapıya tıkla: <b>İnşa et</b>, <b>Onar</b>, <b>Hasat</b>, <b>Filtre bakımı</b>, <b>Bilim ölçümü</b>. Boş kareye tıklarsan oraya yürür. Her astronotun günde 12 saati var; yürümek de saat harcar (kare başı 15 dk).</li>
+      <li><b>Astronotu sen yönet:</b> 1–4 tuşlarıyla astronot seç, <b>WASD</b> (ya da ok tuşları) ile yürü, <b>E</b> ile etkileşime gir: <b>İnşa et</b>, <b>Onar</b>, <b>Hasat</b>, <b>Filtre bakımı</b>, <b>Bilim ölçümü</b>, <b>Panel temizliği</b>. Asansörün yanında E: kat değiştir. Garaj kurulunca <b>rover</b>, iniş alanı kurulunca <b>Ay sıçrayıcısı</b> gelir: yanına git, E ile bin. Yüzeydeki mavi işaretler keşif noktası: örnek topla. Her astronotun günde 12 saati var; yürümek de saat harcar (araçla daha az).</li>
       <li><b>İki kat var:</b> üstte <b>Yüzey</b>, altta <b>Çukur tabanı</b>. Asansör (mavi kare) ikisini bağlar. Mor kareler kaya tavanının altı: radyasyondan korunaklı.</li>
       <li><b>Bağla ve besle:</b> basınçlı modüller koridora, hava kilidine ya da asansöre değmezse çalışmaz. Güç isteyenler reaktör ya da röle menzilinde olmalı.</li>
       <li><b>Günü bitir:</b> boşta kalan ekip saatleri kendiliğinden inşaata gider, kaynaklar hesaplanır, olaylar gelir. Güneş patlamasından önce ekibi mor karelere ya da sığınağa götür. Oksijen, su ya da gıda biterse görev biter.</li>

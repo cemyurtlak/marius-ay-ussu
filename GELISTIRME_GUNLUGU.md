@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 5 · 20 Aralık 2026 · WASD ile serbest kontrol, rover, sıçrayıcı
+**İstek:** Astronot WASD ile kontrol edilsin; Ay yüzeyinde dolaşılsın, rover sürülsün, asansöre binilsin, güneş paneli temizlensin, uçan bir araç olsun.
+
+**Yapılanlar:** 1–4 ile astronot seçilir, WASD/ok tuşlarıyla yürür (Shift: koş), kamera takip eder, E ile etkileşir (ekranda istem çıkar). Asansörün yanında E: kat değiştirir. Garaj kurulunca rover gelir (hızlı, az saat harcar). İniş alanı kurulunca Ay sıçrayıcısı gelir: uçar, çukurun ağzından aşağı iner. Güneş panelleri her gün tozlanır, "Panel temizliği" ile temizlenir. Yüzeye 6 keşif noktası eklendi (örnek topla, +3 bilim).
+
+**Değişen dosyalar:** js/game/data.js, js/game/engine.js, js/game/ekip.js, js/oyun/app.js, js/oyun/board.js, js/oyun/modeller.js, css/oyun.css, index.html, README.md, docs/*
+
+**Test:** Tarayıcıda WASD yürüyüş, asansör, sıçrayıcıyla çukura iniş denendi; hata yok. Denge testi %78,6.
+
 ## Aşama 4 · 20 Aralık 2026 · Astronotları yönetme (görev sistemi C)
 **İstek:** Oyun simülasyon gibi; oyuncunun hareket ettirdiği, tıkladığı bir şey yok.
 

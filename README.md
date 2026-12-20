@@ -12,7 +12,7 @@ Tarayıcıda açılan, NASA verisine dayalı 3D Ay üssü kurma oyunu. Üs, Ay'd
 ## Nasıl oynanır?
 
 1. **Yapı yerleştir:** soldan bir yapı seç, yeşil kareye tıkla; inşaat alanı açılır. Parlak yeşil kareler önerilen yer.
-2. **Astronotları yönet:** alttaki kartlardan ya da sahnede bir astronota tıkla (Q W E A, Tab). Bir yapıya tıklayınca iş menüsü açılır: **İnşa et, Onar, Hasat, Filtre bakımı, Bilim ölçümü, Rover keşfi**. Boş kareye tıklarsan oraya yürür; asansörle kat değiştirir. Her astronotun günde 12 saati var, yürümek de saat harcar. Çift tıklayarak astronota ad verebilirsin.
+2. **Astronotu sen yönet:** 1–4 ile astronot seç, **WASD** / ok tuşlarıyla yürü (Shift: koş), **E** ile etkileşime gir: **İnşa et, Onar, Hasat, Filtre bakımı, Bilim ölçümü, Panel temizliği, Rover keşfi**. Asansörün yanında E: kat değiştir. Garaj kurulunca **rover**, iniş alanı kurulunca **Ay sıçrayıcısı** gelir; yanına git, E ile bin. Sıçrayıcıyla çukurun ağzından aşağı inebilirsin. Yüzeydeki mavi işaretler **keşif noktası**: örnek topla. Fareyle de yapıya / kareye tıklayabilirsin. Her astronotun günde 12 saati var; yürümek de saat harcar. Çift tıklayarak astronota ad verebilirsin.
 3. **İki kat:** Yüzey (1) ve Çukur tabanı (2). Mor kareler kaya tavanının altı: radyasyondan korunaklı.
 4. **Günü bitir:** boşta kalan saatler inşaata gider, kaynaklar hesaplanır, olaylar gelir. 7. gündeki güneş patlamasından önce ekibi mor karelere ya da sığınağa götür.
 5. 10 günün sonunda zorunlu 24 yapı ve hayatta kalan ekip: hedef %80.
