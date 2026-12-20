@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 9 · 20 Aralık 2026 · Teslim
+**İstek:** Yarışma sitesindeki teslim alanları doldurulsun.
+
+**Yapılanlar:** Veri belgesi yeni oyuna göre yeniden yazıldı (4 astronot, görev sistemi C, Ay tozu, araçlar; ölçülmüş veri ile oyun kararı ayrı tablolarda) ve tek sayfalık PDF'i çıkarıldı. Sunum sayfasına veri belgesi PDF'i ve GitHub deposu bağlantısı eklendi. Teslim sayfasındaki beş alan dolduruldu.
+
+**Değişen dosyalar:** docs/veri-belgesi.md, docs/veri-belgesi.html, docs/veri-belgesi.pdf, sunum/index.html, GELISTIRME_GUNLUGU.md
+
+**Test:** PDF tek sayfa; bütün teslim bağlantıları canlı sitede açılıyor.
+
 ## Aşama 8 · 20 Aralık 2026 · Proje direktörleri videosu
 **İstek:** DR videosunda Kimya Peyrovisaray ve Duygu Savur'un ikisinin de görevi anlatılsın; cümleler görev tanımı biçiminde olsun.
 
