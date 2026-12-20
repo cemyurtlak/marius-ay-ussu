@@ -3,7 +3,7 @@
 // komşuluk, mesafe, günlük kaynak hesabı, olaylar, başarı yüzdesi.
 // DOM ve Three.js'ten bağımsızdır: Node'da test edilebilir.
 // ============================================================
-import { GAME, NEED, GRID, STRUCTURES, BY_ID, REQUIRED, ADJ, EVENTS, EKIP } from './data.js';
+import { GAME, NEED, GRID, STRUCTURES, BY_ID, REQUIRED, ADJ, EVENTS, EKIP, TOZ } from './data.js';
 import { SITE } from '../config.js';
 
 const R_OPEN = SITE.pitDiameterM / 2, R_CAVE = SITE.overhangRadiusM;
@@ -196,7 +196,7 @@ export function evaluate(s, opts = {}) {
   for (const it of working) {
     const st = BY_ID[it.id];
     if (st.guc > 0) prod += st.guc;
-    if (st.gunesKW && !isNight) prod += st.gunesKW;
+    if (st.gunesKW && !isNight) prod += st.gunesKW * (1 - ((s.toz || {})[it.uid] || 0));
     if (st.guc < 0) load += -st.guc * (it.layer === 'cukur' && st.basincli ? 0.8 : 1);
   }
   const coolCap = 20 + working.filter(i => i.id === 'sogutma').length * BY_ID.sogutma.sogutmaKW;
@@ -224,7 +224,7 @@ export function evaluate(s, opts = {}) {
     const st = BY_ID[it.id];
     for (const [k, v] of Object.entries(st.uretim || {})) br[k].push({ ad: named(it), v: v * eff[it.uid].e * powerF });
     if (st.guc > 0) br.guc.push({ ad: named(it), v: st.guc });
-    if (st.gunesKW) br.guc.push({ ad: named(it) + (isNight ? ' · gece' : ''), v: isNight ? 0 : st.gunesKW });
+    if (st.gunesKW) { const tz = (s.toz || {})[it.uid] || 0; br.guc.push({ ad: named(it) + (isNight ? ' · gece' : tz > 0.01 ? ` · toz %${Math.round(tz * 100)}` : ''), v: isNight ? 0 : st.gunesKW * (1 - tz) }); }
     if (st.guc < 0) br.guc.push({ ad: named(it), v: st.guc * (it.layer === 'cukur' && st.basincli ? 0.8 : 1) });
   }
   br.o2.push({ ad: `Mürettebat (${N} kişi)`, v: -N * NEED.o2.value });
@@ -394,6 +394,12 @@ export function endDay(s) {
     s.over = true; s.won = true; s.reason = `${GAME.days} gün tamamlandı.`;
   }
   if (s.crew) { for (const a of s.crew) a.saat = EKIP.saat; s.gorevBugun = {}; }
+  // Ay tozu panellere yapışır
+  s.toz ||= {};
+  for (const it of s.items.filter(i => i.id === 'gunes' && i.built && !i.removed)) {
+    const near = s.items.some(p => p.id === 'inis' && p.built && !p.removed && cheb(p, it) <= GAME.padMinDist);
+    s.toz[it.uid] = Math.min(TOZ.en, (s.toz[it.uid] || 0) + TOZ.gunluk + (near ? TOZ.inisYakin : 0));
+  }
   if (!s.over) s.day++;
   s.log.unshift({ day: s.day - (s.over ? 0 : 1), msgs });
   return msgs;

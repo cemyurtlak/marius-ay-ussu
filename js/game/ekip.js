@@ -54,6 +54,7 @@ export function actionsFor(s, a, it, ev = evaluate(s)) {
   else if (ev.status[it.uid]?.ok) {
     for (const [key, g] of Object.entries(GOREV)) {
       if (g.yapi !== it.id) continue;
+      if (key === 'temizle' && !((s.toz || {})[it.uid] > 0.01)) { out.push({ key, ad: g.ad, ic: g.ic, ne: 'Paneller temiz', saat: g.saat, walk, ok: false, why: 'Paneller temiz', uid: it.uid }); continue; }
       if (s.gorevBugun[`${it.uid}:${key}`]) { out.push({ key, ad: g.ad, ic: g.ic, ne: 'Bugün yapıldı, yarın tekrar', saat: g.saat, walk, ok: false, why: 'Bugün yapıldı', uid: it.uid }); continue; }
       add(key, g.saat);
     }
@@ -88,6 +89,7 @@ export function doAction(s, id, key, uid) {
   } else {
     a.saat -= g.saat;
     if (key === 'onar') { it.disabledUntil = 0; msg = `🔧 ${a.ad} ${st.ad} yapısını onardı: yeniden çalışıyor.`; }
+    else if (key === 'temizle') { s.gorevBugun[`${uid}:${key}`] = true; (s.toz ||= {})[uid] = 0; msg = `🧽 ${a.ad} güneş panellerinin tozunu sildi: tam güç.`; }
     else {
       s.gorevBugun[`${uid}:${key}`] = true;
       for (const [k, v] of Object.entries(g.kazanc || {})) s.stock[k] += v;

@@ -19,6 +19,20 @@ export const GOREV = {
   bakim: { ad: 'Filtre bakımı', ic: '🫧', yapi: 'yasam', saat: 2, kazanc: { o2: 1.5 }, ne: '+1,5 kg oksijen (günde 1 kez)' },
   olcum: { ad: 'Bilim ölçümü', ic: '🔬', yapi: 'bilim', saat: 3, bilim: 4, ne: '+4 bilim puanı (günde 1 kez)' },
   kesif: { ad: 'Rover ile keşif', ic: '🚙', yapi: 'garaj', saat: 4, bilim: 6, ne: '+6 bilim puanı, yüzey haritası (günde 1 kez)' },
+  temizle: { ad: 'Panel temizliği', ic: '🧽', yapi: 'gunes', saat: 1.5, ne: 'Ay tozunu siler: panel tam güçle üretir' },
+};
+// Ay tozu: güneş panelleri her gün tozlanır, iniş alanına yakınsa daha çok (Apollo 12 / Surveyor 3) — Oyun değerleri
+export const TOZ = { gunluk: 0.08, inisYakin: 0.08, en: 0.6 };
+// Yüzeyde keşif noktaları: rover ya da yürüyerek gidip örnek alınır (her biri 1 kez)
+export const KESIF = [
+  { id: 'k1', ad: 'Bazalt akıntısı', c: 1, r: 1 }, { id: 'k2', ad: 'Kubbe tepesi', c: 18, r: 2 },
+  { id: 'k3', ad: 'Krater kenarı', c: 18, r: 17 }, { id: 'k4', ad: 'Regolit katmanı', c: 2, r: 18 },
+  { id: 'k5', ad: 'Lav kanalı izi', c: 10, r: 0 }, { id: 'k6', ad: 'Manyetik anomali', c: 19, r: 10 },
+];
+export const ARAC = {
+  yaya:   { hiz: 4.2, saatCarpan: 1,    ad: 'Yürüyüş' },     // kare/sn ekranda; saat: kare başı 15 dk
+  rover:  { hiz: 11,  saatCarpan: 0.3,  ad: 'Rover' },
+  sicra:  { hiz: 16,  saatCarpan: 0.2,  ad: 'Ay sıçrayıcısı', suKalkis: 0.5 },  // kalkış başına 0,5 kg su (yakıt için elektroliz)
 };
 
 export const GAME = {
