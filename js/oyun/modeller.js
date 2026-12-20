@@ -416,3 +416,36 @@ export function buildModel(id, cell = 1) {
   return g;
 }
 export const MODEL_IDS = Object.keys(B);
+
+// Sürülebilir araçlar
+export function roverModel(cell = 1) {
+  const g = new THREE.Group(), p = new THREE.Group(); g.add(p);
+  rover(p, 0, 0, 0, 1.2);
+  const lamp = mesh(new THREE.BoxGeometry(0.04, 0.03, 0.16), M.amber, 0.26, 0.12, 0, p);
+  p.scale.setScalar(cell); return g;
+}
+export function hopperModel(cell = 1) {
+  const g = new THREE.Group(), p = new THREE.Group(); g.add(p);
+  for (const a of [0.8, 2.4, 3.9, 5.5]) {
+    const l = cyl(p, 0.012, 0.012, 0.22, M.steel, Math.cos(a) * 0.14, 0.0, Math.sin(a) * 0.14, 6); l.rotation.x = Math.sin(a) * 0.45; l.rotation.z = -Math.cos(a) * 0.45;
+    cyl(p, 0.035, 0.035, 0.012, M.grey, Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2, 10);
+  }
+  cyl(p, 0.17, 0.2, 0.14, M.gold, 0, 0.16, 0, 8);
+  cyl(p, 0.1, 0.17, 0.16, M.white, 0, 0.3, 0, 16);
+  mesh(new THREE.SphereGeometry(0.1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat('hopdome', { color: 0x9fd0ff, roughness: 0.05, transparent: true, opacity: 0.75, emissive: 0x2a5478, emissiveIntensity: 0.5 }), 0, 0.46, 0, p);
+  const flame = mesh(new THREE.ConeGeometry(0.07, 0.25, 12), mat('flame', { color: 0xffb347, emissive: 0xff7a1a, emissiveIntensity: 2, transparent: true, opacity: 0.85 }), 0, 0.03, 0, p);
+  flame.rotation.x = Math.PI; flame.visible = false;
+  for (const a of [0, Math.PI / 2, Math.PI, 1.5 * Math.PI]) sph(p, 0.02, M.amber, Math.cos(a) * 0.19, 0.24, Math.sin(a) * 0.19);
+  g.userData.flame = flame;
+  p.scale.setScalar(cell); return g;
+}
+export function beaconModel(cell = 1) {
+  const g = new THREE.Group(), p = new THREE.Group(); g.add(p);
+  cyl(p, 0.008, 0.012, 0.45, M.steel, 0, 0, 0, 6);
+  const top = sph(p, 0.04, mat('beacon', { color: 0x7fe7ff, emissive: 0x3fd0ff, emissiveIntensity: 2 }), 0, 0.47, 0);
+  const halo = mesh(new THREE.TorusGeometry(0.14, 0.01, 6, 32), mat('beaconring', { color: 0x7fe7ff, emissive: 0x3fd0ff, emissiveIntensity: 1.5, transparent: true, opacity: 0.8 }), 0, 0.02, 0, p);
+  halo.rotation.x = Math.PI / 2;
+  for (let i = 0; i < 5; i++) { const r = mesh(new THREE.DodecahedronGeometry(0.03 + Math.random() * 0.03), M.rego, Math.cos(i) * 0.09, 0.02, Math.sin(i * 1.7) * 0.09, p); }
+  g.userData.top = top; g.userData.halo = halo;
+  p.scale.setScalar(cell); return g;
+}

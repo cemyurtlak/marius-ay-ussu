@@ -7,8 +7,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { GRID, BY_ID, CATS } from '../game/data.js';
 import { cellKind, isShaft } from '../game/engine.js';
-import { buildModel, astronaut } from './modeller.js';
-import { EKIP } from '../game/data.js';
+import { buildModel, astronaut, roverModel, hopperModel, beaconModel } from './modeller.js';
+import { EKIP, ARAC, KESIF } from '../game/data.js';
 
 // Ekranda iki katman aynı boyda görünsün diye ortak kare boyu
 const CELL = 4;
@@ -25,6 +25,11 @@ export const ICON = {
   kargo: '📦', sivi: '💧', sugeri: '♻', rafineri: '⛏', merkez: '★', sogutma: '❄', siginak: '🛡', bilim: '🔬', gunes: '☀',
 };
 
+export function worldToCell(layer, x, z) {
+  const L = LAYERS[layer];
+  return { c: Math.floor(x / CELL + L.cols / 2), r: Math.floor(z / CELL + L.rows / 2) };
+}
+export { CELL };
 export function cellToWorld(layer, c, r) {
   const L = LAYERS[layer];
   return new THREE.Vector3((c - L.cols / 2 + 0.5) * CELL, 0, (r - L.rows / 2 + 0.5) * CELL);
@@ -276,7 +281,8 @@ export class Board {
     crew.forEach((a, i) => {
       let g = this.crewObj[i];
       if (!g) { g = this.crewObj[i] = this.makeCrew(i); g.userData.layer = a.layer; this.groups[a.layer].add(g); g.position.copy(this.crewPos(a, i)); }
-      if (this.anims.has(i)) return;
+      g.visible = !a.arac;
+      if (this.anims.has(i) || (this.drive && this.drive.i === i)) return;
       if (g.userData.layer !== a.layer) { this.groups[g.userData.layer].remove(g); this.groups[a.layer].add(g); g.userData.layer = a.layer; }
       g.position.copy(this.crewPos(a, i));
     });
@@ -295,6 +301,8 @@ export class Board {
     this.anims.set(i, { path, k: 0, t: 0, done });
   }
   tick(dt) {
+    dt = Math.min(dt, 0.05);
+    this.driveTick(dt);
     const T = 0.16;   // kare başına saniye
     for (const [i, an] of this.anims) {
       const g = this.crewObj[i];
@@ -314,9 +322,93 @@ export class Board {
       const on = this.selCrew === i;
       g.userData.ring.scale.setScalar(on ? 1.25 + Math.sin(tt * 5) * 0.08 : 1);
       g.userData.ring.material.opacity = on ? 1 : 0.6;
-      if (on && !this.anims.has(i)) g.userData.body.position.y = 0.12 + Math.sin(tt * 4) * 0.1;
+      const drv = this.drive && this.drive.i === i;
+      if (drv) { /* sürüşte bob driveTick'te */ }
+      else if (on && !this.anims.has(i)) g.userData.body.position.y = 0.12 + Math.sin(tt * 4) * 0.1;
       else if (!this.anims.has(i)) g.userData.body.position.y = 0;
     });
+  }
+
+  // ---------- Araçlar ve keşif noktaları
+  syncVehicles(s) {
+    const ar = s.araclar || {};
+    this.veh ||= {};
+    for (const k of ['rover', 'sicra']) {
+      const v = ar[k];
+      let o = this.veh[k];
+      if (!v) { if (o) { o.parent?.remove(o); delete this.veh[k]; } continue; }
+      if (!o) { o = this.veh[k] = k === 'rover' ? roverModel(CELL * 1.6) : hopperModel(CELL * 1.5); o.traverse(m => { if (m.isMesh) m.castShadow = true; }); o.userData.layer = null; }
+      if (this.drive && this.drive.arac === k) continue;
+      if (o.userData.layer !== v.layer) { o.parent?.remove(o); this.groups[v.layer].add(o); o.userData.layer = v.layer; }
+      o.position.copy(cellToWorld(v.layer, v.c, v.r)).add(new THREE.Vector3(1.1, 0.05, 1.1));
+      o.rotation.y = v.yaw || 0;
+      if (o.userData.flame) o.userData.flame.visible = false;
+    }
+  }
+  syncBeacons(s) {
+    if (!this.beacons) {
+      this.beacons = {};
+      for (const k of KESIF) {
+        const b = beaconModel(CELL * 1.5); b.position.copy(cellToWorld('yuzey', k.c, k.r));
+        const lb = this.label(k.ad, '#0e6b8acc'); lb.scale.multiplyScalar(0.8); lb.position.y = 3.6; b.add(lb);
+        this.groups.yuzey.add(b); this.beacons[k.id] = b;
+      }
+    }
+    for (const k of KESIF) { const b = this.beacons[k.id], done = (s.kesif || {})[k.id]; b.userData.top.visible = !done; b.userData.halo.visible = !done; b.children.at(-1).visible = !done; }
+  }
+
+  // ---------- Serbest sürüş (WASD): app tarafından başlatılır
+  startDrive(i, arac, layer, pos, hooks) {
+    const obj = arac === 'yaya' ? this.crewObj[i] : this.veh[arac];
+    if (!obj) return;
+    if (obj.userData.layer !== layer) { obj.parent?.remove(obj); this.groups[layer].add(obj); obj.userData.layer = layer; }
+    obj.position.copy(pos);
+    this.drive = { i, arac, layer, obj, yaw: obj.rotation.y || 0, t: 0, alt: arac === 'sicra' ? 5 : 0, hooks };
+    if (this.layer !== layer) this.setLayer(layer);
+    this.followZoom = arac === 'yaya' ? 2.4 : arac === 'rover' ? 1.9 : 1.6;
+  }
+  stopDrive() { if (this.drive?.obj?.userData.flame) this.drive.obj.userData.flame.visible = false; this.drive = null; }
+  driveTick(dt) {
+    const d = this.drive; if (!d) return;
+    const k = this.keys || new Set();
+    let dx = 0, dz = 0;
+    if (k.has('w') || k.has('arrowup')) dz -= 1;
+    if (k.has('s') || k.has('arrowdown')) dz += 1;
+    if (k.has('a') || k.has('arrowleft')) dx -= 1;
+    if (k.has('d') || k.has('arrowright')) dx += 1;
+    const moving = dx || dz;
+    const o = d.obj;
+    if (moving) {
+      const len = Math.hypot(dx, dz); dx /= len; dz /= len;
+      const sp = ARAC[d.arac].hiz * CELL * (k.has('shift') && d.arac === 'yaya' ? 1.5 : 1);
+      const np = o.position.clone().add(new THREE.Vector3(dx * sp * dt, 0, dz * sp * dt));
+      const tryMove = (p) => d.hooks.can(d.layer, p, d.arac);
+      let ok = tryMove(np);
+      if (!ok) { // duvar boyunca kay
+        const nx = o.position.clone(); nx.x = np.x; const nz = o.position.clone(); nz.z = np.z;
+        if (tryMove(nx)) { np.copy(nx); ok = true; } else if (tryMove(nz)) { np.copy(nz); ok = true; }
+      }
+      if (ok) {
+        const dist = np.distanceTo(o.position) / CELL;
+        if (d.hooks.spend(dist)) {
+          o.position.x = np.x; o.position.z = np.z;
+          const want = Math.atan2(dx, dz);
+          let diff = want - d.yaw; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+          d.yaw += diff * Math.min(1, dt * 10); o.rotation.y = d.yaw;
+          d.hooks.moved(d.layer, o.position);
+        }
+      }
+      d.t += dt;
+    }
+    // görünüm: yürüme sallanması / sıçrayıcı yüksekliği
+    if (d.arac === 'yaya') o.userData.body.position.y = moving ? Math.abs(Math.sin(d.t * 9)) * 0.3 : 0;
+    if (d.arac === 'sicra') { o.position.y += ((d.alt) - o.position.y) * Math.min(1, dt * 3) + Math.sin(performance.now() / 300) * 0.01; if (o.userData.flame) o.userData.flame.visible = true; }
+    else o.position.y = 0.05;
+    // kamera takip
+    this.pan.x += (o.position.x - this.pan.x) * Math.min(1, dt * 5);
+    this.pan.y += (o.position.z - this.pan.y) * Math.min(1, dt * 5);
+    this.zoom += ((this.followZoom || 2.2) - this.zoom) * Math.min(1, dt * 3);
+    this.updateCam();
   }
 
   itemAtCell(s, c, r) { return s.items.find(i => !i.removed && i.layer === this.layer && i.c === c && i.r === r); }

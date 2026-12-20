@@ -2,10 +2,10 @@
 // OYUN: menü, göstergeler, öğretici, gün sonu özeti, bitiş raporu.
 // Kurallar ve sayılar: js/game/data.js · hesaplar: js/game/engine.js
 // ============================================================
-import { GAME, NEED, STRUCTURES, BY_ID, REQUIRED, CATS, EVENTS, EKIP, GOREV } from '../game/data.js';
+import { GAME, NEED, STRUCTURES, BY_ID, REQUIRED, CATS, EVENTS, EKIP, GOREV, ARAC, KESIF } from '../game/data.js';
 import { ensureCrew, actionsFor, doAction, moveTo, route, fmtH } from '../game/ekip.js';
 import { newGame, evaluate, canPlace, place, remove, rotate, endDay, previewDelta, score, stockCap, nextHint, upcomingEvents, buildPlan, SHAFT, cellKind, crewHours } from '../game/engine.js';
-import { Board, ICON } from './board.js';
+import { Board, ICON, worldToCell, cellToWorld, CELL } from './board.js';
 import { movesForDay, crewTasks } from './bot.js';
 
 const $ = id => document.getElementById(id);
@@ -19,7 +19,7 @@ const cheb = (a, b) => Math.max(Math.abs(a.c - b.c), Math.abs(a.r - b.r));
 class App {
   constructor() {
     this.board = new Board($('board'));
-    this.sel = null; this.rot = 0; this.hover = null; this.selItem = null; this.ast = 0; this.busy = new Set();
+    this.sel = null; this.rot = 0; this.hover = null; this.selItem = null; this.ast = 0; this.busy = new Set(); this.keys = new Set(); this.lastCard = 0;
     this.load();
     this.bind();
     this.refresh();
@@ -66,8 +66,10 @@ class App {
   refresh() {
     this.ev = evaluate(this.s);
     this.board.sync(this.s, this.ev);
+    this.ensureVehicles();
     this.board.syncCrew(this.s.crew, this.sel ? null : this.ast);
-    this.renderCrew();
+    this.board.syncVehicles(this.s); this.board.syncBeacons(this.s);
+    this.renderCrew(); this.renderPrompt();
     this.renderPalette();
     this.renderHud();
     this.renderSteps();
@@ -157,7 +159,7 @@ class App {
     const s = this.s, ev = this.ev, any = id => s.items.some(i => i.id === id && !i.removed);
     const steps = [
       ['Çukur tabanında asansörün yanına <b>Koridor</b>', any('koridor') || any('havakilidi'), 'cukur'],
-      ['Astronot seç (alttaki kartlar), inşaat alanına tıkla: <b>İnşa et</b>', (s.ekipIs || 0) > 0, null],
+      ['<b>1–4</b> ile astronot seç, <b>WASD</b> ile inşaat alanına yürü, <b>E</b>: İnşa et', (s.ekipIs || 0) > 0, null],
       ['Koridora bitişik <b>Yaşam desteği</b> (oksijen)', any('yasam'), 'cukur'],
       ['<b>2 Uyku alanı</b> (mor kareler korunaklı)', s.items.filter(i => i.id === 'uyku' && !i.removed).length >= 2, 'cukur'],
       ['Yüzeye <b>Reaktör</b> (asansörden ≥3 kare)', any('reaktor'), 'yuzey'],
@@ -169,7 +171,7 @@ class App {
     ];
     const cur = steps.findIndex(x => !x[1]);
     const insaat = s.items.find(i => !i.removed && !i.built);
-    const crewHint = !s.ekipIs && insaat ? `Bir astronot seç (alttaki kartlar ya da sahnede astronota tıkla), sonra <b>${BY_ID[insaat.id].ad}</b> inşaat alanına tıkla ve <b>İnşa et</b> de.` : '';
+    const crewHint = !s.ekipIs && insaat ? `<b>1–4</b> ile astronot seç, <b>WASD</b> ile <b>${BY_ID[insaat.id].ad}</b> inşaat alanına yürü, <b>E</b> ile inşa et. (Fareyle de alana tıklayabilirsin.)` : '';
     $('hint').innerHTML = s.over ? '' : `<b>Sıradaki:</b> ${crewHint || nextHint(s, ev)}`;
     $('steps').innerHTML = steps.map(([t, d], i) => `<li class="${d ? 'done' : i === cur ? 'cur' : ''}">${d ? '✓' : i + 1}. ${t}</li>`).join('');
   }
@@ -195,23 +197,27 @@ class App {
     const s = this.s;
     $('crew').innerHTML = s.crew.map((a, i) => {
       const it = s.items.find(x => !x.removed && x.layer === a.layer && x.c === a.c && x.r === a.r);
-      const yer = (a.layer === 'yuzey' ? 'Yüzey' : 'Çukur') + (it ? ` · ${BY_ID[it.id].ad}` : '') + (a.layer === 'cukur' && cellKind('cukur', a.c, a.r) === 'ortulu' ? ' 🛡' : '');
+      const yer = (a.arac ? (a.arac === 'rover' ? '🚙 Rover · ' : '🛸 Sıçrayıcı · ') : '') + (a.layer === 'yuzey' ? 'Yüzey' : 'Çukur') + (it && !a.arac ? ` · ${BY_ID[it.id].ad}` : '') + (a.layer === 'cukur' && cellKind('cukur', a.c, a.r) === 'ortulu' ? ' 🛡' : '');
       return `<button class="ast ${this.ast === i && !this.sel ? 'on' : ''} ${a.saat < 0.25 ? 'yorgun' : ''}" data-ast="${i}" title="Seç: tıkla · Ad ver: çift tıkla">
         <i style="background:${EKIP.renk[i]}">${i + 1}</i><span><b>${a.ad}</b><small>${yer}</small>
         <em class="hb"><u style="width:${a.saat / EKIP.saat * 100}%"></u></em><small>${fmtH(a.saat)} / ${EKIP.saat} saat</small></span></button>`;
-    }).join('') + `<span class="crew-help">${this.sel ? 'Yapı yerleştiriyorsun · Esc: bırak' : `<b>${s.crew[this.ast].ad}</b> seçili: bir yapıya tıkla (iş yapar) ya da boş kareye tıkla (yürür)`}</span>`;
+    }).join('') + `<span class="crew-help">${this.sel ? 'Yapı yerleştiriyorsun · Esc: bırak' : `<b>${s.crew[this.ast].ad}</b>: <b>WASD</b> ile yürü · <b>E</b> etkileşim · ya da yapıya / kareye tıkla`}</span>`;
   }
 
   selectAst(i) {
+    if (this.board.drive) this.board.stopDrive();
     this.ast = i; if (this.sel) this.select(this.sel);
     const a = this.s.crew[i];
     if (a.layer !== this.board.layer) this.goLayer(a.layer);
-    this.board.syncCrew(this.s.crew, i); this.renderCrew();
+    this.board.syncCrew(this.s.crew, i); this.renderCrew(); this.renderPrompt();
+    const w = cellToWorld(a.layer, a.c, a.r); this.board.pan.set(w.x, w.z); this.board.updateCam();
   }
 
   // Seçili astronotla bir kareye tıklandı
   crewClick(cell, e) {
     const s = this.s, i = this.ast, a = s.crew[i];
+    if (this.board.drive) this.board.stopDrive();
+    if (a.arac) { this.toast('Araçtayken WASD ile sür; inmek için E.'); return; }
     if (this.busy.has(i)) { this.toast(`${a.ad} yürüyor, biraz bekle.`); return; }
     const it = this.board.itemAtCell(s, cell.c, cell.r);
     if (it) {
@@ -222,6 +228,7 @@ class App {
     this.walkTo(cell.layer, cell.c, cell.r);
   }
   walkTo(layer, c, r) {
+    if (this.board.drive) this.board.stopDrive();
     const i = this.ast, a = this.s.crew[i];
     const rt = route(a, { layer, c, r });
     const res = moveTo(this.s, i, layer, c, r);
@@ -229,6 +236,7 @@ class App {
     this.animate(i, res.path, `🚶 ${a.ad} yürüdü (${fmtH(res.saat)} saat).`);
   }
   run(key, uid) {
+    if (this.board.drive) this.board.stopDrive();
     const i = this.ast, a = this.s.crew[i], r = doAction(this.s, i, key, uid);
     $('actmenu').hidden = true;
     if (!r.ok) { this.toast(r.why, 'bad'); return; }
@@ -261,12 +269,151 @@ class App {
     });
   }
 
+  // ---------- Araçlar: garaj kurulunca rover, iniş alanı kurulunca sıçrayıcı gelir
+  ensureVehicles() {
+    const s = this.s; s.araclar ||= {}; s.kesif ||= {};
+    const built = id => s.items.find(i => i.id === id && i.built && !i.removed);
+    if (!s.araclar.rover && built('garaj')) { const g = built('garaj'); s.araclar.rover = { layer: g.layer, c: g.c, r: g.r }; this.toast('🚙 Rover garaja geldi: bir astronotla yanına git, <b>E</b> ile bin.', 'good'); }
+    if (!s.araclar.sicra && built('inis')) { const g = built('inis'); s.araclar.sicra = { layer: g.layer, c: g.c, r: g.r }; this.toast('🛸 Ay sıçrayıcısı iniş alanında: <b>E</b> ile bin, çukura uçarak inebilirsin.', 'good'); }
+  }
+
+  // ---------- Serbest sürüş (WASD)
+  walkableFor(layer, c, r, arac) {
+    const kind = cellKind(layer, c, r), shaft = SHAFT[layer].c === c && SHAFT[layer].r === r;
+    const n = layer === 'yuzey' ? 20 : 10;
+    if (c < 0 || r < 0 || c >= n || r >= n) return false;
+    if (arac === 'sicra') return layer === 'yuzey' ? true : kind === 'acik';
+    if (!kind && !shaft) return false;
+    if (arac === 'rover') { const it = this.board.itemAtCell(this.s, c, r) || this.s.items.find(i => !i.removed && i.layer === layer && i.c === c && i.r === r); if (it && !['yol', 'park', 'inis', 'garaj'].includes(it.id)) return false; if (shaft) return false; }
+    return true;
+  }
+  startDrive() {
+    const i = this.ast, a = this.s.crew[i];
+    if (this.busy.has(i)) return;
+    if (a.layer !== this.board.layer) this.goLayer(a.layer);
+    const arac = a.arac || 'yaya';
+    const obj = arac === 'yaya' ? this.board.crewObj[i] : this.board.veh[arac];
+    const pos = obj ? obj.position.clone() : cellToWorld(a.layer, a.c, a.r);
+    this.warned = false;
+    this.board.startDrive(i, arac, a.layer, pos, {
+      can: (layer, p, ar) => { const { c, r } = worldToCell(layer, p.x, p.z); return this.walkableFor(layer, c, r, ar); },
+      spend: (dist) => {
+        const cost = dist * EKIP.adimSaat * ARAC[arac].saatCarpan;
+        if (a.saat < cost) { if (!this.warned) { this.warned = true; this.toast(`${a.ad} için bugün saat kalmadı. Başka astronot seç (1–4) ya da günü bitir.`, 'bad'); } return false; }
+        a.saat -= cost; return true;
+      },
+      moved: (layer, p) => {
+        const { c, r } = worldToCell(layer, p.x, p.z);
+        if (c !== a.c || r !== a.r || layer !== a.layer) {
+          Object.assign(a, { layer, c, r });
+          if (a.arac) Object.assign(this.s.araclar[a.arac], { layer, c, r, yaw: this.board.drive?.yaw || 0 });
+          this.renderPrompt();
+        }
+        const now = performance.now(); if (now - this.lastCard > 250) { this.lastCard = now; this.renderCrew(); this.save(); }
+      },
+    });
+  }
+
+  // Yakındaki etkileşimler (E)
+  targets() {
+    const s = this.s, a = s.crew[this.ast], out = [];
+    const near = (o, d = 1) => o && o.layer === a.layer && Math.max(Math.abs(o.c - a.c), Math.abs(o.r - a.r)) <= d;
+    const kes = a.layer === 'yuzey' ? KESIF.find(k => !s.kesif[k.id] && Math.max(Math.abs(k.c - a.c), Math.abs(k.r - a.r)) <= 1) : null;
+    if (a.arac === 'sicra') {
+      if (a.layer === 'yuzey' && !cellKind('yuzey', a.c, a.r) && Math.hypot(cellToWorld('yuzey', a.c, a.r).x, cellToWorld('yuzey', a.c, a.r).z) < 12) out.push({ ad: '⬇ Çukura in (65 m genişliğindeki boşluktan)', fn: () => this.hop('cukur') });
+      if (a.layer === 'cukur') out.push({ ad: '⬆ Yüzeye çık', fn: () => this.hop('yuzey') });
+      if (this.walkableFor(a.layer, a.c, a.r, 'yaya')) out.push({ ad: '🛬 İn ve araçtan çık', fn: () => this.exitVehicle() });
+      else out.push({ ad: 'Buraya inilemez: yürünebilir bir karenin üstüne uç', fn: null });
+      return out;
+    }
+    if (a.arac === 'rover') {
+      if (kes) out.push({ ad: `🧪 Örnek topla: ${kes.ad} (1 sa, +3 bilim)`, fn: () => this.sample(kes) });
+      out.push({ ad: '🚪 Rover\'dan in', fn: () => this.exitVehicle() });
+      return out;
+    }
+    if (near(SHAFT[a.layer] && { layer: a.layer, ...SHAFT[a.layer] })) out.push({ ad: `⇅ Asansörle ${a.layer === 'cukur' ? 'yüzeye çık' : 'çukura in'} (${fmtH(EKIP.asansorSaat)} sa)`, fn: () => this.elevator() });
+    if (near(s.araclar.rover)) out.push({ ad: '🚙 Rover\'a bin', fn: () => this.enterVehicle('rover') });
+    if (near(s.araclar.sicra)) out.push({ ad: `🛸 Sıçrayıcıya bin (kalkış ${ARAC.sicra.suKalkis} kg su)`, fn: () => this.enterVehicle('sicra') });
+    if (kes) out.push({ ad: `🧪 Örnek topla: ${kes.ad} (1 sa, +3 bilim)`, fn: () => this.sample(kes) });
+    const its = s.items.filter(i => !i.removed && i.layer === a.layer && Math.max(Math.abs(i.c - a.c), Math.abs(i.r - a.r)) <= 1)
+      .sort((x, y) => (Math.abs(x.c - a.c) + Math.abs(x.r - a.r)) - (Math.abs(y.c - a.c) + Math.abs(y.r - a.r)));
+    for (const it of its.slice(0, 3)) {
+      const acts = actionsFor(s, a, it, this.ev).filter(x => x.ok);
+      for (const x of acts) out.push({ ad: `${x.ic} ${x.ad}: ${BY_ID[it.id].ad} (${fmtH(x.saat)} sa)`, fn: () => this.run(x.key, it.uid) });
+    }
+    return out;
+  }
+  renderPrompt() {
+    const p = $('prompt'); if (!p) return;
+    if (this.sel || this.s.over) { p.hidden = true; return; }
+    const t = this.targets().filter(x => x.fn);
+    p.hidden = !t.length;
+    p.innerHTML = t.slice(0, 4).map((x, k) => `<div><kbd>${k === 0 ? 'E' : k + 4}</kbd> ${x.ad}</div>`).join('');
+    this._targets = t;
+  }
+  interact(k = 0) {
+    if (this.busy.has(this.ast)) return;
+    this.renderPrompt();
+    const t = (this._targets || []);
+    if (!t[k]) { this.toast('Yakında etkileşim yok: bir yapının, asansörün, aracın ya da keşif noktasının yanına git.'); return; }
+    t[k].fn();
+  }
+  syncDriveAfter() { this.board.stopDrive(); this.refresh(); if (this.keys.size) this.startDrive(); }
+  elevator() {
+    const a = this.s.crew[this.ast];
+    if (a.saat < EKIP.asansorSaat) return this.toast('Asansör için saat yetmiyor.', 'bad');
+    a.saat -= EKIP.asansorSaat;
+    const to = a.layer === 'cukur' ? 'yuzey' : 'cukur';
+    Object.assign(a, { layer: to, c: SHAFT[to].c, r: SHAFT[to].r });
+    this.board.stopDrive();
+    this.goLayer(to);
+    this.toast(`⇅ ${a.ad} asansörle ${to === 'yuzey' ? 'yüzeye çıktı (90 m)' : 'çukur tabanına indi'}.`, 'good');
+    this.refresh();
+  }
+  enterVehicle(k) {
+    const s = this.s, a = s.crew[this.ast];
+    if (s.crew.some(x => x.arac === k)) return this.toast('Araçta başka bir astronot var.', 'bad');
+    if (k === 'sicra') { if (s.stock.su < 5) return this.toast('Su çok az: sıçrayıcının yakıtı (elektroliz) için en az 5 kg su gerekir.', 'bad'); s.stock.su -= ARAC.sicra.suKalkis; }
+    a.arac = k; Object.assign(a, { layer: s.araclar[k].layer, c: s.araclar[k].c, r: s.araclar[k].r });
+    this.board.stopDrive(); this.refresh();
+    this.toast(k === 'rover' ? '🚙 Rover\'dasın: WASD ile sür. Yürümekten 3 kat hızlı, saati daha az harcar. E: in.' : '🛸 Sıçrayıcı havada: WASD ile uç. Çukurun ağzının üstünde E: çukura in. Kaya tavanının altına uçamaz.', 'good');
+    this.startDrive();
+  }
+  exitVehicle() {
+    const s = this.s, a = s.crew[this.ast], k = a.arac; if (!k) return;
+    Object.assign(s.araclar[k], { layer: a.layer, c: a.c, r: a.r, yaw: this.board.drive?.yaw || 0 });
+    a.arac = null;
+    this.board.stopDrive();
+    const g = this.board.crewObj[this.ast];
+    if (g) { g.parent?.remove(g); this.board.groups[a.layer].add(g); g.userData.layer = a.layer; g.position.copy(cellToWorld(a.layer, a.c, a.r)); }
+    this.toast(`${a.ad} araçtan indi.`); this.refresh();
+  }
+  hop(to) {
+    const s = this.s, a = s.crew[this.ast];
+    let cell;
+    if (to === 'cukur') { cell = { c: 5, r: 5 }; for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) if (cellKind('cukur', c, r) === 'acik' && Math.hypot(c - 4.5, r - 4.5) < Math.hypot(cell.c - 4.5, cell.r - 4.5)) cell = { c, r }; }
+    else { cell = { c: 6, r: 10 }; let best = 1e9; for (let r = 0; r < 20; r++) for (let c = 0; c < 20; c++) if (cellKind('yuzey', c, r)) { const w = cellToWorld('yuzey', c, r), d = Math.hypot(w.x, w.z); if (d < best) { best = d; cell = { c, r }; } } }
+    if (a.saat < 1) return this.toast('İniş/kalkış için en az 1 saat gerekir.', 'bad');
+    a.saat -= 1; s.stock.su -= ARAC.sicra.suKalkis;
+    Object.assign(a, { layer: to, ...cell }); Object.assign(s.araclar.sicra, { layer: to, ...cell });
+    this.board.stopDrive(); this.goLayer(to); this.refresh();
+    this.toast(to === 'cukur' ? '🛸 Sıçrayıcı 90 m alçaldı: çukurun açık kısmındasın.' : '🛸 Sıçrayıcı çukurdan yükseldi: yüzeydesin.', 'good');
+    this.startDrive();
+  }
+  sample(k) {
+    const s = this.s, a = s.crew[this.ast];
+    if (a.saat < 1) return this.toast('Örnek için 1 saat gerekir.', 'bad');
+    a.saat -= 1; s.bilim += 3; s.kesif[k.id] = true; s.ekipIs = (s.ekipIs || 0) + 1;
+    this.toast(`🧪 ${a.ad}: ${k.ad} örneği alındı · +3 bilim puanı.`, 'good'); this.refresh();
+  }
+
   toast(msg, kind = '') {
     const t = document.createElement('div'); t.className = `toast ${kind}`; t.innerHTML = msg;
     $('toasts').appendChild(t); setTimeout(() => t.remove(), 3800);
   }
 
   goLayer(l) {
+    if (this.board.drive && this.board.drive.layer !== l) this.board.stopDrive();
     this.board.setLayer(l);
     document.querySelectorAll('[data-layer]').forEach(b => b.classList.toggle('on', b.dataset.layer === l));
     this.board.clearGhost(); this.repaint();
@@ -274,6 +421,7 @@ class App {
 
   select(id) {
     this.sel = this.sel === id ? null : id; this.selItem = null; this.renderItem();
+    if (this.sel && this.board.drive) this.board.stopDrive();
     if (this.sel && BY_ID[this.sel].katman === 'yuzey' && this.board.layer !== 'yuzey') { this.goLayer('yuzey'); this.toast(`${BY_ID[this.sel].ad} yalnızca yüzeye kurulur: yüzeye geçildi.`); }
     if (!this.sel) { this.board.clearGhost(); $('preview').hidden = true; }
     else this.toast(`<b>${BY_ID[this.sel].ad}</b>: yeşil karelere tıkla. Parlak yeşil = önerilen yer. Sağ tık / Esc: vazgeç.`);
@@ -378,12 +526,23 @@ class App {
     addEventListener('pointerup', () => drag = null);
     addEventListener('pointermove', e => { if (!drag) return; const k = 0.12 / this.board.zoom; this.board.pan.set(drag.px - (e.clientX - drag.x) * k, drag.py - (e.clientY - drag.y) * k); this.board.updateCam(); });
     addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('input,textarea,select')) return;
       if (e.key === 'Escape') { if (this.sel) this.select(this.sel); this.selItem = null; this.renderItem(); $('actmenu').hidden = true; }
-      if (['q', 'w', 'e', 'a'].includes(e.key.toLowerCase()) && !e.ctrlKey) this.selectAst(['q', 'w', 'e', 'a'].indexOf(e.key.toLowerCase()));
       if (e.key === 'Tab') { e.preventDefault(); this.selectAst((this.ast + 1) % 4); }
       if (e.key.toLowerCase() === 'r') { if (this.sel) { this.rot = (this.rot + 1) % 4; this.hover = null; } else if (this.selItem) { rotate(this.s, this.selItem); this.refresh(); } }
-      if (e.key === '1') this.goLayer('yuzey'); if (e.key === '2') this.goLayer('cukur');
+      if (['1', '2', '3', '4'].includes(e.key)) this.selectAst(+e.key - 1);
+      if (['5', '6', '7'].includes(e.key)) this.interact(+e.key - 4);
+      const k = e.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        e.preventDefault(); this.keys.add(k);
+        if (!this.sel && !this.board.drive) { $('actmenu').hidden = true; this.startDrive(); }
+      }
+      if (k === 'shift') this.keys.add('shift');
+      if ((k === 'e' || k === ' ') && !this.sel) { e.preventDefault(); this.interact(0); }
     });
+    addEventListener('keyup', e => { this.keys.delete(e.key.toLowerCase()); });
+    addEventListener('blur', () => this.keys.clear());
+    this.board.keys = this.keys;
     $('end-day').onclick = () => this.nextDay();
     $('crew').addEventListener('click', e => { const b = e.target.closest('[data-ast]'); if (b) this.selectAst(+b.dataset.ast); });
     $('crew').addEventListener('dblclick', e => { const b = e.target.closest('[data-ast]'); if (!b) return; const a = this.s.crew[+b.dataset.ast]; const n = prompt('Astronotun adı:', a.ad); if (n && n.trim()) { a.ad = n.trim().slice(0, 18); this.refresh(); } });
