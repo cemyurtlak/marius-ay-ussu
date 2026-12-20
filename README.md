@@ -9,17 +9,13 @@ Tarayıcıda açılan, NASA verisine dayalı 3D Ay üssü kurma oyunu. Üs, Ay'd
 - **Faz raporları:** [docs/raporlar/faz-raporlari.html](docs/raporlar/faz-raporlari.html)
 - **Model inceleme:** [inceleme.html](inceleme.html) · **Sergi (ilk üs tasarımı):** [sergi.html](sergi.html)
 
-## Nasıl oynanır? (Oyun modu)
+## Nasıl oynanır?
 
-1. Soldaki menüden bir yapı seç, ızgarada bir kareye tıkla. Kare yeşilse kurulabilir; yanında oksijen, su, gıda, güç ve başarıya etkisi görünür. **R** döndürür, **sağ tık / Esc** vazgeçer.
-2. İki ızgara var: **yüzey** ve **çukur tabanı** (asansörle bağlı). Mor kareler kaya tavanın altı: güneş patlamasından korunaklı.
-3. Basınçlı modüller koridor ya da hava kilidiyle bağlanmazsa **gri** olur ve çalışmaz. Güç gerektiren yapılar reaktör, güneş tarlası ya da röle menziline girmeli.
-4. **Günü bitir** ile gün ilerler: inşaatlar ilerler, kaynaklar hesaplanır, olaylar olur. 10 gün sonunda ya da bir kaynak biterse rapor çıkar.
-5. Hedef: zorunlu 24 yapıyı kurup mürettebatı (4 kişi) 10 gün yaşatmak; başarı yüzdesi %80.
-
-Telefonda alttaki **Yapılar** ve **Durum** sekmeleri menüyü ve göstergeleri açar; bir kareye ilk dokunuş önizler, ikinci dokunuş kurar. Göstergelerdeki oksijen, su, gıda ve güç satırına tıklayınca kalem kalem döküm açılır. Modelleri yakından görmek için: `inceleme.html`.
-
-Üstteki **Sergi** bağlantısı, takımın tasarladığı sabit üssü (kesit, gece enerjisi karşılaştırması) gösterir.
+1. **Yapı yerleştir:** soldan bir yapı seç, yeşil kareye tıkla; inşaat alanı açılır. Parlak yeşil kareler önerilen yer.
+2. **Astronotları yönet:** alttaki kartlardan ya da sahnede bir astronota tıkla (Q W E A, Tab). Bir yapıya tıklayınca iş menüsü açılır: **İnşa et, Onar, Hasat, Filtre bakımı, Bilim ölçümü, Rover keşfi**. Boş kareye tıklarsan oraya yürür; asansörle kat değiştirir. Her astronotun günde 12 saati var, yürümek de saat harcar. Çift tıklayarak astronota ad verebilirsin.
+3. **İki kat:** Yüzey (1) ve Çukur tabanı (2). Mor kareler kaya tavanının altı: radyasyondan korunaklı.
+4. **Günü bitir:** boşta kalan saatler inşaata gider, kaynaklar hesaplanır, olaylar gelir. 7. gündeki güneş patlamasından önce ekibi mor karelere ya da sığınağa götür.
+5. 10 günün sonunda zorunlu 24 yapı ve hayatta kalan ekip: hedef %80.
 
 ## Neler var?
 

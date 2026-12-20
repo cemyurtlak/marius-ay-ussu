@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 4 · 20 Aralık 2026 · Astronotları yönetme (görev sistemi C)
+**İstek:** Oyun simülasyon gibi; oyuncunun hareket ettirdiği, tıkladığı bir şey yok.
+
+**Yapılanlar:** Kitteki görev sistemi C eklendi. Sahnede 4 astronot var. Alttaki kartlardan ya da sahnede astronota tıklanarak seçilir (Q W E A, Tab). Seçili astronotla yapıya tıklanınca iş menüsü açılır: İnşa et, Onar, Hasat, Filtre bakımı, Bilim ölçümü, Rover keşfi. Boş kareye tıklanınca astronot yürür; asansörle kat değiştirir. Her astronotun günde 12 iş saati var; yürüme de saat harcar. Meteor ve arıza artık 2 gün sürüyor, onarım hemen düzeltiyor. Güneş patlamasında açıkta kalan her astronot moral kaybettiriyor.
+
+**Değişen dosyalar:** js/game/ekip.js (yeni), js/game/data.js, js/game/engine.js, js/oyun/app.js, js/oyun/board.js, js/oyun/bot.js, css/oyun.css, index.html, tools/denge-testi.mjs, docs/karar-gunlugu.md, docs/raporlar/*
+
+**Test:** `node tools/denge-testi.mjs` → %78,6, 24/24; `--gorevsiz` → 10. gün gıda biter (%42). Tarayıcıda masaüstü ve telefonda 10 gün oynatıldı, hata yok.
+
 ## Aşama 3 · 20 Aralık 2026 · Seslendirmenin yenilenmesi
 **İstek:** Sesler yapmacık; Türk bir seslendirmeci kullanılsın.
 
