@@ -71,7 +71,7 @@ Her fazın yarışma yol haritasındaki **"Bitti sayılır"** maddeleri, durumu,
 | Bitti sayılır maddesi | Durum | Kanıt |
 | --- | --- | --- |
 | Test notları yazıldı | <span class="ok">✔</span> | [Test ve cila raporu](faz6-test-cila-raporu.html) |
-| Belirlenen hatalar giderildi | <span class="ok">✔</span> | Oyun ekranı baştan yapıldı (v2), 11 sorun kapandı |
+| Belirlenen hatalar giderildi | <span class="ok">✔</span> | Oyun ekranı baştan yapıldı, astronot kontrolü eklendi; 13 sorun kapandı |
 
 <a id="faz7"></a>
 ## Faz 7 · Yayın ve sunum — sorumlu: Azra İpek Fil · yardımcı: Beren Bölükbaş

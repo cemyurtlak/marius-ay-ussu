@@ -23,6 +23,10 @@
 | 9 | Sergi ile oyun aynı sayfada karışıyor | Oyun `index.html`, sergi `sergi.html` | ✔ |
 | 10 | Telefonda panel taşıyor | Alt sekmeli düzen, 390 px'te denendi | ✔ |
 | 11 | Denge doğrulanmamış | `tools/denge-testi.mjs`: makul oyuncu %79, 24/24 | ✔ |
+| 12 | "Simülasyon gibi, oyun değil": oyuncunun kontrol ettiği bir şey yok | Görev sistemi C: 4 astronot, WASD ile serbest yürüme, E ile etkileşim, rover, Ay sıçrayıcısı, asansör, panel temizliği | ✔ |
+| 13 | Telefonda klavye yok | Ekranda yön tuşları ve E düğmesi | ✔ |
+| 12 | "Simülasyon gibi, oyun değil": oyuncunun kontrol ettiği bir şey yok | Görev sistemi C: 4 astronot, WASD ile serbest yürüme, E ile etkileşim, rover, Ay sıçrayıcısı, asansör | ✔ |
+| 13 | Telefonda klavye yok | Ekranda yön tuşları ve E düğmesi | ✔ |
 
 ## Otomatik test sonuçları
 - Masaüstü ve telefon görünümünde sayfa hatasız açılıyor; konsolda betik hatası yok.

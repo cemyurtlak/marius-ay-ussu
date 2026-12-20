@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | 0:00–1:00 | Problem ve konum (slayt 1–3) | Sudenur Sertkaya |
 | 1:00–2:30 | Veri ve kurallar (slayt 4–5) | Zeynep İğli |
-| 2:30–6:30 | Canlı demo: 1. gün kurulum, gün sonu, Ay gecesi, bitiş raporu | Sultan Demir |
+| 2:30–6:30 | Canlı demo: yapı kur, astronotu WASD ile yürütüp E ile inşa et, asansörle yüzeye çık, paneli temizle, sıçrayıcıyla çukura in, gün sonu, bitiş raporu | Sultan Demir |
 | 6:30–8:00 | Mimari plan ve 3D modeller (slayt 6) | Faz 2 ve Faz 3 liderleri |
 | 8:00–10:00 | Öğrendiklerimiz, sonraki adım (slayt 7) | Sudenur Sertkaya |
 
