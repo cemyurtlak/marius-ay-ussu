@@ -1,29 +1,39 @@
-# Kullanılan Veriler ve Nedenleri — Marius Hills Ay Üssü
+# Kullanılan Veriler ve Nedenleri · Marius Hills Ay Üssü
 
-*Teslim maddesi 3: tek sayfa. PDF'e çevirip Drive'a yükleyin ya da bu dosyanın GitHub linkini verin.*
+**Takım 11 · Yükseliş Koleji Lise Takımı.** Oyundaki her sayı ya ölçülmüş bir NASA / JAXA verisine ya da açıkça "Oyun" diye etiketlenmiş bir takım kararına dayanır. Kodda da her değerin yanında etiketi yazar: `js/game/data.js`, `js/config.js`.
 
-**Amaç:** Simülasyondaki her sayı ölçülmüş bir NASA (ya da JAXA) verisine veya açıkça yazılmış bir varsayıma dayanır.
+## Ölçülmüş veriler (NASA / JAXA)
 
-| Veri | Simülasyonda kullanımı | Değer | Kaynak |
+| Veri | Değer | Oyunda neye dönüştü | Kaynak |
 | --- | --- | --- | --- |
-| Çukur konumu | Güneş ve Dünya'nın gökyüzündeki yönü | 14,0917° K, 303,2299° D | NASA LRO / LROC Pits Atlas — lroc.asu.edu/atlases/pits/1 |
-| Çukur çapı ve çıkıntı | 3D çukur geometrisi | ~65 m, çıkıntı var | NASA LRO NAC görüntüsü (PIA14004) |
-| Derinlik, tavan kalınlığı | 3D çukur geometrisi | ~90 m, ~25 m | JAXA SELENE (Kaguya) |
-| Taban yüzeyi | Kaya blokları | Düz, kaya bloklarıyla kaplı | LROC Pits Atlas |
-| Çukur içi sıcaklık | Panel: çukur içi sıcaklık | ~17 °C (gölgede, sabit) | NASA LRO Diviner (Horvath vd., 2022; Sükûnet çukuru) — Marius için varsayım |
-| Yüzey sıcaklığı | Panel: yüzey sıcaklığı | +127 °C / −173 °C | NASA LRO Diviner |
-| Yer çekimi | Astronot zıplaması | 1,62 m/s² | NASA GRAIL (GRGM1200A) |
-| Gün-gece döngüsü | Güneş hareketi, enerji | 29,53 Dünya günü | Ay'ın sinodik ayı |
-| Oksijen tüketimi | O₂ dengesi | 0,82 kg/kişi/gün | NASA BVAD (NASA/TP-2015-218570) |
-| Li-iyon batarya | Gece depolama kütlesi | 125–150 Wh/kg (modül) | JPL, Brandon vd., Space Power Workshop 2026 |
-| Rejeneratif yakıt hücresi | Verim ve kütle | ~%39 gidiş-dönüş (Ay ekvatoru, 25 kW); Li-iyonun 2–3,4 katı enerji/kütle hedefi | NASA/TM-20210014627; NASA GCD RFC yıllık değerlendirme 2023 |
-| Fisyon reaktörü | Sabit güç, kütle | ≥ 40 kWe, < 6 t, 10 yıl (yeni hedef LR-1: 100 kWe, 2030) | NASA Fission Surface Power projesi; NASA–DOE, Ocak 2026 |
-| Mürettebat ihtiyacı (oyun) | O₂, su, gıda | 0,84 · 2,5 · 1,8 kg/kişi/gün | NASA BVAD Rev2 (2022); Ewert & Jugg 2019; NASA ASCEND 2023 |
-| Su geri kazanımı (oyun) | Su geri kazanım yapısı | %98 | NASA ISS ECLSS (2023) |
-| Arazi yüksekliği | Çevre arazi | Plato, ovadan 100–200 m yüksek | NASA LRO LOLA |
+| Çukur konumu | 14,09° K, 303,23° D | Konum seçimi; güneşin ve Dünya'nın yönü | NASA LRO · LROC Pits Atlas |
+| Çukur çapı | ~65 m | Çukur tabanı ızgarası, sıçrayıcının indiği açıklık | NASA LRO NAC (PIA14004) |
+| Derinlik, kaya tavanı | ~90 m, ~25 m | İki katlı üs; asansör 90 m; mor kareler = kaya tavanı altı | JAXA SELENE (Kaguya) |
+| Çukur içi sıcaklık | ~17 °C, sabit | Çukurdaki basınçlı modüller %20 az ısıtma gücü ister | NASA LRO Diviner (Sükûnet çukuru; Marius için varsayım) |
+| Yüzey sıcaklığı | +127 / −173 °C | Yüzeydeki yapıların ısı yükü, soğutma yapısı | NASA LRO Diviner |
+| Yer çekimi | 1,62 m/s² | Astronot ve sıçrayıcı hareketi | NASA GRAIL (GRGM1200A) |
+| Ay gecesi | 14,8 Dünya günü | 6. günden sonra güneş tarlası 0 kW | Ay'ın sinodik ayı (29,53 gün) |
+| Oksijen ihtiyacı | 0,84 kg/kişi/gün | O₂ stoku her gün 4 × 0,84 azalır | NASA BVAD Rev2 (NASA/TP-2015-218570) |
+| Su ihtiyacı | 2,5 kg/kişi/gün | Su stoku | Ewert & Jugg 2019 (NASA) |
+| Gıda ihtiyacı | 1,8 kg/kişi/gün | Gıda stoku | NASA ASCEND 2023 |
+| Su geri kazanımı | %98 | Su geri kazanım yapısı | NASA ISS ECLSS 2023 |
+| Fisyon reaktörü | 40 kWe | Reaktör: gece gündüz sabit güç; yaşam alanından ≥ 3 kare uzak | NASA Fission Surface Power |
+| Li-iyon batarya | ~140 Wh/kg | Bir batarya modülü 3 MWh | JPL, Space Power Workshop |
+| Ay tozu | Panellerde birikir, iniş yakınında artar | Güneş paneli her gün tozlanır; "Panel temizliği" görevi | Apollo 12 / Surveyor 3 gözlemleri |
 
-**Takım varsayımları** (ayrıntı: karar günlüğü): 6 kişilik ekip; 120 kW güneş tarlası; Li-iyon 12 MWh / RFC 18 MWh / fisyon tampon bataryası 0,5 MWh; RFC için 350 Wh/kg; modül güç tüketimleri; çıkıntı altı boşluğun 45 m yarıçapı; tünel uzunluğu 60 m.
+## Oyun kararları (takım varsayımı, "Oyun" etiketli)
 
-**Neden bu veriler?** Konum seçimini (radyasyon ve sıcaklık koruması), enerji tasarımını (14,8 günlük gece) ve mimariyi (çukur ölçüleri) doğrudan belirledikleri için. Enerji verileri, en zor sorunu (gece) üç gerçek teknolojiyle sayısal olarak karşılaştırmamızı sağladı.
+| Karar | Değer | Neden |
+| --- | --- | --- |
+| Mürettebat, süre | 4 astronot, 10 gün | Yarışma kiti: 1–4 kişi; zor seviye |
+| Görev sistemi | Astronot başına günde 12 saat; bir kare yürümek 15 dk, asansör 30 dk | Kitteki görev sistemi C: yerleşim kararı yürüme süresini etkiler |
+| Güneş tarlası | 20 kW gündüz, gece 0 | Gece sorununu görünür kılmak |
+| Ay tozu | Günde %8 (iniş alanına yakınsa %16), en çok %60 | Temizlik görevine anlam vermek |
+| Araçlar | Rover yürüyüş saatinin %30'u; sıçrayıcı %20, her kalkış 0,5 kg su | Hız ile kaynak arasında seçim |
+| Olaylar | Ay gecesi (6. gün), meteor (4.), güneş patlaması (7.), arıza (8.); ön uyarılı | Kitteki dört olay |
+| Komşuluk etkisi | Her çift ±%10, toplam en çok ±%20 | Yarışma tablosu |
+| Başarı puanı | Yaşam %30 · yapı %30 · mürettebat %15 · enerji %15 · ikmal %10 | Yarışma örnek formülü |
 
-**Bilinen sınırlar:** Tünelin varlığı doğrulanmadı · Marius çukurunun iç sıcaklığı doğrudan ölçülmedi · Ay ekseninin 1,5° eğikliği ve libration ihmal edildi · arazi şimdilik yaklaşık (kraterler ve tepeler temsilî); Moon Trek yükseklik verisi için dönüştürme aracı hazır · güneş paneli kütlesi enerji karşılaştırmasına dahil değil.
+**Neden bu veriler?** Konumu (radyasyon ve sıcaklık koruması), üssün iki katlı mimarisini (çukur ölçüleri) ve enerji tasarımını (14,8 günlük gece) doğrudan belirledikleri için. Denge testi (`tools/denge-testi.mjs`): ekibi yöneten oyuncu 24/24 yapı, %79; ekibi yönetmeyen oyuncu 10. gün gıdasız kalır.
+
+**Bilinen sınırlar:** Marius çukurunun iç sıcaklığı doğrudan ölçülmedi (Sükûnet çukuru verisi kullanıldı) · tünelin varlığı doğrulanmadı · arazi yaklaşık · oyun değerleri NASA değeri değildir, oyunda öyle etiketlidir.

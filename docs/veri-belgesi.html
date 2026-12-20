@@ -2,111 +2,156 @@
 main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{font-size:30px;margin:.2em 0}h2{color:#e2a93b;margin-top:1.6em;font-size:21px}
 .meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
 th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
-nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../index.html">Oyun</a><a href="raporlar/faz-raporlari.html">Faz raporları</a></nav><h1>Kullanılan Veriler ve Nedenleri — Marius Hills Ay Üssü</h1>
-<p><em>Teslim maddesi 3: tek sayfa. PDF'e çevirip Drive'a yükleyin ya da bu dosyanın GitHub linkini verin.</em></p>
-<p><strong>Amaç:</strong> Simülasyondaki her sayı ölçülmüş bir NASA (ya da JAXA) verisine veya açıkça yazılmış bir varsayıma dayanır.</p>
+nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../index.html">Oyun</a><a href="raporlar/faz-raporlari.html">Faz raporları</a></nav><h1>Kullanılan Veriler ve Nedenleri · Marius Hills Ay Üssü</h1>
+<p><strong>Takım 11 · Yükseliş Koleji Lise Takımı.</strong> Oyundaki her sayı ya ölçülmüş bir NASA / JAXA verisine ya da açıkça "Oyun" diye etiketlenmiş bir takım kararına dayanır. Kodda da her değerin yanında etiketi yazar: <code>js/game/data.js</code>, <code>js/config.js</code>.</p>
+<h2>Ölçülmüş veriler (NASA / JAXA)</h2>
 <table>
 <thead>
 <tr>
 <th>Veri</th>
-<th>Simülasyonda kullanımı</th>
 <th>Değer</th>
+<th>Oyunda neye dönüştü</th>
 <th>Kaynak</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Çukur konumu</td>
-<td>Güneş ve Dünya'nın gökyüzündeki yönü</td>
-<td>14,0917° K, 303,2299° D</td>
-<td>NASA LRO / LROC Pits Atlas — lroc.asu.edu/atlases/pits/1</td>
+<td>14,09° K, 303,23° D</td>
+<td>Konum seçimi; güneşin ve Dünya'nın yönü</td>
+<td>NASA LRO · LROC Pits Atlas</td>
 </tr>
 <tr>
-<td>Çukur çapı ve çıkıntı</td>
-<td>3D çukur geometrisi</td>
-<td>~65 m, çıkıntı var</td>
-<td>NASA LRO NAC görüntüsü (PIA14004)</td>
+<td>Çukur çapı</td>
+<td>~65 m</td>
+<td>Çukur tabanı ızgarası, sıçrayıcının indiği açıklık</td>
+<td>NASA LRO NAC (PIA14004)</td>
 </tr>
 <tr>
-<td>Derinlik, tavan kalınlığı</td>
-<td>3D çukur geometrisi</td>
+<td>Derinlik, kaya tavanı</td>
 <td>~90 m, ~25 m</td>
+<td>İki katlı üs; asansör 90 m; mor kareler = kaya tavanı altı</td>
 <td>JAXA SELENE (Kaguya)</td>
 </tr>
 <tr>
-<td>Taban yüzeyi</td>
-<td>Kaya blokları</td>
-<td>Düz, kaya bloklarıyla kaplı</td>
-<td>LROC Pits Atlas</td>
-</tr>
-<tr>
 <td>Çukur içi sıcaklık</td>
-<td>Panel: çukur içi sıcaklık</td>
-<td>~17 °C (gölgede, sabit)</td>
-<td>NASA LRO Diviner (Horvath vd., 2022; Sükûnet çukuru) — Marius için varsayım</td>
+<td>~17 °C, sabit</td>
+<td>Çukurdaki basınçlı modüller %20 az ısıtma gücü ister</td>
+<td>NASA LRO Diviner (Sükûnet çukuru; Marius için varsayım)</td>
 </tr>
 <tr>
 <td>Yüzey sıcaklığı</td>
-<td>Panel: yüzey sıcaklığı</td>
-<td>+127 °C / −173 °C</td>
+<td>+127 / −173 °C</td>
+<td>Yüzeydeki yapıların ısı yükü, soğutma yapısı</td>
 <td>NASA LRO Diviner</td>
 </tr>
 <tr>
 <td>Yer çekimi</td>
-<td>Astronot zıplaması</td>
 <td>1,62 m/s²</td>
+<td>Astronot ve sıçrayıcı hareketi</td>
 <td>NASA GRAIL (GRGM1200A)</td>
 </tr>
 <tr>
-<td>Gün-gece döngüsü</td>
-<td>Güneş hareketi, enerji</td>
-<td>29,53 Dünya günü</td>
-<td>Ay'ın sinodik ayı</td>
+<td>Ay gecesi</td>
+<td>14,8 Dünya günü</td>
+<td>6. günden sonra güneş tarlası 0 kW</td>
+<td>Ay'ın sinodik ayı (29,53 gün)</td>
 </tr>
 <tr>
-<td>Oksijen tüketimi</td>
-<td>O₂ dengesi</td>
-<td>0,82 kg/kişi/gün</td>
-<td>NASA BVAD (NASA/TP-2015-218570)</td>
+<td>Oksijen ihtiyacı</td>
+<td>0,84 kg/kişi/gün</td>
+<td>O₂ stoku her gün 4 × 0,84 azalır</td>
+<td>NASA BVAD Rev2 (NASA/TP-2015-218570)</td>
 </tr>
 <tr>
-<td>Li-iyon batarya</td>
-<td>Gece depolama kütlesi</td>
-<td>125–150 Wh/kg (modül)</td>
-<td>JPL, Brandon vd., Space Power Workshop 2026</td>
+<td>Su ihtiyacı</td>
+<td>2,5 kg/kişi/gün</td>
+<td>Su stoku</td>
+<td>Ewert &amp; Jugg 2019 (NASA)</td>
 </tr>
 <tr>
-<td>Rejeneratif yakıt hücresi</td>
-<td>Verim ve kütle</td>
-<td>~%39 gidiş-dönüş (Ay ekvatoru, 25 kW); Li-iyonun 2–3,4 katı enerji/kütle hedefi</td>
-<td>NASA/TM-20210014627; NASA GCD RFC yıllık değerlendirme 2023</td>
+<td>Gıda ihtiyacı</td>
+<td>1,8 kg/kişi/gün</td>
+<td>Gıda stoku</td>
+<td>NASA ASCEND 2023</td>
+</tr>
+<tr>
+<td>Su geri kazanımı</td>
+<td>%98</td>
+<td>Su geri kazanım yapısı</td>
+<td>NASA ISS ECLSS 2023</td>
 </tr>
 <tr>
 <td>Fisyon reaktörü</td>
-<td>Sabit güç, kütle</td>
-<td>≥ 40 kWe, &lt; 6 t, 10 yıl (yeni hedef LR-1: 100 kWe, 2030)</td>
-<td>NASA Fission Surface Power projesi; NASA–DOE, Ocak 2026</td>
+<td>40 kWe</td>
+<td>Reaktör: gece gündüz sabit güç; yaşam alanından ≥ 3 kare uzak</td>
+<td>NASA Fission Surface Power</td>
 </tr>
 <tr>
-<td>Mürettebat ihtiyacı (oyun)</td>
-<td>O₂, su, gıda</td>
-<td>0,84 · 2,5 · 1,8 kg/kişi/gün</td>
-<td>NASA BVAD Rev2 (2022); Ewert &amp; Jugg 2019; NASA ASCEND 2023</td>
+<td>Li-iyon batarya</td>
+<td>~140 Wh/kg</td>
+<td>Bir batarya modülü 3 MWh</td>
+<td>JPL, Space Power Workshop</td>
 </tr>
 <tr>
-<td>Su geri kazanımı (oyun)</td>
-<td>Su geri kazanım yapısı</td>
-<td>%98</td>
-<td>NASA ISS ECLSS (2023)</td>
-</tr>
-<tr>
-<td>Arazi yüksekliği</td>
-<td>Çevre arazi</td>
-<td>Plato, ovadan 100–200 m yüksek</td>
-<td>NASA LRO LOLA</td>
+<td>Ay tozu</td>
+<td>Panellerde birikir, iniş yakınında artar</td>
+<td>Güneş paneli her gün tozlanır; "Panel temizliği" görevi</td>
+<td>Apollo 12 / Surveyor 3 gözlemleri</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Takım varsayımları</strong> (ayrıntı: karar günlüğü): 6 kişilik ekip; 120 kW güneş tarlası; Li-iyon 12 MWh / RFC 18 MWh / fisyon tampon bataryası 0,5 MWh; RFC için 350 Wh/kg; modül güç tüketimleri; çıkıntı altı boşluğun 45 m yarıçapı; tünel uzunluğu 60 m.</p>
-<p><strong>Neden bu veriler?</strong> Konum seçimini (radyasyon ve sıcaklık koruması), enerji tasarımını (14,8 günlük gece) ve mimariyi (çukur ölçüleri) doğrudan belirledikleri için. Enerji verileri, en zor sorunu (gece) üç gerçek teknolojiyle sayısal olarak karşılaştırmamızı sağladı.</p>
-<p><strong>Bilinen sınırlar:</strong> Tünelin varlığı doğrulanmadı · Marius çukurunun iç sıcaklığı doğrudan ölçülmedi · Ay ekseninin 1,5° eğikliği ve libration ihmal edildi · arazi şimdilik yaklaşık (kraterler ve tepeler temsilî); Moon Trek yükseklik verisi için dönüştürme aracı hazır · güneş paneli kütlesi enerji karşılaştırmasına dahil değil.</p></main></body></html>
+<h2>Oyun kararları (takım varsayımı, "Oyun" etiketli)</h2>
+<table>
+<thead>
+<tr>
+<th>Karar</th>
+<th>Değer</th>
+<th>Neden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mürettebat, süre</td>
+<td>4 astronot, 10 gün</td>
+<td>Yarışma kiti: 1–4 kişi; zor seviye</td>
+</tr>
+<tr>
+<td>Görev sistemi</td>
+<td>Astronot başına günde 12 saat; bir kare yürümek 15 dk, asansör 30 dk</td>
+<td>Kitteki görev sistemi C: yerleşim kararı yürüme süresini etkiler</td>
+</tr>
+<tr>
+<td>Güneş tarlası</td>
+<td>20 kW gündüz, gece 0</td>
+<td>Gece sorununu görünür kılmak</td>
+</tr>
+<tr>
+<td>Ay tozu</td>
+<td>Günde %8 (iniş alanına yakınsa %16), en çok %60</td>
+<td>Temizlik görevine anlam vermek</td>
+</tr>
+<tr>
+<td>Araçlar</td>
+<td>Rover yürüyüş saatinin %30'u; sıçrayıcı %20, her kalkış 0,5 kg su</td>
+<td>Hız ile kaynak arasında seçim</td>
+</tr>
+<tr>
+<td>Olaylar</td>
+<td>Ay gecesi (6. gün), meteor (4.), güneş patlaması (7.), arıza (8.); ön uyarılı</td>
+<td>Kitteki dört olay</td>
+</tr>
+<tr>
+<td>Komşuluk etkisi</td>
+<td>Her çift ±%10, toplam en çok ±%20</td>
+<td>Yarışma tablosu</td>
+</tr>
+<tr>
+<td>Başarı puanı</td>
+<td>Yaşam %30 · yapı %30 · mürettebat %15 · enerji %15 · ikmal %10</td>
+<td>Yarışma örnek formülü</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Neden bu veriler?</strong> Konumu (radyasyon ve sıcaklık koruması), üssün iki katlı mimarisini (çukur ölçüleri) ve enerji tasarımını (14,8 günlük gece) doğrudan belirledikleri için. Denge testi (<code>tools/denge-testi.mjs</code>): ekibi yöneten oyuncu 24/24 yapı, %79; ekibi yönetmeyen oyuncu 10. gün gıdasız kalır.</p>
+<p><strong>Bilinen sınırlar:</strong> Marius çukurunun iç sıcaklığı doğrudan ölçülmedi (Sükûnet çukuru verisi kullanıldı) · tünelin varlığı doğrulanmadı · arazi yaklaşık · oyun değerleri NASA değeri değildir, oyunda öyle etiketlidir.</p></main></body></html>
