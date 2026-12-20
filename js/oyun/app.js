@@ -545,6 +545,14 @@ class App {
     addEventListener('keyup', e => { this.keys.delete(e.key.toLowerCase()); });
     addEventListener('blur', () => this.keys.clear());
     this.board.keys = this.keys;
+    // Dokunmatik yön tuşları (telefon/tablet)
+    document.querySelectorAll('#dpad [data-k]').forEach(b => {
+      const k = b.dataset.k;
+      b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); this.keys.add(k); if (!this.sel && !this.board.drive) { $('actmenu').hidden = true; this.startDrive(); } });
+      const up = () => this.keys.delete(k);
+      b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
+    });
+    document.querySelector('#dpad [data-e]')?.addEventListener('click', e => { e.preventDefault(); if (!this.sel) this.interact(0); });
     $('end-day').onclick = () => this.nextDay();
     $('crew').addEventListener('click', e => { const b = e.target.closest('[data-ast]'); if (b) this.selectAst(+b.dataset.ast); });
     $('crew').addEventListener('dblclick', e => { const b = e.target.closest('[data-ast]'); if (!b) return; const a = this.s.crew[+b.dataset.ast]; const n = prompt('Astronotun adı:', a.ad); if (n && n.trim()) { a.ad = n.trim().slice(0, 18); this.refresh(); } });
