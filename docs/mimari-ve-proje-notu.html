@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>mimari-ve-proje-notu · Marius Hills Ay Üssü</title><style>body{margin:0;background:#0b0f15;color:#e8ecf2;font:16px/1.6 Inter,'Segoe UI',system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:32px 22px 80px}a{color:#7fb6ff}h1{font-size:30px;margin:.2em 0}h2{color:#e2a93b;margin-top:1.6em;font-size:21px}
+.meta{color:#8b97a8;font-size:14px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}th,td{border:1px solid #263142;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#161d28}code{background:#161d28;padding:1px 5px;border-radius:4px}img{max-width:100%;border-radius:10px;border:1px solid #263142}
+nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.ok{color:#4cc47c}.wait{color:#e2a93b}.no{color:#e05b52}blockquote{border-left:3px solid #e2a93b;margin:12px 0;padding:4px 14px;background:#121822}</style></head><body><main><nav class="top"><a href="../index.html">Oyun</a><a href="raporlar/faz-raporlari.html">Faz raporları</a></nav><h1>Mimari Kararlar ve Proje Yönetimi · Marius Hills Ay Üssü</h1>
+<p><strong>Takım 11 · Yükseliş Koleji Lise Takımı.</strong> Bu not, değerlendirmenin B (mimari tasarım) ve C (uzay misyonu tasarımı) bölümlerine göre projedeki kararları tek sayfada toplar. Yazılan her karar oyunda çalışır; sayılar <code>js/game/data.js</code> dosyasındadır.</p>
+<h2>B · Mimari tasarım</h2>
+<table>
+<thead>
+<tr>
+<th>Kriter</th>
+<th>Projedeki karar</th>
+<th>Oyunda nasıl görünür</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1 Konsept ve çevresel uyum</td>
+<td>Marius Hills çukuru (~65 m çap, ~90 m derin, ~25 m kaya tavanı). Yaşam alanı çukurun tabanında, kaya tavanının altında; enerji ve lojistik yüzeyde.</td>
+<td>İki katlı ızgara: yüzey + çukur tabanı. Mor kareler kaya tavanı altı: radyasyon ve sıcaklık koruması, çukurda ısıtma gücü %20 az.</td>
+</tr>
+<tr>
+<td>B2 Mekânsal kurgu ve yaşanabilirlik</td>
+<td>Basınçlı yapılar koridor ağıyla bağlanır; dışarıya yalnız hava kilidiyle çıkılır. Uyku "temiz", hijyen "kirli" bölge; mutfak–uyku yakın, hijyen–uyku uzak.</td>
+<td>Koridora bağlanmayan modül çalışmaz. Komşuluk etkisi ±%10. Her astronotun yürüme süresi gerçek (kare başına 15 dk): yerleşim kararı iş gücünü belirler.</td>
+</tr>
+<tr>
+<td>B2 Psikolojik ve acil durum</td>
+<td>Uyku alanı 2 kişilik özel oda; hijyen ve egzersiz moral verir; revir. Güneş patlamasında radyasyon sığınağı ve kaya tavanı altı güvenli alan.</td>
+<td>Patlama 2 gün önceden haber verilir; sığınakta ya da mor karede olmayan astronot moral kaybeder.</td>
+</tr>
+<tr>
+<td>B3 Malzeme ve yapım</td>
+<td>Kaya tavanı doğal kalkan (25 m bazalt). Yüzeydeki reaktör yaşam alanından en az 3 kare uzakta; çevresine regolit set önerildi (kalınlığı henüz hesaplanmadı). Mikrometeor ve toz yüzeyde etkili.</td>
+<td>Meteor yüzeydeki bir yapıyı 1 gün durdurur, astronot onarır. Ay tozu panelleri kirletir, "panel temizliği" görevi.</td>
+</tr>
+<tr>
+<td>B4 Sürdürülebilirlik ve kaynak</td>
+<td>Güneş tarlası (gündüz) + 40 kWe fisyon reaktörü (gece gündüz) + batarya. Su %98 geri kazanım; sera gıda ve O₂ üretir. ISRU: su rafinerisi regolitten su çıkarır (Marius'ta buz az, verim düşük).</td>
+<td>Ay gecesinde güneş 0 kW olur; reaktör ve batarya olmadan üs söner. Oksijen, su, gıda her gün mürettebata göre azalır.</td>
+</tr>
+<tr>
+<td>B5 Modülerlik ve gelişim</td>
+<td>24 yapı modülü, aynı gövde ve bağlantı mantığı. Yapılar etap etap açılır (1.–4. gün).</td>
+<td>Yapılar gün gün inşa edilir; iki katlı üs sonradan büyüyebilir; arızalı modül onarılır.</td>
+</tr>
+<tr>
+<td>B6 Sürecin aktarımı</td>
+<td>Problem → veri → karar → simülasyon zinciri.</td>
+<td>Veri belgesi, karar günlüğü ve 8 faz raporu; her sayı oyunda "NASA" ya da "Oyun" etiketli.</td>
+</tr>
+</tbody>
+</table>
+<h2>C · Uzay misyonu tasarımı</h2>
+<table>
+<thead>
+<tr>
+<th>Kriter</th>
+<th>Projede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1 Proje yönetimi ve yaşam döngüsü</td>
+<td>Proje 8 fazla yürütüldü (Faz 0 kurulum → Faz 7 yayın). Her faz için lider ve teslim raporu var. Faz içinde kısa turlarla çalışıldı: dene → test et → düzelt (Faz 6'da 13 test bulgusu kapatıldı). Karar günlüğü her kararı nedeniyle kaydeder.</td>
+</tr>
+<tr>
+<td>C2 Konsept olgunluk seviyesi (CML)</td>
+<td>Konsept, oyuncunun ölçebildiği bir simülasyon düzeyinde: kaynak dengesi denge testiyle sınandı (ekibi yöneten oyuncu 24/24 yapı, %79; yönetmeyen oyuncu 10. gün gıdasız). Kalanlar mühendislik doğrulaması gerektirir (bkz. sınırlar).</td>
+</tr>
+<tr>
+<td>C3 MVP</td>
+<td>Tarayıcıda açılan, bilgisayarda ve telefonda oynanan çalışan sürüm: 4 astronot, 24 yapı, 4 olay, rover ve Ay sıçrayıcısı, 10 günlük görev.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bilinen sınırlar:</strong> Marius çukurunun iç sıcaklığı doğrudan ölçülmedi (Sükûnet çukuru verisi kullanıldı) · tünelin varlığı doğrulanmadı · yapı kabuğu ve regolit kalkan kalınlıkları hesaplanmadı · oyun değerleri NASA değeri değildir, oyunda öyle etiketlidir.</p></main></body></html>
