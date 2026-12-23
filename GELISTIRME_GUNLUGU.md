@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 10 · 23 Aralık 2026 · Logo, kolokyum programı, B ve C kriterleri
+**İstek:** Sitedeki programı, güncellenen kriterleri ve logo alanını kontrol et.
+
+**Yapılanlar:** Sitede açılan logo alanına takım logosu yüklendi. Kolokyum programı: Takım 11 sunumu 26 Aralık 15.10–15.20, jüri soru-cevap 15.20–15.35. Değerlendirme A (8 kriter, 40) + B (mimari, 6 kriter, 30) + C (uzay misyonu: PMI, CML, MVP; 15) = 85 puan. B ve C için projede karşılığı olan kararları tek sayfada toplayan "Mimari Kararlar ve Proje Yönetimi" notu hazırlandı (PDF), sunum sayfasına bağlandı.
+
+**Değişen dosyalar:** docs/mimari-ve-proje-notu.md/.html/.pdf, docs/raporlar/uret.py, sunum/index.html, GELISTIRME_GUNLUGU.md
+
+**Test:** PDF tek sayfa; bağlantılar sitede açılıyor.
+
 ## Aşama 9 · 20 Aralık 2026 · Teslim
 **İstek:** Yarışma sitesindeki teslim alanları doldurulsun.
 
