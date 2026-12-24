@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 11 · 24 Aralık 2026 · Teslim paketinin tamamlanması (9/9)
+**İstek:** Takım 11'in teslim eksikleri tamamlansın (G puanı otomatik); profil eksikleri giderilsin; koordinatör bilgisi güncellensin.
+
+**Yapılanlar:** Oyun kuralları infografiği (2 sayfa: akış, kaynak dengesi, NASA/Oyun etiketli kurallar, ekip görevleri, 10 günlük takvim, başarı formülü, denge testi) ve uzay misyonu konsept tasarımı (2 sayfa: misyon yol haritası + CML 1–4, takımın seviyesi CML 3 tamam / CML 4 kısmen) hazırlandı. 15 slaytlık 10 dakikalık kolokyum sunumu (showreel, problem, çözüm, veri, mimari, DR/YL, faz 0–7 sorumluları, gameplay, sonuç, kazanımlar, takıma katkı) PDF ve PPTX olarak eklendi. Pitch'in ekip slaytında koordinatör "Cem Yurtlak" olarak güncellendi. Gün sonu AI raporu Google Doc olarak açıldı (kişi adı yok, roller var). Teslim sayfasındaki 9 alanın hepsi dolduruldu: SUNUM artık 10 dk sunumu, PITCH DECK 7 slaytlık pitch'i gösteriyor. Profil: proje adı, araçlar, 7 ekran görüntüsü (açıklamalı) ve iki yetişkin üye görseli (takım logosu) eklendi; profil 8/8.
+
+**Değişen dosyalar:** docs/oyun-kurallari-infografik.html/.pdf, docs/misyon-konsepti.html/.pdf, sunum/sunum-10dk.pdf/.pptx, sunum/pitch.pdf/.pptx, GELISTIRME_GUNLUGU.md
+
+**Test:** Bütün bağlantılar canlı sitede 200 dönüyor; GitHub'daki dosyaların SHA'sı yerel dosyalarla aynı; sıralama sayfasında Takım 11 F 5,0/5 ve G 5,0/5 (9/9).
+
 ## Aşama 10 · 23 Aralık 2026 · Logo, kolokyum programı, B ve C kriterleri
 **İstek:** Sitedeki programı, güncellenen kriterleri ve logo alanını kontrol et.
 
