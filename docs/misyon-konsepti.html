@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Uzay Misyonu Konsept Tasarımı · Marius Hills Ay Üssü</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","Segoe UI",Arial,sans-serif;color:#1b2333}
+.sayfa{width:210mm;height:297mm;padding:11mm 12mm;position:relative;page-break-after:always;overflow:hidden}
+.sayfa:last-child{page-break-after:auto}
+.ust{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e0a526;padding-bottom:4mm;margin-bottom:5mm}
+.ust small{color:#8a6410;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:8pt}
+h1{margin:1mm 0 0;font-size:20pt;color:#0d1b2e}
+.ust .sag{text-align:right;font-size:8pt;color:#556}
+h2{font-size:11.5pt;margin:5mm 0 2.5mm;color:#0d1b2e}
+p,li{font-size:8.3pt;line-height:1.45}
+.ozet{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.ozet div{background:#0d1b2e;color:#fff;border-radius:3mm;padding:3mm;font-size:7.8pt;line-height:1.35}
+.ozet strong{display:block;color:#ffd166;font-size:12pt}
+.yol{position:relative;margin:3mm 0 0;padding-left:9mm}
+.yol::before{content:"";position:absolute;left:3.2mm;top:2mm;bottom:2mm;width:1.2mm;background:linear-gradient(#1a5fb4,#e0a526 55%,#c9ccd4 56%);border-radius:1mm}
+.et{position:relative;margin-bottom:2.6mm;background:#f3f5f9;border-radius:3mm;padding:2.6mm 3mm}
+.et::before{content:"";position:absolute;left:-7.4mm;top:3.2mm;width:4mm;height:4mm;border-radius:50%;background:#fff;border:1.3mm solid #1a5fb4}
+.et.oyun{background:#fdf4e1;border:1.5px solid #e0a526}.et.oyun::before{border-color:#e0a526}
+.et.gelecek{background:#fff;border:1.5px dashed #c3c8d2}.et.gelecek::before{border-color:#c3c8d2}
+.et h3{margin:0 0 .8mm;font-size:9.5pt;color:#0d1b2e}
+.et h3 span{font-size:7pt;font-weight:700;color:#fff;background:#1a5fb4;border-radius:2mm;padding:.3mm 1.6mm;margin-left:1.5mm;vertical-align:middle}
+.et.oyun h3 span{background:#e0a526;color:#1b2333}.et.gelecek h3 span{background:#8b93a3}
+.et p{margin:0;font-size:8pt}
+.alt{position:absolute;bottom:7mm;left:12mm;right:12mm;font-size:7pt;color:#778;display:flex;justify-content:space-between;border-top:1px solid #e3e7ee;padding-top:2mm}
+.cml{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin-top:2mm}
+.c{border-radius:3mm;padding:3mm;border:1.5px solid #d7dde8;position:relative}
+.c .n{font-size:20pt;font-weight:800;color:#0d1b2e;line-height:1}
+.c h3{font-size:9pt;margin:1mm 0 1.5mm;color:#0d1b2e}
+.c ul{margin:0;padding-left:4mm}
+.c li{font-size:7.6pt;line-height:1.35;margin-bottom:.8mm}
+.c .d{position:absolute;top:2.5mm;right:2.5mm;font-size:7pt;font-weight:800;border-radius:2mm;padding:.5mm 1.8mm}
+.tam{border-color:#2f7d5b;background:#eef7f2}.tam .d{background:#2f7d5b;color:#fff}
+.kismen{border-color:#e0a526;background:#fdf4e1}.kismen .d{background:#e0a526;color:#1b2333}
+.olcek{margin:4mm 0 1mm;height:9mm;border-radius:4.5mm;background:#eef0f4;position:relative;overflow:hidden}
+.olcek i{position:absolute;left:0;top:0;bottom:0;width:62%;background:linear-gradient(90deg,#1a5fb4,#2f7d5b 70%,#e0a526)}
+.olcek b{position:absolute;left:62%;top:-1mm;transform:translateX(-50%);font-size:7pt}
+.olcek span{position:absolute;top:2.6mm;font-size:7pt;font-weight:700;color:#fff}
+table{border-collapse:collapse;width:100%;font-size:7.8pt;margin-top:1mm}
+th,td{border-bottom:1px solid #e1e5ec;padding:1.6mm 2mm;text-align:left;vertical-align:top}
+th{background:#0d1b2e;color:#fff}
+.kutu{border-radius:3mm;background:#f3f5f9;padding:3mm;margin-top:3mm}
+</style></head><body>
+
+<section class="sayfa">
+ <div class="ust"><div><small>Takım 11 · Yükseliş Koleji Lise Takımı · Sayfa 1</small><h1>Misyon yol haritası</h1></div>
+ <div class="sag">Mission Concept Roadmap<br>Marius Hills çukuru · 14,09° K, 303,23° D</div></div>
+
+ <div class="ozet">
+  <div><strong>Hedef</strong>4 kişilik ekibin Ay'ın ilk keşfedilen çukurunda güvenle yaşaması</div>
+  <div><strong>Konum</strong>~65 m çap, ~90 m derin, ~25 m kaya tavanı (LRO NAC, SELENE)</div>
+  <div><strong>Enerji</strong>40 kWe fisyon + güneş tarlası + batarya (14,8 günlük gece)</div>
+  <div><strong>Kapsam</strong>Oyunda 10 gün; konsept 1 yıla büyüyecek şekilde modüler</div>
+ </div>
+
+ <h2>Etaplar</h2>
+ <div class="yol">
+  <div class="et"><h3>Etap 0 · Yer seçimi ve veri <span>TAMAM</span></h3>
+   <p>Dört aday karşılaştırıldı: güney kutbu, Sükûnet Denizi, Reiner Gamma, Marius Hills. Marius seçildi: kaya tavanı radyasyon ve mikrometeor kalkanı, gölgede sabit ~−17 °C (Diviner). Veriler: LRO NAC, LRO Diviner, SELENE, GRAIL, NASA BVAD.</p></div>
+  <div class="et"><h3>Etap 1 · Robotik keşif <span>KONSEPT</span></h3>
+   <p>Çukur ağzına sıçrayıcı ve rover: tavan kalınlığı, taban eğimi ve tünel uzantısının yerinde ölçümü. Oyundaki 6 keşif noktası ve "rover keşfi" görevi bu etabı temsil eder.</p></div>
+  <div class="et"><h3>Etap 2 · Kargo iniş ve enerji altyapısı <span>KONSEPT</span></h3>
+   <p>Yüzeye iniş alanı, güneş tarlası, reaktör (yaşam alanından ≥3 kare uzakta), röle ve batarya. Asansör ile yüzey ile 90 m aşağıdaki taban bağlanır.</p></div>
+  <div class="et oyun"><h3>Etap 3 · İlk ekip: 10 günlük kuruluş <span>OYUNDA ÇALIŞIYOR</span></h3>
+   <p>4 astronot 24 yapıyı kurar: koridor ağı, hava kilidi, yaşam desteği, su geri kazanımı, sera, mutfak, uyku, sığınak, revir. 5. gün ikmal, 6. gün Ay gecesi, 7. gün güneş patlaması. Denge testi: ekibi yöneten oyuncu 24/24 yapı ve %79 başarı.</p></div>
+  <div class="et gelecek"><h3>Etap 4 · Tünele genişleme ve 1 yıllık yaşam <span>SONRAKİ ADIM</span></h3>
+   <p>Tünelin varlığı doğrulanırsa yaşam alanı kaya tavanı altında büyür. Su rafinerisi ve sera kapasitesi artırılarak ikmal ihtiyacı azaltılır.</p></div>
+  <div class="et gelecek"><h3>Etap 5 · Ağ: Reiner Gamma istasyonu <span>FİKİR</span></h3>
+   <p>Manyetik anomali bölgesinde ikinci bir bilim istasyonu. Oyunda VR görünümü ve çok oyunculu mod olarak denenebilir.</p></div>
+ </div>
+
+ <h2>Proje yaşam döngüsü (hackathon)</h2>
+ <table><tr><th>Faz</th><th>Çıktı</th><th>Durum</th></tr>
+  <tr><td>0 Kurulum · 1 Araştırma</td><td>Araçlar, karar günlüğü; aday konum karşılaştırması, 15 kaynak</td><td>Tamam</td></tr>
+  <tr><td>2 Planlama · 3 Varlıklar</td><td>2D yerleşim planı, karar kartları; 29 adet 3D model</td><td>Tamam</td></tr>
+  <tr><td>4 Çekirdek · 5 Arayüz</td><td>Kaynak motoru, ekip görev sistemi, olaylar; göstergeler ve uyarılar</td><td>Tamam</td></tr>
+  <tr><td>6 Test ve cila · 7 Yayın</td><td>13 test bulgusu kapatıldı; GitHub Pages, pitch, videolar</td><td>Tamam (20 Aralık)</td></tr>
+ </table>
+ <div class="alt"><span>Ayrıntı: Faz raporları · Veri belgesi · Mimari ve proje yönetimi notu</span><span>1 / 2</span></div>
+</section>
+
+<section class="sayfa">
+ <div class="ust"><div><small>Takım 11 · Yükseliş Koleji Lise Takımı · Sayfa 2</small><h1>Konsept Olgunluk Seviyesi (CML)</h1></div>
+ <div class="sag">NASA/JPL Concept Maturity Levels<br>CML 1–4 çıktıları ve takımın seviyesi</div></div>
+
+ <p>CML, bir misyon fikrinin "peçeteye çizilmiş fikir"den "seçilmiş tasarım"a kadar ne kadar olgunlaştığını gösterir. Aşağıda her seviyenin beklenen çıktısı ve projede karşılığı var.</p>
+
+ <div class="cml">
+  <div class="c tam"><span class="d">TAMAM</span><div class="n">1</div><h3>Fikir</h3><ul>
+   <li>Soru: 4 kişi Ay'da nerede ve nasıl güvende yaşar?</li>
+   <li>Fikir: yaşam alanını çukurun kaya tavanı altına koymak</li>
+   <li>Kısa misyon cümlesi ve hedef</li></ul></div>
+  <div class="c tam"><span class="d">TAMAM</span><div class="n">2</div><h3>İlk yapılabilirlik</h3><ul>
+   <li>Ay yüzeyi riskleri: +127 / −173 °C, radyasyon, mikrometeor, 14,8 gün gece</li>
+   <li>Çukur ölçüleri ve sıcaklık verisiyle kaba kontrol</li>
+   <li>NASA tüketim değerleriyle kaynak hesabı</li></ul></div>
+  <div class="c tam"><span class="d">TAMAM</span><div class="n">3</div><h3>Seçenek alanı</h3><ul>
+   <li>4 konum adayı karşılaştırıldı</li>
+   <li>Gece enerjisi: Li-iyon 86 t, RFC 51 t, fisyon 10 t</li>
+   <li>Karar kartları ve karar günlüğü</li></ul></div>
+  <div class="c kismen"><span class="d">KISMEN</span><div class="n">4</div><h3>Seçilmiş tasarım</h3><ul>
+   <li>Marius + fisyon + 24 modül + iki katlı yerleşim</li>
+   <li>10 günlük senaryo denge testiyle sınandı (%79)</li>
+   <li>Eksik: mühendislik hesabı (kabuk, regolit kalkan kalınlığı)</li></ul></div>
+ </div>
+
+ <div class="olcek"><i></i><span style="left:3%">CML 1</span><span style="left:21%">CML 2</span><span style="left:40%">CML 3</span><span style="left:56%">CML 4 →</span></div>
+ <p style="margin-top:1mm"><strong>Takımın seviyesi: CML 3 tamam, CML 4'e geçiş aşamasında.</strong> Seçilen tasarım oyunda çalışıyor ve ölçülebilir, fakat yapı ve kalkan boyutları henüz mühendislik hesabıyla doğrulanmadı.</p>
+
+ <h2>Seviyeyi gösteren kanıtlar</h2>
+ <table><tr><th style="width:26%">Kanıt</th><th>Ne gösterir</th><th style="width:14%">CML</th></tr>
+  <tr><td>Veri belgesi (15 kaynak)</td><td>Her sayının kaynağı; NASA verisi ile oyun kuralı ayrı etiketli</td><td>2</td></tr>
+  <tr><td>Faz 1 araştırma raporu</td><td>Dört konum adayının karşılaştırması ve seçim gerekçesi</td><td>3</td></tr>
+  <tr><td>Gece enerjisi karşılaştırması</td><td>Li-iyon, RFC ve fisyon kütle/kesinti farkı; seçim fisyon</td><td>3</td></tr>
+  <tr><td>Denge testi (tools/denge-testi.mjs)</td><td>Aynı kurallarla üç oyuncu: %79 · %42 · %13</td><td>4</td></tr>
+  <tr><td>Çalışan MVP</td><td>Tarayıcıda ve telefonda oynanan 10 günlük görev</td><td>4</td></tr>
+ </table>
+
+ <div class="kutu"><p style="margin:0"><strong>CML 4'ü tamamlamak için sıradaki adımlar:</strong> (1) yapı kabuğu ve regolit kalkan kalınlığının hesabı, (2) Marius çukurunun iç sıcaklığı için doğrudan veri (şimdilik Sükûnet çukuru verisi kullanıldı), (3) tünelin varlığının radar verisiyle teyidi, (4) 10 günlük senaryonun 1 yıla genişletilmiş denge testi.</p></div>
+ <div class="alt"><span>Bilinen sınırlar açıkça yazılmıştır; oyun değerleri NASA değeri değildir.</span><span>2 / 2</span></div>
+</section>
+</body></html>

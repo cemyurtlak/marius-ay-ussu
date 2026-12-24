@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Oyun Kuralları İnfografiği · Marius Hills Ay Üssü</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Inter","Segoe UI",Arial,sans-serif;color:#1b2333;background:#fff}
+.sayfa{width:210mm;height:297mm;padding:11mm 12mm;position:relative;page-break-after:always;overflow:hidden}
+.sayfa:last-child{page-break-after:auto}
+.ust{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e0a526;padding-bottom:4mm;margin-bottom:5mm}
+.ust small{color:#8a6410;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:8pt}
+h1{margin:1mm 0 0;font-size:21pt;color:#0d1b2e}
+.ust .sag{text-align:right;font-size:8pt;color:#556}
+h2{font-size:11.5pt;margin:5mm 0 2.5mm;color:#0d1b2e;display:flex;align-items:center;gap:2mm}
+h2 b{background:#0d1b2e;color:#ffd166;border-radius:50%;width:6.5mm;height:6.5mm;display:inline-flex;align-items:center;justify-content:center;font-size:9pt}
+.akis{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}
+.akis div{background:#0d1b2e;color:#fff;border-radius:3mm;padding:3mm 2.5mm;font-size:8pt;line-height:1.35;position:relative}
+.akis div strong{display:block;color:#ffd166;font-size:10pt;margin-bottom:1mm}
+.akis div:not(:last-child)::after{content:"▶";position:absolute;right:-3mm;top:40%;color:#e0a526;font-size:9pt}
+.kaynak{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.kart{border:1.5px solid #d7dde8;border-radius:3mm;padding:2.5mm 3mm;font-size:8pt;line-height:1.35}
+.kart .b{font-size:15pt;font-weight:800;color:#0d1b2e}
+.kart .b span{font-size:8pt;font-weight:600;color:#556}
+.et{display:inline-block;font-size:6.5pt;font-weight:800;border-radius:2mm;padding:.4mm 1.6mm;vertical-align:middle;letter-spacing:.03em}
+.nasa{background:#1a5fb4;color:#fff}.oyun{background:#e0a526;color:#1b2333}
+.kurallar{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm}
+.k{display:grid;grid-template-columns:9mm 1fr;gap:2mm;align-items:start;border-radius:2.5mm;background:#f3f5f9;padding:2.2mm 2.5mm;font-size:7.9pt;line-height:1.35}
+.k i{font-style:normal;font-size:14pt;line-height:1;text-align:center}
+.k strong{color:#0d1b2e}
+.ayir{margin-top:4mm;display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.ayir div{border-radius:3mm;padding:3mm;font-size:8pt;line-height:1.4}
+.ayir .n{background:#e8f0fb;border-left:4px solid #1a5fb4}.ayir .o{background:#fdf4e1;border-left:4px solid #e0a526}
+.alt{position:absolute;bottom:7mm;left:12mm;right:12mm;font-size:7pt;color:#778;display:flex;justify-content:space-between;border-top:1px solid #e3e7ee;padding-top:2mm}
+.basari{display:grid;grid-template-columns:repeat(5,1fr);gap:2mm}
+.basari div{border-radius:3mm;padding:3mm 2mm;text-align:center;font-size:7.8pt;color:#fff}
+.basari strong{display:block;font-size:17pt}
+.gun{display:grid;grid-template-columns:repeat(10,1fr);gap:1mm;margin-top:1mm}
+.gun div{border-radius:2mm;background:#f3f5f9;font-size:7pt;padding:1.6mm 1mm;min-height:24mm;line-height:1.3}
+.gun div b{display:block;font-size:9pt;color:#0d1b2e;margin-bottom:.8mm}
+.gun .gece{background:#1d2740;color:#dfe6f3}.gun .gece b{color:#ffd166}
+.ekip{display:grid;grid-template-columns:1.1fr 1fr;gap:3mm}
+table{border-collapse:collapse;width:100%;font-size:7.8pt}
+th,td{border-bottom:1px solid #e1e5ec;padding:1.5mm 2mm;text-align:left}
+th{background:#0d1b2e;color:#fff;font-weight:700}
+.bar{height:4mm;border-radius:2mm;background:#e0a526}
+.test td{vertical-align:middle}
+.not{font-size:7.6pt;color:#445;line-height:1.4}
+</style></head><body>
+
+<section class="sayfa">
+ <div class="ust"><div><small>Takım 11 · Yükseliş Koleji Lise Takımı</small><h1>Oyunun kuralları: tek bakışta</h1></div>
+ <div class="sag">Marius Hills Ay Üssü<br>4 astronot · 24 yapı · 10 gün<br>cemyurtlak.github.io/marius-ay-ussu</div></div>
+
+ <h2><b>1</b>Bir oyun nasıl akar?</h2>
+ <div class="akis">
+  <div><strong>Kur</strong>24 yapıdan birini seç, yüzeye ya da 90 m aşağıdaki çukur tabanına yerleştir.</div>
+  <div><strong>Bağla</strong>Basınçlı modül koridora, hava kilidine ya da asansöre değmezse gri kalır, çalışmaz.</div>
+  <div><strong>Yönet</strong>4 astronotu inşaata, onarıma, hasada, filtre bakımına, bilime gönder. WASD ile yürüt.</div>
+  <div><strong>Hayatta kal</strong>O₂, su, gıda her gün azalır. 6. gün gece başlar, 7. gün güneş patlaması.</div>
+  <div><strong>Puan al</strong>10. günün sonunda başarı yüzdesi. Biri biterse görev erken kaybedilir.</div>
+ </div>
+
+ <h2><b>2</b>Günlük kaynak dengesi (kişi başı)</h2>
+ <div class="kaynak">
+  <div class="kart"><span class="et nasa">NASA</span><div class="b">0,84 <span>kg O₂</span></div>NASA BVAD Rev2. Filtre bakımı +1,5 kg, sera O₂ üretir.</div>
+  <div class="kart"><span class="et nasa">NASA</span><div class="b">2,5 <span>kg su</span></div>İçme + yemek suyu. Su geri kazanımı %98; rafineri 4 kg/gün (Marius'ta buz az).</div>
+  <div class="kart"><span class="et nasa">NASA</span><div class="b">1,8 <span>kg gıda</span></div>NASA ASCEND 2023. Hasat görevi +3 kg.</div>
+  <div class="kart"><span class="et nasa">NASA</span><div class="b">40 <span>kWe</span></div>Fisyon reaktörü gece gündüz. Güneş tarlası gece 0 kW.</div>
+ </div>
+
+ <h2><b>3</b>Yerleşim ve çevre kuralları</h2>
+ <div class="kurallar">
+  <div class="k"><i>🔗</i><div><strong>Bağlan ya da çalışma</strong> <span class="et nasa">NASA İLKESİ</span><br>Koridor ağına bağlı olmayan basınçlı modül çalışmaz.</div></div>
+  <div class="k"><i>⚡</i><div><strong>Güç menzili</strong> <span class="et oyun">OYUN</span><br>Kaynak ve röleden 3 kare; menzil genişletici 6 kare.</div></div>
+  <div class="k"><i>🧭</i><div><strong>Komşuluk</strong> <span class="et oyun">OYUN</span><br>Her uygun/uygunsuz çift ±%10, toplam en çok ±%20 (mutfak–uyku yakın, hijyen–uyku uzak).</div></div>
+  <div class="k"><i>☢️</i><div><strong>Mesafe</strong> <span class="et nasa">NASA'DAN ÖLÇEKLİ</span><br>Reaktör yaşam alanından ≥3 kare. İniş alanı 3 kare içini %10 aşındırır.</div></div>
+  <div class="k"><i>🟪</i><div><strong>Çukur (mor kare)</strong> <span class="et nasa">LRO DIVINER</span><br>Kaya tavanı altı korunaklı (~−17 °C sabit); basınçlı modül %20 az ısıtma ister.</div></div>
+  <div class="k"><i>🌑</i><div><strong>Ay gecesi</strong> <span class="et nasa">NASA</span><br>14,8 gün. Oyunda 6. gün başlar; güneş 0 kW, batarya ve reaktör şart.</div></div>
+  <div class="k"><i>🌫️</i><div><strong>Ay tozu</strong> <span class="et oyun">APOLLO 12</span><br>Paneller günde %8 tozlanır (iniş alanı yakınsa %16). Panel temizliği 1,5 sa.</div></div>
+  <div class="k"><i>😊</i><div><strong>Moral</strong> <span class="et oyun">OYUN</span><br>Uyku yeri yeterse +3, yoksa −5; hijyen +2/−3; reaktör yakınsa −5.</div></div>
+  <div class="k"><i>📦</i><div><strong>İkmal</strong> <span class="et oyun">OYUN</span><br>İniş alanı varsa 5. gün kargo gelir; her ikmal "az ikmal" puanından −5.</div></div>
+  <div class="k"><i>🛠️</i><div><strong>Arıza / meteor</strong> <span class="et oyun">OYUN</span><br>Çarpılan yapı 2 gün durur; bir astronot onarırsa hemen çalışır.</div></div>
+ </div>
+
+ <div class="ayir">
+  <div class="n"><span class="et nasa">NASA</span> <strong>Gerçek veri:</strong> tüketim değerleri, reaktör gücü, gece süresi, çukur ölçüleri ve sıcaklık. Kaynağı her satırda yazılı (js/game/data.js).</div>
+  <div class="o"><span class="et oyun">OYUN</span> <strong>Takımın kuralı:</strong> menzil, komşuluk yüzdeleri, moral puanları, görev süreleri. Oyunu oynanabilir kılmak için seçildi; NASA değeri değildir.</div>
+ </div>
+ <div class="alt"><span>Kaynak: Faz 4 oyun kuralları raporu · Veri belgesi (15 kaynak)</span><span>1 / 2</span></div>
+</section>
+
+<section class="sayfa">
+ <div class="ust"><div><small>Takım 11 · Yükseliş Koleji Lise Takımı</small><h1>Ekip, olaylar ve başarı</h1></div>
+ <div class="sag">Analitik görünüm<br>Denge testi: tools/denge-testi.mjs</div></div>
+
+ <h2><b>4</b>Ekip görevleri (görev sistemi C)</h2>
+ <div class="ekip">
+ <table><tr><th>Görev</th><th>Süre</th><th>Kazanç</th></tr>
+  <tr><td>İnşa et</td><td>yapıya göre</td><td>yapı tamamlanır</td></tr>
+  <tr><td>Onar</td><td>2 sa</td><td>arızalı yapı hemen çalışır</td></tr>
+  <tr><td>Hasat</td><td>2 sa</td><td>+3 kg gıda</td></tr>
+  <tr><td>Filtre bakımı</td><td>2 sa</td><td>+1,5 kg O₂</td></tr>
+  <tr><td>Bilim ölçümü</td><td>3 sa</td><td>+4 bilim</td></tr>
+  <tr><td>Rover keşfi</td><td>4 sa</td><td>+6 bilim</td></tr>
+  <tr><td>Keşif noktası örneği</td><td>1 sa</td><td>+3 bilim (6 nokta)</td></tr>
+  <tr><td>Panel temizliği</td><td>1,5 sa</td><td>tozu sıfırlar</td></tr>
+ </table>
+ <div class="not"><p><strong>Zaman bütçesi:</strong> her astronot günde 12 iş saati. Yürüme kare başına 15 dk, asansör 30 dk. Boşta kalan saatler gün sonunda inşaata gider.</p>
+ <p><strong>Araçlar:</strong> Rover 3 kat hızlı (garaj kurulunca). Ay sıçrayıcısı uçar, çukurun ağzından 90 m iner; her kalkış 0,5 kg su harcar (elektrolizle yakıt).</p>
+ <p><strong>Sonuç:</strong> yerleşim kararı = iş gücü kararı. Uzak kurulan yapı astronotun saatini yer.</p></div>
+ </div>
+
+ <h2><b>5</b>10 günlük görev takvimi</h2>
+ <div class="gun">
+  <div><b>1</b>Koridor, yaşam desteği, uyku, reaktör</div>
+  <div><b>2</b>Su geri kazanım, mutfak, röle, batarya</div>
+  <div><b>3</b>Sığınak, soğutma, sera</div>
+  <div><b>4</b>Son yapılar açılır</div>
+  <div><b>5</b>İkmal (iniş alanı varsa)</div>
+  <div class="gece"><b>6</b>Ay gecesi başlar · güneş 0 kW</div>
+  <div class="gece"><b>7</b>Güneş patlaması · sığınak/mor kare</div>
+  <div class="gece"><b>8</b>Meteor / arıza riski</div>
+  <div class="gece"><b>9</b>Batarya + reaktör ile dayan</div>
+  <div class="gece"><b>10</b>Görev sonu puanı</div>
+ </div>
+ <p class="not">Güneş patlaması 2 gün önceden haber verilir. Sığınakta ya da mor karede olmayan her astronot moral −8 (revir varsa −4). Uyku alanlarının hepsi kaya tavanı altındaysa mürettebat korunur: projemizin "çukur" farkı kurala dönüştü.</p>
+
+ <h2><b>6</b>Başarı yüzdesi nasıl hesaplanır?</h2>
+ <div class="basari">
+  <div style="background:#1a5fb4"><strong>30</strong>Yaşam<br>O₂·su·gıda bitmedi</div>
+  <div style="background:#2f7d5b"><strong>30</strong>Yapı<br>24 zorunlu yapı</div>
+  <div style="background:#7b4fb3"><strong>15</strong>Mürettebat<br>moral ve sağlık</div>
+  <div style="background:#c7701d"><strong>15</strong>Enerji<br>gece kesintisiz</div>
+  <div style="background:#5a6476"><strong>10</strong>Az ikmal<br>her ikmal −5</div>
+ </div>
+ <p class="not">O₂, su ya da gıdadan biri sıfıra inerse görev o gün kaybedilir. Yarışmanın beklentisi: çoğu oyun %40–50, iyi oyun %80.</p>
+
+ <h2><b>7</b>Denge testi: aynı kurallar, üç oyuncu</h2>
+ <table class="test"><tr><th style="width:34%">Oyuncu</th><th style="width:22%">Sonuç</th><th>Başarı</th></tr>
+  <tr><td>Makul (ekibi görevlere gönderiyor)</td><td>10 gün tamam · 24/24</td><td><div class="bar" style="width:79%"></div> %79</td></tr>
+  <tr><td>Ekibi hiç yönetmeyen</td><td>10. gün gıda bitti</td><td><div class="bar" style="width:42%;background:#c7701d"></div> %42</td></tr>
+  <tr><td>Özensiz (koridorsuz, reaktör girişte)</td><td>6. gün su bitti</td><td><div class="bar" style="width:13%;background:#b8322a"></div> %13</td></tr>
+ </table>
+ <div class="alt"><span>Bütün sayılar js/game/data.js içinde, kaynağıyla birlikte · Faz 4 lideri ve sorumlusu</span><span>2 / 2</span></div>
+</section>
+</body></html>
