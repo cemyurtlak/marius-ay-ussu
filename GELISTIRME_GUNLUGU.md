@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 14 · 25 Aralık 2026 · Yapay zekâ kullanımı (A1 kriterleri)
+**İstek:** Jüriye önerilen A1 "Üretken Yapay Zekâ Kullanımı ve Entegrasyon Yetkinliği" kategorisinde en yüksek puanı alacak şekilde güncelleme.
+
+**Yapılanlar:** Sunuma 7. slayt olarak "Yapay zekâ üretti, kararı ekip verdi" eklendi (Proje sunumu bölümü, konuşmacı Kaan): Claude Code ve Tripo'nun iş bölümü, kural dosyası, doğrulama, ekip geri bildirimi, örnek Tripo istemi. Süre etiketleri 20 slayta göre yeniden dağıtıldı (teşekkür 14:00). Konuşma metni ve PPTX notları güncellendi. 7 kritere kanıt gösteren "Yapay Zekâ Kullanımı ve Doğrulama" belgesi hazırlandı. Karar günlüğüne her kararın sorumlu fazı ve "yapay zekâyla çalışma kuralı" bölümü eklendi. Sunum sayfasına iki bağlantı eklendi.
+
+**Değişen dosyalar:** sunum/sunum-15dk.pdf/.pptx, sunum/proje-sunumu.pdf, sunum/Konusma-Metni.pdf, sunum/index.html, docs/yapay-zeka-kullanimi.html/.pdf, docs/karar-gunlugu.md/.html, GELISTIRME_GUNLUGU.md
+
+**Test:** PDF 20 sayfa, PPTX 20 slayt (3 gömülü video, her slaytta konuşmacı notu); yeni slayt görsel olarak kontrol edildi.
+
 ## Aşama 13 · 25 Aralık 2026 · Konuşma metni ve ekip dağıtımı
 **İstek:** Kimin hangi slaytta ne söyleyeceği tam cümlelerle yazılsın; geçişler düzgün olsun; son dosyalar ekibe ve bilgisayardaki sunum klasörüne konsun.
 
