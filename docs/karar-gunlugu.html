@@ -13,7 +13,7 @@ En yeni karar en üstte.</p>
 <th>Değerlendirilen seçenekler</th>
 <th>Gerekçe</th>
 <th>Veri / kaynak</th>
-<th>Kim</th>
+<th>Sorumlu faz (lider)</th>
 </tr>
 </thead>
 <tbody>
@@ -123,6 +123,13 @@ En yeni karar en üstte.</p>
 </tr>
 </tbody>
 </table>
+<h2>Yapay zekâyla çalışma kuralı</h2>
+<ul>
+<li><strong>Kural:</strong> Claude Code tasarım kararını kendisi vermez; seçenekleri karar kartıyla sunar, ekip seçer ve seçim bu günlüğe yazılır (<code>CLAUDE.md</code>, <code>kit/5-CLAUDE.md</code>).</li>
+<li><strong>Doğrulama:</strong> Her sayı kaynağıyla <code>js/game/data.js</code>'e girer ("NASA" ya da "Oyun" rozeti). Motor değişikliğinden sonra 10 günlük deneme oyunu (<code>tools/denge-testi.mjs</code>) çalıştırılır.</li>
+<li><strong>3D:</strong> Her yapı için Tripo metinden-3D istemi yazıldı (<code>tools/tripo-promptlar.json</code>, 29 istem). Oyundaki modeller kodla, birim kareye ölçekli üretildi; <code>varliklar/</code> klasörüne GLB konursa aynı ölçekle yerine geçer.</li>
+<li><strong>Örnek düzeltme:</strong> Çukur tabanı sıcaklığı LRO Diviner ölçümüyle karşılaştırılıp ~17 °C'ye düzeltildi.</li>
+</ul>
 <h2>Açık sorular</h2>
 <ul>
 <li>[ ] Çukur tabanındaki modüllerin kesin ölçüleri (kâğıt çizimi)</li>
