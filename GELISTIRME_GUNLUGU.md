@@ -2,6 +2,24 @@
 
 En yeni aşama en üstte.
 
+## Aşama 13 · 25 Aralık 2026 · Konuşma metni ve ekip dağıtımı
+**İstek:** Kimin hangi slaytta ne söyleyeceği tam cümlelerle yazılsın; geçişler düzgün olsun; son dosyalar ekibe ve bilgisayardaki sunum klasörüne konsun.
+
+**Yapılanlar:** 19 slaytın her biri için konuşmacı ve söyleyeceği cümleler yazıldı (Konusma-Metni.pdf); her konuşma bir sonraki konuşmacıya devirle bitiyor, tekrar eden sayılar çıkarıldı. PPTX'in konuşmacı notları bu metinle güncellendi. Sunum, konuşma metni ve tanıtım videosu Kaan, Sudenur ve Lina'ya gönderildi. Masaüstündeki "Earthbase Sunum" klasörüne 15 dakikalık sunum, konuşma metni, yeni rehber ve 6 bölüm dosyası eklendi; BAGLANTILAR.txt güncellendi.
+
+**Değişen dosyalar:** sunum/Konusma-Metni.pdf, sunum/sunum-15dk.pptx, GELISTIRME_GUNLUGU.md
+
+**Test:** GitHub'daki dosyaların SHA'sı yerel dosyalarla aynı; Pages bağlantıları 200 dönüyor.
+
+## Aşama 12 · 25 Aralık 2026 · 12 bölümlük 15 dakikalık takım sunumu
+**İstek:** Yeni teslim kuralına göre tek PPT, 15 dakika, 12 bölüm; eksik 6 bölüm ayrı dosya olarak yüklensin. DR sunumu Proje Koordinatörü Cem Yurtlak adına.
+
+**Yapılanlar:** 19 slaytlık 15 dakikalık takım sunumu (1 Showreel, 2 Proje sunumu, 3 DR, 4 YL, 5 Faz, 6 Veri, 7 Kaynak ve kurallar, 8 Konsept, 9 Pitch deck, 10 Gameplay, 11 Kazanım, 12 Katkı) PDF ve PPTX olarak hazırlandı; PPTX'te demo reel, YL ve gameplay videoları gömülü, her slaytta süre ve konuşmacı notu var. Proje, DR, YL, Faz sunumu, Kazanım ve Katkı bölümleri ayrı PDF olarak eklendi ve teslim sayfasındaki ilgili alanlara bağlandı.
+
+**Değişen dosyalar:** sunum/sunum-15dk.pdf/.pptx, sunum/proje-sunumu.pdf, sunum/dr-sunumu.pdf, sunum/yl-sunumu.pdf, sunum/faz-sunumu.pdf, sunum/kazanim.pdf, sunum/katki.pdf, GELISTIRME_GUNLUGU.md
+
+**Test:** Bağlantılar canlı sitede kontrol edildi.
+
 ## Aşama 11 · 24 Aralık 2026 · Teslim paketinin tamamlanması (9/9)
 **İstek:** Takım 11'in teslim eksikleri tamamlansın (G puanı otomatik); profil eksikleri giderilsin; koordinatör bilgisi güncellensin.
 
