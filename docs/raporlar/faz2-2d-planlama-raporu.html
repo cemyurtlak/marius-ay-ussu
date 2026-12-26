@@ -28,4 +28,24 @@ nav.top{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-bottom:18px}.
 | İnşaat | Aynı anda 2 (günde 48 ekip-saat) |
 
 Tüm 22 kart: [Faz 2 karar kartları](../faz2-karar-kartlari.html).
+
+## Başarı yüzdesi nasıl hesaplanır?
+Planlama aşamasında yarışmanın örnek formülü seçildi; toplam 100 puan.
+
+| Parça | Puan | Nasıl hesaplanır |
+| --- | --- | --- |
+| Yaşam | 30 | Her gün oksijen, su ve gıda üretiminin ihtiyacı karşılama oranı; oynanan günlerin ortalaması |
+| Yapı | 30 | Çalışan zorunlu yapı sayısı ÷ 24 |
+| Mürettebat | 15 | Uyku yeri sayısı ÷ 4 kişi (en çok 1) |
+| Enerji | 15 | Elektrik kesintisi olmayan günlerin oranı |
+| Az ikmal | 10 | Her ikmal 5 puan düşürür |
+
+Oksijen, su ya da gıda tükenirse oyun biter ve toplam puan yarıya iner. Makul oyuncunun dökümü: yaşam 13,6 + yapı 30 + mürettebat 15 + enerji 15 + ikmal 5 = **%78,6**. Formül `js/game/engine.js` içindeki `score()` işlevinde; ağırlıklar `js/game/data.js` içinde.
+
+## Planlama sırasında değişen kararlar
+| İlk karar (11 Aralık) | Son karar (18 Aralık) | Neden |
+| --- | --- | --- |
+| 6 kişi, 1 yıl | 4 kişi, 10 gün | Yarışmanın oyun önerilerine uyum |
+| İniş pisti 640 m uzakta | Yaklaşık 1 km uzakta, arazi 2,4 km | Roket egzozunun kaldırdığı toz üsse ulaşmasın |
+| Gece için 6,5 MWh batarya | Fisyon reaktörü + küçük batarya | 6,5 MWh simülasyonda gece yarısı bitti; 12 MWh Li-iyon yaklaşık 86 t; fisyon kesintisiz ve yaklaşık 10 t |
 </p><p>Faz lideri ve sorumlusu: Buğlem Ada Kahramaner · 2D planlamadan sorumlu</p></main></body></html>
