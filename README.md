@@ -70,6 +70,7 @@ Ekipte biri Git kullanıyorsa [GitHub Desktop](https://desktop.github.com/) ile 
 | `sunum/` | Başvuru paketi: gameplay, demo reel, bireysel videolar, pitch |
 | `docs/raporlar/` | Faz raporları ve faz bitirme raporları (`uret.py` ile HTML'e çevrilir) |
 | `tools/denge-testi.mjs` | `node tools/denge-testi.mjs`: makul oyuncu 10 günü oynar |
+| `tools/kural-testi.mjs` | `node tools/kural-testi.mjs`: çekirdek kuralları sınayan 20 otomatik test |
 | `GELISTIRME_GUNLUGU.md`, `DEVAM_NOTLARI.md` | Aşama kayıtları ve devam notları |
 | `js/game/data.js` | **Oyun kuralları ve sayıları** (24 yapı, ihtiyaçlar, olaylar, başarı formülü) |
 | `js/game/engine.js` | Oyun motoru (DOM'dan bağımsız, Node'da test edilir) |

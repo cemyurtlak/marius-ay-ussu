@@ -2,6 +2,15 @@
 
 En yeni aşama en üstte.
 
+## Aşama 15 · 26 Aralık 2026 · Kural testleri ve süreç belgeleri
+**İstek (proje koordinatörü Cem Yurtlak):** Değerlendirmede görülen ve kapatılabilecek eksikler kapatılsın.
+
+**Yapılanlar:** Oyun motorunun çekirdek kurallarını tek tek sınayan 20 otomatik test yazıldı (`tools/kural-testi.mjs`); 20'si de geçiyor. Faz raporlarına süreç bilgisi eklendi: Faz 0'a kurulan araçlar ve kurulumda karşılaşılanlar, Faz 2'ye başarı yüzdesinin hesabı ve planlama sırasında değişen kararlar, Faz 3'e üretim süreci ve yinelemeler, Faz 6'ya kural testleri ve bilinen sınırlar, Faz 7'ye 15 dakikalık sunum akışı. Faz 6 raporundaki yinelenen iki satır silindi; eski sunum saati ve 10 dakikalık akış kaldırıldı. YL sunumuna iki ek sayfa (kaynak yönetimi: takvim, kişi, araç; riskler, sorunlar ve çözümleri), faz sunumuna iki ek sayfa (faz faz: ne yapıldı, sorun ve çözümü, yineleme) eklendi; sunumda gösterilen slaytlar değişmedi.
+
+**Değişen dosyalar:** tools/kural-testi.mjs (yeni), docs/raporlar/icerik.json ve üretilen rapor sayfaları, sunum/yl-sunumu.pdf, sunum/faz-sunumu.pdf, devir-notu.md, DEVAM_NOTLARI.md, README.md, GELISTIRME_GUNLUGU.md
+
+**Test:** `node tools/kural-testi.mjs` → 20 test geçti; `node tools/denge-testi.mjs` → %78,6, 24/24.
+
 ## Aşama 14 · 25 Aralık 2026 · Yapay zekâ kullanımı (A1 kriterleri)
 **İstek:** Jüriye önerilen A1 "Üretken Yapay Zekâ Kullanımı ve Entegrasyon Yetkinliği" kategorisinde en yüksek puanı alacak şekilde güncelleme.
 
